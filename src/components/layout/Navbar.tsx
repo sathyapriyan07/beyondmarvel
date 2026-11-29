@@ -49,11 +49,11 @@ export function Navbar({
         className={cn(
           'public-nav-header fixed top-0 left-0 right-0 z-40 transition-colors duration-150',
           solidHeader
-            ? 'bg-[#101010]'
-            : 'bg-[#101010]/85'
+            ? 'bg-[#0B0B0B]'
+            : 'bg-[#0B0B0B]/85'
         )}
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-6">
+        <div className="max-w-360 mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-6">
           <Link
             to="/"
             className="inline-flex items-center shrink-0"
@@ -61,7 +61,7 @@ export function Navbar({
             <img src="/assets/beyondmarvel-logo.png" alt="BeyondMarvel" className="w-12 h-12 object-contain" />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-5 text-xs font-medium uppercase tracking-wide" aria-label="Primary">
+          <nav className="hidden lg:flex items-center gap-5 text-xs font-semibold uppercase tracking-wide" aria-label="Primary">
             {NAV_LINKS.map((item) => (
               <NavLink
                 key={item.to}
@@ -81,7 +81,7 @@ export function Navbar({
                       <motion.span
                         layoutId="bm-nav-indicator"
                         transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                        className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[#E62429]"
+                        className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-accent"
                       />
                     )}
                   </>
@@ -97,7 +97,7 @@ export function Navbar({
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
               aria-pressed={theme === 'light'}
               title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-              className="theme-toggle inline-flex items-center justify-center w-11 h-11 rounded-none bg-[#171717] border-2 border-[#77736A] text-[#C5C1B7] hover:text-white hover:border-white transition-colors cursor-pointer"
+              className="theme-toggle inline-flex items-center justify-center w-11 h-11 rounded-none bg-[#151515] border-2 border-[#77736A] text-[#C5C1B7] hover:text-white hover:border-white transition-colors cursor-pointer"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -105,7 +105,7 @@ export function Navbar({
               type="button"
               onClick={onOpenSearch}
               aria-label="Search MCU"
-              className="inline-flex items-center gap-2 h-11 px-3.5 rounded-none bg-[#171717] border-2 border-[#77736A] text-sm text-[#C5C1B7] hover:text-white hover:border-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 h-11 px-3.5 rounded-none bg-[#151515] border-2 border-[#77736A] text-sm font-semibold text-[#C5C1B7] hover:text-white hover:border-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Search className="w-4 h-4" />
               <span className="hidden sm:inline">Search</span>
@@ -115,7 +115,7 @@ export function Navbar({
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-none bg-[#171717] border-2 border-[#E62429] border-b-4 text-white cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-none bg-[#171717] border-2 border-accent border-b-4 text-white cursor-pointer"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -130,7 +130,7 @@ export function Navbar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-30 lg:hidden bg-[#101010] pt-20 px-6 pb-8 overflow-y-auto border-t-4 border-[#E62429]"
+            className="fixed inset-0 z-30 lg:hidden bg-[#0B0B0B] pt-20 px-6 pb-8 overflow-y-auto border-t-4 border-accent"
           >
             <nav className="flex flex-col divide-y divide-white/8" aria-label="Mobile Navigation">
               {[...NAV_LINKS, { to: '/about', label: 'About' }].map((item) => (
@@ -140,7 +140,7 @@ export function Navbar({
                   end={item.to === '/'}
                   className={({ isActive }) =>
                     cn(
-                      'py-4 px-2 text-sm font-medium uppercase tracking-wide flex items-center justify-between transition-colors',
+                      'py-4 px-2 text-sm font-semibold uppercase tracking-wide flex items-center justify-between transition-colors',
                       isActive ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
                     )
                   }
@@ -148,7 +148,7 @@ export function Navbar({
                   {({ isActive }) => (
                     <>
                       <span>{item.label}</span>
-                      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#E62429]" />}
+                      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-accent" />}
                     </>
                   )}
                 </NavLink>

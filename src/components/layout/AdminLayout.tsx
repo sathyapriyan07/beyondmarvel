@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import { useAdminAuth } from '../../context/AuthContext';
 import { cn } from '../../lib/utils';
-import { PageLoading } from '../ui/States';
+import { ErrorState, PageLoading } from '../ui/States';
 
 const ADMIN_NAV = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -51,11 +51,32 @@ const ADMIN_NAV = [
 ];
 
 export function AdminLayout() {
-  const { isAuthenticated, user, logout } = useAdminAuth();
+  const { isAuthenticated, user, logout, isRestoring, authError } = useAdminAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [logoutError, setLogoutError] = useState<string | null>(null);
   const location = useLocation();
 
+  const handleLogout = async () => {
+    setLogoutError(null);
+    try {
+      await logout();
+    } catch (err) {
+      setLogoutError(err instanceof Error ? err.message : 'Unable to sign out.');
+    }
+  };
+
+  if (isRestoring) {
+    return <PageLoading />;
+  }
+
   if (!isAuthenticated) {
+    if (authError) {
+      return (
+        <div className="admin-site min-h-screen bg-[#101010] px-4 py-16 text-white">
+          <ErrorState message={authError} onRetry={() => window.location.reload()} />
+        </div>
+      );
+    }
     return <Navigate to="/admin/login" state={{ from: location.pathname }} replace />;
   }
 
@@ -77,16 +98,16 @@ export function AdminLayout() {
             cn(
               'flex items-center gap-3 px-3 py-2 rounded-none text-sm font-medium transition-colors whitespace-nowrap border-l-4',
               isActive
-                ? 'bg-[#202020] text-white border-[#E62429]'
+                ? 'bg-[#202020] text-white border-accent'
                 : 'text-[#C5C1B7] border-transparent hover:text-white hover:bg-[#202020]'
             )
           }
         >
           {({ isActive }) => (
             <>
-              <Icon className={cn('w-4 h-4 shrink-0', isActive ? 'text-[#E62429]' : 'text-[#71717A]')} />
+              <Icon className={cn('w-4 h-4 shrink-0', isActive ? 'text-accent' : 'text-[#71717A]')} />
               <span className="truncate flex-1">{item.label}</span>
-              {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#E62429] shrink-0" />}
+              {isActive && <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />}
             </>
           )}
         </NavLink>
@@ -124,8 +145,8 @@ export function AdminLayout() {
             </Link>
             <button
               type="button"
-              onClick={logout}
-              className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#181A20] ring-1 ring-inset ring-white/10 text-[#A1A1AA] hover:text-[#E62429] transition-colors cursor-pointer"
+              onClick={handleLogout}
+              className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#181A20] ring-1 ring-inset ring-white/10 text-[#A1A1AA] hover:text-accent transition-colors cursor-pointer"
               title="Sign out"
               aria-label="Sign out"
             >
@@ -200,7 +221,7 @@ export function AdminLayout() {
             </Link>
             <button
               type="button"
-              onClick={logout}
+              onClick={handleLogout}
               className="h-8 px-3 rounded-lg bg-[#101116] ring-1 ring-inset ring-white/10 text-xs font-medium text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
             >
               Sign Out
@@ -208,7 +229,12 @@ export function AdminLayout() {
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-8 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-8 max-w-360 w-full mx-auto">
+          {logoutError && (
+            <p className="mb-4 border-2 border-accent bg-secondary p-3 text-sm text-white" role="alert">
+              Sign out failed: {logoutError}
+            </p>
+          )}
           <Suspense fallback={<PageLoading />}>
             <Outlet />
           </Suspense>

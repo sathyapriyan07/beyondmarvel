@@ -86,7 +86,7 @@ export function AdminCastPage() {
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
             Cast & Crew Manager
           </h1>
-          <p className="text-sm text-[#A1A1AA] mt-1">
+          <p className="text-sm text-text-secondary mt-1">
             Manage actors, directors, writers, and producers.
           </p>
         </div>
@@ -149,7 +149,7 @@ export function AdminCastPage() {
           />
           {editing && (
             <div className="space-y-2">
-              <label className="block text-xs text-[#A1A1AA]">Custom Profile Image URL</label>
+              <label className="block text-xs text-text-secondary">Custom Profile Image URL</label>
               <input
                 type="text"
                 value={activeObj.custom_profile_url || ''}
@@ -163,7 +163,7 @@ export function AdminCastPage() {
                       type="button"
                       key={image.file_path}
                       onClick={() => setEditing({ ...editing, custom_profile_url: image.url })}
-                      className={`aspect-[2/3] rounded-lg overflow-hidden ring-2 ring-inset ${activeObj.custom_profile_url === image.url ? 'ring-[#E62429]' : 'ring-white/10'}`}
+                      className={`aspect-2/3 rounded-lg overflow-hidden ring-2 ring-inset ${activeObj.custom_profile_url === image.url ? 'ring-accent' : 'ring-white/10'}`}
                     >
                       <Artwork src={image.url} alt="Profile option" title={activeObj.name} variant="portrait" />
                     </button>
@@ -198,10 +198,10 @@ export function AdminCastPage() {
           description="Create contributors manually or import titles via TMDB."
         />
       ) : (
-        <div className="overflow-x-auto rounded-2xl ring-1 ring-inset ring-white/10 bg-[#101116]">
+        <div className="overflow-x-auto rounded-2xl ring-1 ring-inset ring-white/10 bg-secondary">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-xs text-[#71717A]">
+              <tr className="border-b border-white/10 text-xs text-text-muted">
                 <th className="py-3 px-4 font-medium">Name</th>
                 <th className="py-3 px-4 font-medium">Department</th>
                 <th className="py-3 px-4 font-medium">TMDB ID</th>
@@ -211,12 +211,12 @@ export function AdminCastPage() {
             </thead>
             <tbody className="divide-y divide-white/8">
               {(data?.items || []).map((p: any) => (
-                <tr key={p.id} className="hover:bg-[#181A20]/70 transition-colors">
+                <tr key={p.id} className="hover:bg-elevated/70 transition-colors">
                   <td className="py-2.5 px-4 font-medium text-white">{p.name}</td>
-                  <td className="py-2.5 px-4 text-[#A1A1AA]">
+                  <td className="py-2.5 px-4 text-text-secondary">
                     {p.known_for_department || 'Acting'}
                   </td>
-                  <td className="py-2.5 px-4 font-mono-tabular text-[#71717A]">
+                  <td className="py-2.5 px-4 font-mono-tabular text-text-muted">
                     {p.tmdb_id || '—'}
                   </td>
                   <td className="py-2.5 px-4">
@@ -231,14 +231,14 @@ export function AdminCastPage() {
                         setCreating(false);
                         setEditing(p);
                       }}
-                      className="text-xs font-medium text-[#A1A1AA] hover:text-white cursor-pointer"
+                      className="text-xs font-medium text-text-secondary hover:text-white cursor-pointer"
                     >
                       Edit
                     </button>
                     <button
                       type="button"
                       onClick={() => deleteMut.mutate(p.id)}
-                      className="text-[#71717A] hover:text-[#E62429] cursor-pointer"
+                      className="text-text-muted hover:text-accent cursor-pointer"
                       aria-label={`Delete ${p.name}`}
                     >
                       <Trash2 className="w-4 h-4 inline" />

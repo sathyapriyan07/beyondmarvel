@@ -6,7 +6,7 @@ import { cn } from '../../lib/utils';
 export function PageLoading() {
   return (
     <div className="min-h-[40vh] flex items-center justify-center" role="status" aria-label="Loading page">
-      <div className="w-8 h-8 border-2 border-[#F2EEE2] border-t-[#E62429] animate-spin" />
+      <div className="w-8 h-8 border-2 border-[#F2EEE2] border-t-accent animate-spin" />
     </div>
   );
 }
@@ -20,7 +20,7 @@ export function LoadingSkeleton({
 }) {
   if (variant === 'hero') {
     return (
-      <div className="w-full h-[78vh] min-h-[520px] bg-[#171717] border-b-4 border-[#77736A]" />
+      <div className="w-full h-[78vh] min-h-130 bg-[#171717] border-b-4 border-[#77736A]" />
     );
   }
 
@@ -49,7 +49,7 @@ export function LoadingSkeleton({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {Array.from({ length: count }).map((_, i) => (
           <div key={i} className="space-y-3">
-            <div className="aspect-[16/9] rounded-none bg-[#202020] border-2 border-[#55524B]" />
+            <div className="aspect-video rounded-none bg-[#202020] border-2 border-[#55524B]" />
             <div className="h-4 w-3/4 rounded-none bg-[#202020]" />
             <div className="h-3 w-1/2 rounded-none bg-[#202020]" />
           </div>
@@ -62,7 +62,7 @@ export function LoadingSkeleton({
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-5 sm:gap-6">
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="space-y-3">
-          <div className="aspect-[2/3] rounded-none bg-[#202020] border-2 border-[#55524B]" />
+          <div className="aspect-2/3 rounded-none bg-[#202020] border-2 border-[#55524B]" />
           <div className="h-4 w-4/5 rounded-none bg-[#202020]" />
           <div className="h-3 w-1/2 rounded-none bg-[#202020]" />
         </div>
@@ -82,9 +82,9 @@ export function EmptyState({
 }) {
   return (
     <div className="bm-brutal-panel rounded-none bg-[#171717] px-6 py-14 text-left max-w-xl mx-auto">
-      <Inbox className="w-8 h-8 text-[#71717A] mx-auto mb-3" aria-hidden="true" />
+      <Inbox className="w-8 h-8 text-text-muted mx-auto mb-3" aria-hidden="true" />
       <h3 className="text-lg font-semibold text-white">{title}</h3>
-      <p className="text-sm text-[#A1A1AA] mt-1.5 max-w-md mx-auto leading-relaxed">{description}</p>
+      <p className="text-sm text-text-secondary mt-1.5 max-w-md mx-auto leading-relaxed">{description}</p>
       {action && <div className="mt-6 flex justify-center">{action}</div>}
     </div>
   );
@@ -99,14 +99,14 @@ export function ErrorState({
 }) {
   return (
     <div className="bm-brutal-panel rounded-none bg-[#171717] px-6 py-10 text-left max-w-xl mx-auto">
-      <AlertTriangle className="w-8 h-8 text-[#E62429] mx-auto mb-3" aria-hidden="true" />
+      <AlertTriangle className="w-8 h-8 text-accent mx-auto mb-3" aria-hidden="true" />
       <h3 className="text-lg font-semibold text-white">Unable to Load Data</h3>
-      <p className="text-sm text-[#A1A1AA] mt-1.5">{message}</p>
+      <p className="text-sm text-text-secondary mt-1.5">{message}</p>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="mt-5 px-5 py-2.5 text-sm font-semibold rounded-xl bg-[#E62429] hover:bg-[#cf1e23] text-white transition-colors cursor-pointer"
+          className="mt-5 px-5 py-2.5 text-sm font-semibold rounded-xl bg-accent hover:bg-[#cf1e23] text-white transition-colors cursor-pointer"
         >
           Try Again
         </button>
@@ -135,7 +135,7 @@ export function Pagination({
       >
         <ChevronLeft className="w-4 h-4" /> Previous
       </button>
-      <span className="text-sm font-mono-tabular text-[#A1A1AA]">
+      <span className="text-sm font-mono-tabular text-text-secondary">
         Page <span className="text-white font-medium">{page}</span> of {totalPages}
       </span>
       <button
@@ -199,7 +199,7 @@ export function ConfirmationDialog({
             className="w-full max-w-md rounded-none bg-[#171717] border-2 border-[#F2EEE2] p-6 shadow-[4px_4px_0_#050505]"
           >
             <h3 className="text-lg font-semibold text-white">{title}</h3>
-            <p className="text-sm text-[#A1A1AA] mt-2 leading-relaxed">{description}</p>
+            <p className="text-sm text-text-secondary mt-2 leading-relaxed">{description}</p>
             <div className="mt-6 flex items-center justify-end gap-3">
               <button
                 type="button"
@@ -214,7 +214,7 @@ export function ConfirmationDialog({
                 className={cn(
                   'h-10 px-4 text-sm font-semibold rounded-xl transition-colors cursor-pointer',
                   destructive
-                    ? 'bg-[#E62429] border-2 border-[#E62429] hover:bg-[#cf1e23] text-white'
+                    ? 'bg-accent border-2 border-accent hover:bg-[#cf1e23] text-white'
                     : 'bg-[#F2EEE2] border-2 border-[#F2EEE2] text-[#111111] hover:bg-white'
                 )}
               >

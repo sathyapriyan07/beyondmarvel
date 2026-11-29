@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus, Trash2 } from 'lucide-react';
 import { adminApi } from '../../lib/api';
+import { uploadAdminImage } from '../../lib/adminMedia';
 import { useAdminAuth } from '../../context/AuthContext';
 import { usePageMeta } from '../../lib/utils';
 import {
@@ -19,6 +20,9 @@ export function AdminPhasesPage() {
   const qc = useQueryClient();
   const [editing, setEditing] = useState<any>(null);
   const [creating, setCreating] = useState(false);
+  const [bannerUploading, setBannerUploading] = useState(false);
+  const [bannerUploadError, setBannerUploadError] = useState('');
+  const [saveError, setSaveError] = useState('');
   const [form, setForm] = useState({
     name: '',
     saga_id: '',
@@ -46,6 +50,7 @@ export function AdminPhasesPage() {
         ? adminApi.updatePhase(token!, editing.id, editing)
         : adminApi.createPhase(token!, form),
     onSuccess: () => {
+      setSaveError('');
       setEditing(null);
       setCreating(false);
       setForm({
@@ -59,6 +64,7 @@ export function AdminPhasesPage() {
       });
       qc.invalidateQueries({ queryKey: ['admin-phases'] });
     },
+    onError: (err: Error) => setSaveError(err.message),
   });
 
   const deleteMut = useMutation({
@@ -69,6 +75,20 @@ export function AdminPhasesPage() {
   const active = editing || (creating ? form : null);
   const setActive = (next: any) => (editing ? setEditing(next) : setForm(next));
   const sagas = sagasQuery.data?.items || [];
+  const handleBannerUpload = async (file: File | null) => {
+    if (!file) return;
+    setBannerUploadError('');
+    setBannerUploading(true);
+    try {
+      const bannerUrl = await uploadAdminImage(token!, file, active?.name || file.name, 'banner');
+      if (editing) setEditing((current: any) => ({ ...current, banner_url: bannerUrl }));
+      else setForm((current) => ({ ...current, banner_url: bannerUrl }));
+    } catch (err) {
+      setBannerUploadError(err instanceof Error ? err.message : 'Banner upload failed.');
+    } finally {
+      setBannerUploading(false);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -84,9 +104,12 @@ export function AdminPhasesPage() {
         <Button
           variant="danger"
           size="sm"
+          disabled={bannerUploading}
           onClick={() => {
             setEditing(null);
             setCreating(true);
+            setSaveError('');
+            setBannerUploadError('');
           }}
         >
           <Plus className="w-4 h-4" /> New Phase
@@ -142,13 +165,37 @@ export function AdminPhasesPage() {
               <option value="archived">Archived</option>
             </select>
           </div>
-          <input
-            type="text"
-            placeholder="Banner Image URL (optional)"
-            value={active.banner_url || ''}
-            onChange={(e) => setActive({ ...active, banner_url: e.target.value })}
-            className={CMS_INPUT_CLASS}
-          />
+          <div className="space-y-2">
+            <label className="block text-xs text-[#A1A1AA]">Upload Phase Banner</label>
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              disabled={bannerUploading}
+              onChange={(e) => {
+                const file = e.target.files?.[0] || null;
+                e.target.value = '';
+                void handleBannerUpload(file);
+              }}
+              className="text-xs text-[#A1A1AA] file:mr-3 file:h-9 file:px-3.5 file:border-2 file:border-[#77736A] file:bg-[#111111] file:text-[#F2EEE2] file:font-medium file:cursor-pointer"
+            />
+            <p className="text-[11px] text-[#71717A]">
+              {bannerUploading ? 'Uploading banner...' : 'PNG, JPEG, or WebP · up to 5 MB'}
+            </p>
+            {bannerUploadError && (
+              <p className="text-xs text-[#FF8585]" role="alert">{bannerUploadError}</p>
+            )}
+            <label className="block text-xs text-[#A1A1AA]">Or enter Banner Image URL</label>
+            <input
+              type="text"
+              placeholder="Banner Image URL (optional)"
+              value={active.banner_url || ''}
+              onChange={(e) => setActive({ ...active, banner_url: e.target.value })}
+              className={CMS_INPUT_CLASS}
+            />
+            {active.banner_url && (
+              <img src={active.banner_url} alt={`${active.name} banner preview`} className="w-full max-w-xl aspect-16/7 object-cover border-2 border-[#77736A]" />
+            )}
+          </div>
           <textarea
             rows={2}
             placeholder="Phase description"
@@ -160,6 +207,7 @@ export function AdminPhasesPage() {
             <Button
               size="sm"
               variant="secondary"
+              disabled={bannerUploading}
               onClick={() => {
                 setEditing(null);
                 setCreating(false);
@@ -167,12 +215,13 @@ export function AdminPhasesPage() {
             >
               Cancel
             </Button>
-            <Button type="submit" size="sm" variant="danger" disabled={saveMut.isPending}>
+            <Button type="submit" size="sm" variant="danger" disabled={saveMut.isPending || bannerUploading}>
               {saveMut.isPending ? 'Saving...' : 'Save Phase'}
             </Button>
           </div>
         </form>
       )}
+      {saveError && <p className="text-sm text-[#FF8585]" role="alert">{saveError}</p>}
 
       {phasesQuery.isLoading ? (
         <LoadingSkeleton count={4} variant="row" />
@@ -205,7 +254,10 @@ export function AdminPhasesPage() {
                       onClick={() => {
                         setCreating(false);
                         setEditing(p);
+                        setSaveError('');
+                        setBannerUploadError('');
                       }}
+                      disabled={bannerUploading}
                       className="text-xs font-medium text-[#A1A1AA] hover:text-white cursor-pointer"
                     >
                       Edit
@@ -213,7 +265,8 @@ export function AdminPhasesPage() {
                     <button
                       type="button"
                       onClick={() => deleteMut.mutate(p.id)}
-                      className="text-[#71717A] hover:text-[#E62429] cursor-pointer"
+                      disabled={bannerUploading}
+                      className="text-[#71717A] hover:text-accent cursor-pointer"
                       aria-label={`Delete ${p.name}`}
                     >
                       <Trash2 className="w-4 h-4 inline" />
@@ -382,7 +435,7 @@ export function AdminSagasPage() {
                 <button
                   type="button"
                   onClick={() => deleteMut.mutate(s.id)}
-                  className="text-[#71717A] hover:text-[#E62429] cursor-pointer"
+                  className="text-[#71717A] hover:text-accent cursor-pointer"
                   aria-label={`Delete ${s.name}`}
                 >
                   <Trash2 className="w-4 h-4" />

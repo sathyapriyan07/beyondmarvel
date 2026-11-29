@@ -234,65 +234,78 @@ publicRouter.get('/movies', async (req, res) => {
     const year = String(req.query.year || '').trim();
     const genre = String(req.query.genre || '').trim();
     const sort = String(req.query.sort || 'release_desc');
-    const page = Math.max(1, Number(req.query.page || 1));
-    const pageSize = Math.min(60, Math.max(1, Number(req.query.pageSize || 24)));
+    const requestedPage = Number(req.query.page || 1);
+    const page = Number.isFinite(requestedPage) ? Math.max(1, Math.floor(requestedPage)) : 1;
+    const requestedPageSize = Number(req.query.pageSize || 24);
+    const pageSize = Number.isFinite(requestedPageSize)
+      ? Math.min(60, Math.max(1, Math.floor(requestedPageSize)))
+      : 24;
+    const phaseRelation = phase ? 'phases!inner(name, slug)' : 'phases(name, slug)';
+    const sagaRelation = saga ? 'sagas!inner(name, slug)' : 'sagas(name, slug)';
+    const genreRelation = genre
+      ? 'movie_genres!inner(genres!inner(id, name, slug))'
+      : 'movie_genres(genres(id, name, slug))';
 
     let query = supabase
       .from('movies')
-      .select('*, phases(name, slug), sagas(name, slug), movie_genres(genres(id, name, slug))')
+      .select(`*, ${phaseRelation}, ${sagaRelation}, ${genreRelation}`, { count: 'exact' })
       .eq('status', 'published')
       .is('deleted_at', null);
 
     if (q) query = query.or(`title.ilike.%${q}%,overview.ilike.%${q}%`);
     if (year) query = query.like('release_date', `${year}%`);
+    if (phase) query = query.eq('phases.slug', phase);
+    if (saga) query = query.eq('sagas.slug', saga);
+    if (genre) query = query.eq('movie_genres.genres.slug', genre);
 
-    const { data: allRows, error } = await query;
-    if (error) throw error;
+    if (sort === 'release_asc') {
+      query = query.order('release_date', { ascending: true, nullsFirst: true });
+    } else if (sort === 'chronological') {
+      query = query.order('chronological_order', { ascending: true, nullsFirst: false });
+    } else if (sort === 'popularity') {
+      query = query.order('popularity', { ascending: false, nullsFirst: false });
+    } else if (sort === 'rating') {
+      query = query.order('vote_average', { ascending: false, nullsFirst: false });
+    } else {
+      query = query.order('release_date', { ascending: false, nullsFirst: false });
+    }
 
-    let filtered = (allRows || []).map((m: any) => ({
-      ...m,
-      phase_name: m.phases?.name || null,
-      phase_slug: m.phases?.slug || null,
-      saga_name: m.sagas?.name || null,
-      saga_slug: m.sagas?.slug || null,
-      _genres: (m.movie_genres || []).map((mg: any) => mg.genres).filter(Boolean),
-    }));
+    query = query.range((page - 1) * pageSize, page * pageSize - 1);
 
-    if (phase) filtered = filtered.filter((m) => m.phase_slug === phase);
-    if (saga) filtered = filtered.filter((m) => m.saga_slug === saga);
-    if (genre) filtered = filtered.filter((m) => m._genres.some((g: any) => g.slug === genre));
+    const [moviesResult, facetResult, genresResult] = await Promise.all([
+      query,
+      supabase
+        .from('movies')
+        .select('release_date')
+        .eq('status', 'published')
+        .is('deleted_at', null)
+        .not('release_date', 'is', null),
+      supabase.from('genres').select('id, tmdb_id, name, slug').order('name', { ascending: true }),
+    ]);
 
-    filtered.sort((a, b) => {
-      if (sort === 'release_asc') return String(a.release_date || '').localeCompare(String(b.release_date || ''));
-      if (sort === 'chronological') return (a.chronological_order ?? 9999) - (b.chronological_order ?? 9999);
-      if (sort === 'popularity') return (b.popularity ?? 0) - (a.popularity ?? 0);
-      if (sort === 'rating') return (b.vote_average ?? 0) - (a.vote_average ?? 0);
-      return String(b.release_date || '').localeCompare(String(a.release_date || ''));
-    });
-
-    const total = filtered.length;
-    const paged = filtered.slice((page - 1) * pageSize, page * pageSize);
-
-    const { data: facetRows } = await supabase
-      .from('movies')
-      .select('release_date')
-      .eq('status', 'published')
-      .is('deleted_at', null)
-      .not('release_date', 'is', null);
+    if (moviesResult.error) throw moviesResult.error;
+    if (facetResult.error) throw facetResult.error;
+    if (genresResult.error) throw genresResult.error;
 
     const years = Array.from(
-      new Set((facetRows || []).map((r: any) => String(r.release_date).slice(0, 4)).filter((y) => y.length === 4))
+      new Set((facetResult.data || []).map((r: any) => String(r.release_date).slice(0, 4)).filter((y) => y.length === 4))
     ).sort((a, b) => b.localeCompare(a));
-
-    const { data: genres } = await supabase.from('genres').select('*').order('name', { ascending: true });
+    const items = (moviesResult.data || []).map((movie: any) => ({
+      ...movie,
+      phase_name: movie.phases?.name || null,
+      phase_slug: movie.phases?.slug || null,
+      saga_name: movie.sagas?.name || null,
+      saga_slug: movie.sagas?.slug || null,
+      _genres: (movie.movie_genres || []).map((movieGenre: any) => movieGenre.genres).filter(Boolean),
+    }));
 
     res.json({
-      items: paged,
-      total,
+      items,
+      total: moviesResult.count || 0,
       page,
       pageSize,
-      totalPages: Math.max(1, Math.ceil(total / pageSize)),
-      facets: { years, genres: genres || [] },
+      totalPages: Math.max(1, Math.ceil((moviesResult.count || 0) / pageSize)),
+      facets: { years, genres: genresResult.data || [] },
     });
   } catch (err: any) {
     res.status(500).json({ error: err.message || 'Failed to load movies' });
@@ -429,45 +442,46 @@ publicRouter.get('/series', async (req, res) => {
     const year = String(req.query.year || '').trim();
     const seriesStatus = String(req.query.seriesStatus || '').trim();
     const sort = String(req.query.sort || 'release_desc');
-    const page = Math.max(1, Number(req.query.page || 1));
+    const requestedPage = Number(req.query.page || 1);
+    const page = Number.isFinite(requestedPage) ? Math.max(1, Math.floor(requestedPage)) : 1;
     const pageSize = 24;
+    const phaseRelation = phase ? 'phases!inner(name, slug)' : 'phases(name, slug)';
+    const sagaRelation = saga ? 'sagas!inner(name, slug)' : 'sagas(name, slug)';
 
     let query = supabase
       .from('series')
-      .select('*, phases(name, slug), sagas(name, slug)')
+      .select(`*, ${phaseRelation}, ${sagaRelation}`, { count: 'exact' })
       .eq('status', 'published')
       .is('deleted_at', null);
 
     if (q) query = query.or(`title.ilike.%${q}%,overview.ilike.%${q}%`);
     if (year) query = query.like('first_air_date', `${year}%`);
     if (seriesStatus) query = query.eq('series_status', seriesStatus);
+    if (phase) query = query.eq('phases.slug', phase);
+    if (saga) query = query.eq('sagas.slug', saga);
 
-    const { data, error } = await query;
+    if (sort === 'release_asc') {
+      query = query.order('first_air_date', { ascending: true, nullsFirst: true });
+    } else if (sort === 'chronological') {
+      query = query.order('chronological_order', { ascending: true, nullsFirst: false });
+    } else {
+      query = query.order('first_air_date', { ascending: false, nullsFirst: false });
+    }
+    query = query.range((page - 1) * pageSize, page * pageSize - 1);
+
+    const { data, error, count } = await query;
     if (error) throw error;
-
-    let filtered = (data || []).map((sr: any) => ({
-      ...sr,
-      phase_name: sr.phases?.name || null,
-      phase_slug: sr.phases?.slug || null,
-      saga_name: sr.sagas?.name || null,
-      saga_slug: sr.sagas?.slug || null,
-    }));
-
-    if (phase) filtered = filtered.filter((s) => s.phase_slug === phase);
-    if (saga) filtered = filtered.filter((s) => s.saga_slug === saga);
-
-    filtered.sort((a, b) => {
-      if (sort === 'release_asc') return String(a.first_air_date || '').localeCompare(String(b.first_air_date || ''));
-      if (sort === 'chronological') return (a.chronological_order ?? 9999) - (b.chronological_order ?? 9999);
-      return String(b.first_air_date || '').localeCompare(String(a.first_air_date || ''));
-    });
-
-    const total = filtered.length;
     res.json({
-      items: filtered.slice((page - 1) * pageSize, page * pageSize),
-      total,
+      items: (data || []).map((item: any) => ({
+        ...item,
+        phase_name: item.phases?.name || null,
+        phase_slug: item.phases?.slug || null,
+        saga_name: item.sagas?.name || null,
+        saga_slug: item.sagas?.slug || null,
+      })),
+      total: count || 0,
       page,
-      totalPages: Math.max(1, Math.ceil(total / pageSize)),
+      totalPages: Math.max(1, Math.ceil((count || 0) / pageSize)),
     });
   } catch (err: any) {
     res.status(500).json({ error: err.message || 'Failed to load series' });

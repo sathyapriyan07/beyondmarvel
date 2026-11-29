@@ -41,7 +41,7 @@ export function HomePage() {
     return (
       <div className="space-y-14 pb-16">
         <LoadingSkeleton variant="hero" />
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-12">
+        <div className="max-w-360 mx-auto px-4 sm:px-8 space-y-12">
           <LoadingSkeleton count={6} variant="poster" />
           <LoadingSkeleton count={4} variant="landscape" />
         </div>
@@ -121,9 +121,9 @@ export function HomePage() {
         trailerUrl={heroTrailerUrl}
       />
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-16 pt-10 sm:space-y-24 sm:pt-14">
+      <div className="max-w-360 mx-auto px-4 sm:px-8 space-y-16 pt-10 sm:space-y-24 sm:pt-14">
         {!hasContent && (
-          <div className="bm-brutal-panel mx-auto max-w-2xl bg-[#151515] p-8 text-left sm:p-10">
+          <div className="bm-brutal-panel mx-auto max-w-2xl bg-secondary p-8 text-left sm:p-10">
             <h2 className="font-display text-2xl font-semibold text-white">No Published Catalog Yet</h2>
             <p className="text-sm text-[#A1A1AA] mt-2">
               Your database starts clean. Import titles from TMDB or publish movies, series, phases, and timelines in the Admin CMS.
@@ -207,28 +207,28 @@ export function HomePage() {
                     subtitle={section.subtitle}
                     number={sectionIndex + 1}
                   />
-                  <div className="grid auto-rows-[8.5rem] grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:auto-rows-[9rem] lg:grid-cols-12">
+                  <div className="grid auto-rows-34 grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:auto-rows-36 lg:grid-cols-12">
                     {hubs.map((hub) => {
                       const Icon = hub.icon;
                       const toneClass =
                         hub.tone === 'paper'
                           ? 'bg-[#F3F0E8] text-[#111111] border-[#F3F0E8]'
                           : hub.tone === 'red'
-                          ? 'bg-[#E62429] text-white border-[#E62429]'
+                          ? 'bg-[#E62429] text-white border-accent'
                           : hub.tone === 'signal'
-                          ? 'bg-[#F5D547] text-[#111111] border-[#F5D547]'
-                          : 'bg-[#151515] text-[#F3F0E8] border-[#77736A]';
+                          ? 'bg-[#F5D547] text-[#111111] border-signal-yellow'
+                          : 'bg-secondary text-text-primary border-[#77736A]';
                       const numberClass =
-                        hub.tone === 'paper' || hub.tone === 'signal' ? 'text-[#111111]/65' : 'text-[#F5D547]';
+                        hub.tone === 'paper' || hub.tone === 'signal' ? 'text-[#111111]/65' : 'text-signal-yellow';
                       return (
                         <Link
                           key={hub.to}
                           to={hub.to}
-                          className={`bm-brutal-frame group relative flex min-h-36 flex-col justify-between overflow-hidden border-2 p-4 transition-[background-color,border-color,box-shadow] duration-150 hover:border-[#E62429] hover:shadow-[6px_6px_0_#E62429] sm:p-5 ${hub.span} ${toneClass} ${
+                          className={`bm-brutal-frame group relative flex min-h-36 flex-col justify-between overflow-hidden border-2 p-4 transition-[background-color,border-color,box-shadow] duration-150 hover:border-accent hover:shadow-[6px_6px_0_#E62429] sm:p-5 ${hub.span} ${toneClass} ${
                             hub.number === '01' ? 'min-h-64 sm:min-h-72' : ''
                           }`}
                         >
-                          <span className={`font-mono-tabular text-xs ${numberClass}`}>{hub.number}</span>
+                          <span className={`font-number text-xs ${numberClass}`}>{hub.number}</span>
                           <div>
                             <div className="mb-3 flex items-center justify-between gap-3">
                               <Icon className="h-5 w-5" aria-hidden="true" />
@@ -264,7 +264,7 @@ export function HomePage() {
                         <Link
                           key={timeline.id}
                           to={`/timeline?mode=${encodeURIComponent(timeline.slug)}`}
-                          className="inline-flex min-h-10 items-center border-2 border-[#77736A] bg-[#151515] px-3 text-xs font-medium text-[#F3F0E8] transition-colors hover:border-[#F5D547] hover:text-[#F5D547]"
+                          className="inline-flex min-h-10 items-center border-2 border-[#77736A] bg-secondary px-3 text-xs font-medium text-text-primary transition-colors hover:border-signal-yellow hover:text-signal-yellow"
                         >
                           {timeline.title}
                         </Link>
@@ -284,14 +284,14 @@ export function HomePage() {
                         return (
                           <Link key={item.id} to={link} className="group w-64 shrink-0 snap-start sm:w-72 lg:w-80">
                             <div className="mb-3 flex h-8 items-center gap-3">
-                              <span className="relative z-10 inline-flex h-8 w-8 items-center justify-center border-2 border-[#F5D547] bg-[#0B0B0B] font-mono-tabular text-xs text-[#F5D547]">
+                              <span className="relative z-10 inline-flex h-8 w-8 items-center justify-center border-2 border-signal-yellow bg-canvas font-number text-xs text-signal-yellow">
                                 {String(item.sequence_number).padStart(2, '0')}
                               </span>
-                              <span className="font-mono-tabular text-xs text-[#A5A5A5]">
+                              <span className="font-mono-tabular text-xs text-text-secondary">
                                 {item.timeline_year || 'MCU'}
                               </span>
                             </div>
-                            <div className="bm-brutal-frame relative aspect-[16/9] overflow-hidden bg-[#1C1E25] transition-colors duration-150 group-hover:border-[#E62429]">
+                            <div className="bm-brutal-frame relative aspect-video overflow-hidden bg-[#1C1E25] transition-colors duration-150 group-hover:border-accent">
                               <Artwork
                                 src={item.poster_url}
                                 alt={item.title}
@@ -301,11 +301,11 @@ export function HomePage() {
                                 className="transition-transform duration-300 group-hover:scale-[1.025]"
                               />
                             </div>
-                            <div className="mt-3 border-l-2 border-[#E62429] pl-3">
-                              <h3 className="font-display text-lg font-semibold leading-tight text-white group-hover:text-[#F5D547] transition-colors">
+                            <div className="mt-3 border-l-2 border-accent pl-3">
+                              <h3 className="font-display text-lg font-semibold leading-tight text-white group-hover:text-signal-yellow transition-colors">
                                 {item.title}
                               </h3>
-                              <p className="mt-1 text-xs text-[#A5A5A5]">
+                              <p className="mt-1 text-xs text-text-secondary">
                                 {item.phase_name || (item.item_type === 'series' ? 'Series' : 'Film')}
                               </p>
                             </div>
@@ -336,6 +336,18 @@ export function HomePage() {
                         <PhaseCard key={phase.id} phase={phase} />
                       ))}
                     </ContentGrid>
+                  ) : section.layout_type === 'timeline' ? (
+                    <div className="relative space-y-4">
+                      <div className="absolute bottom-4 left-4 top-4 w-0.5 bg-[#77736A]" aria-hidden="true" />
+                      {items.map((phase: any, index: number) => (
+                        <div key={phase.id} className="relative grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-4">
+                          <span className="relative z-10 inline-flex h-8 w-8 items-center justify-center border-2 border-signal-yellow bg-canvas font-number text-xs text-signal-yellow">
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                          <PhaseCard phase={phase} />
+                        </div>
+                      ))}
+                    </div>
                   ) : (
                     <ContentRail variant="landscape">
                       {items.map((phase: any) => (
@@ -367,6 +379,18 @@ export function HomePage() {
                         <CollectionCard key={coll.id} collection={coll} sequence={index + 1} />
                       ))}
                     </ContentGrid>
+                  ) : section.layout_type === 'timeline' ? (
+                    <div className="relative space-y-4">
+                      <div className="absolute bottom-4 left-4 top-4 w-0.5 bg-[#77736A]" aria-hidden="true" />
+                      {items.map((coll: any, index: number) => (
+                        <div key={coll.id} className="relative grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-4">
+                          <span className="relative z-10 inline-flex h-8 w-8 items-center justify-center border-2 border-signal-yellow bg-canvas font-number text-xs text-signal-yellow">
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                          <CollectionCard collection={coll} sequence={index + 1} />
+                        </div>
+                      ))}
+                    </div>
                   ) : (
                     <ContentRail variant="landscape">
                       {items.map((coll: any, index: number) => (
@@ -398,13 +422,32 @@ export function HomePage() {
                         <CharacterCard key={ch.id} character={ch} />
                       ))}
                     </ContentGrid>
+                  ) : section.layout_type === 'timeline' ? (
+                    <div className="relative space-y-4">
+                      <div className="absolute bottom-4 left-4 top-4 w-0.5 bg-[#77736A]" aria-hidden="true" />
+                      {items.map((ch: any, index: number) => (
+                        <div key={ch.id} className="relative grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-4">
+                          <span className="relative z-10 inline-flex h-8 w-8 items-center justify-center border-2 border-signal-yellow bg-canvas font-mono-tabular text-xs text-signal-yellow">
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                          <div>
+                            {ch.first_appearance_text && (
+                              <p className="mb-2 font-mono-tabular text-xs text-text-secondary">
+                                {ch.first_appearance_text}
+                              </p>
+                            )}
+                            <CharacterCard character={ch} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   ) : (
                     <div className="grid gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-8">
                       <Link
                         to={`/characters/${items[0].slug}`}
-                        className="bm-brutal-frame group overflow-hidden bg-[#151515] transition-colors hover:border-[#E62429]"
+                        className="bm-brutal-frame group overflow-hidden bg-secondary transition-colors hover:border-accent"
                       >
-                        <div className="relative aspect-[4/3] overflow-hidden bg-[#1C1E25]">
+                        <div className="relative aspect-4/3 overflow-hidden bg-[#1C1E25]">
                           <Artwork
                             src={items[0].portrait_url}
                             alt={items[0].name}
@@ -413,28 +456,28 @@ export function HomePage() {
                             variant="portrait"
                             className="transition-transform duration-300 group-hover:scale-[1.025]"
                           />
-                          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B0B0B]/90 to-transparent" />
+                          <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-canvas/90 to-transparent" />
                         </div>
                         <div className="space-y-3 border-t-2 border-[#77736A] p-4 sm:p-5">
                           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                             {items[0].first_appearance_text && (
-                              <p className="font-mono-tabular text-xs text-[#F5D547]">
+                              <p className="font-mono-tabular text-xs text-signal-yellow">
                                 First appearance · {items[0].first_appearance_text}
                               </p>
                             )}
                             {items[0].species && (
-                              <p className="text-xs text-[#A5A5A5]">{items[0].species}</p>
+                              <p className="text-xs text-text-secondary">{items[0].species}</p>
                             )}
                           </div>
-                          <h3 className="font-display text-2xl font-semibold leading-tight text-white sm:text-3xl">
+                          <h3 className="font-display text-2xl font-bold leading-tight text-white sm:text-3xl">
                             {items[0].name}
                           </h3>
                           {items[0].biography && (
-                            <p className="line-clamp-4 text-sm leading-relaxed text-[#A5A5A5]">
+                            <p className="line-clamp-4 text-sm leading-relaxed text-text-secondary">
                               {items[0].biography}
                             </p>
                           )}
-                          <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#F3F0E8]">
+                          <span className="inline-flex items-center gap-2 text-xs font-semibold text-text-primary">
                             Character profile <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                           </span>
                         </div>
@@ -470,6 +513,18 @@ export function HomePage() {
                         <CastCard key={person.id} person={person} />
                       ))}
                     </ContentGrid>
+                  ) : section.layout_type === 'timeline' ? (
+                    <div className="relative space-y-4">
+                      <div className="absolute bottom-4 left-4 top-4 w-0.5 bg-[#77736A]" aria-hidden="true" />
+                      {items.map((person: any, index: number) => (
+                        <div key={person.id} className="relative grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-4">
+                          <span className="relative z-10 inline-flex h-8 w-8 items-center justify-center border-2 border-signal-yellow bg-canvas font-number text-xs text-signal-yellow">
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                          <CastCard person={person} />
+                        </div>
+                      ))}
+                    </div>
                   ) : (
                     <ContentRail variant="cast">
                       {items.map((person: any) => (
@@ -523,6 +578,7 @@ export function HomePage() {
                     {items.map((item: any) => (
                       <div key={item.id}>{renderItem(item)}</div>
                     ))}
+                  </ContentGrid>
                 ) : section.layout_type === 'timeline' ? (
                   <div className="relative space-y-4">
                     <div className="absolute bottom-4 left-4 top-4 w-0.5 bg-[#77736A]" aria-hidden="true" />
@@ -530,12 +586,12 @@ export function HomePage() {
                       const date = item.timeline_year || item.release_date || item.first_air_date;
                       return (
                         <div key={item.id} className="relative grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-4">
-                          <span className="relative z-10 inline-flex h-8 w-8 items-center justify-center border-2 border-[#F5D547] bg-[#0B0B0B] font-mono-tabular text-xs text-[#F5D547]">
+                          <span className="relative z-10 inline-flex h-8 w-8 items-center justify-center border-2 border-signal-yellow bg-canvas font-number text-xs text-signal-yellow">
                             {String(index + 1).padStart(2, '0')}
                           </span>
                           <div className="min-w-0">
                             {date && (
-                              <p className="mb-2 font-mono-tabular text-xs text-[#A5A5A5]">
+                              <p className="mb-2 font-mono-tabular text-xs text-text-secondary">
                                 {typeof date === 'string' && date.includes('-') ? formatYear(date) : date}
                               </p>
                             )}
@@ -545,7 +601,6 @@ export function HomePage() {
                       );
                     })}
                   </div>
-                  </ContentGrid>
                 ) : (
                   <ContentRail variant={railVariant}>
                     {items.map((item: any) => (

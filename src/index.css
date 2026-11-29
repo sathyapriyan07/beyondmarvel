@@ -3,9 +3,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Be Vietnam Pro', sans-serif;
-  --font-mono: 'Be Vietnam Pro', sans-serif;
-  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
   --color-canvas: #0B0B0B;
   --color-secondary: #151515;
   --color-elevated: #1D1D1D;
@@ -42,7 +42,16 @@
   pre,
   kbd,
   samp {
-    font-family: 'Be Vietnam Pro', sans-serif;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Space Grotesk', sans-serif;
   }
 
   html {
@@ -54,6 +63,7 @@
   body {
     background-color: #0B0B0B;
     color: var(--bm-text);
+    font-weight: 400;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -387,7 +397,7 @@
 .admin-site [class~='font-bold'],
 .admin-site [class~='font-extrabold'],
 .admin-site [class~='font-black'] {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .public-site h1.font-display {
@@ -485,7 +495,14 @@
 }
 
 .font-mono-tabular {
-  font-family: 'Be Vietnam Pro', sans-serif;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-number {
+  font-family: var(--font-display);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 

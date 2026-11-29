@@ -7,6 +7,7 @@ const { slugify, uid } = await import('../server/db.ts');
 const { isSupabaseConfigured, hasSupabaseServiceRole, sanitizePostgrestSearch } = await import('../server/supabase.ts');
 const { getAuthStatus } = await import('../server/auth.ts');
 const { getYouTubeVideoId } = await import('../shared/youtube.ts');
+const { selectImportantCrew, selectPrincipalCast } = await import('../shared/tmdb-credits.ts');
 
 test('mock/seed data has been removed from server/db.ts', () => {
   const dbSource = fs.readFileSync(path.resolve(process.cwd(), 'server', 'db.ts'), 'utf8');
@@ -64,4 +65,27 @@ test('YouTube trailer links accept supported formats and reject invalid sources'
   assert.equal(getYouTubeVideoId(`http://youtube.com/watch?v=${videoId}`), null);
   assert.equal(getYouTubeVideoId(`https://youtube.com.evil.example/watch?v=${videoId}`), null);
   assert.equal(getYouTubeVideoId('not a url'), null);
+});
+
+test('TMDB credit selection keeps top-billed cast and key crew only', () => {
+  const cast = Array.from({ length: 18 }, (_, index) => ({ id: index + 1, order: 18 - index }));
+  assert.deepEqual(
+    selectPrincipalCast(cast).map((credit: { id: number }) => credit.id),
+    Array.from({ length: 15 }, (_, index) => 18 - index)
+  );
+
+  const crew = [
+    { id: 1, job: 'Production Assistant' },
+    { id: 2, job: 'Producer' },
+    { id: 3, job: 'Director' },
+    { id: 3, job: 'Director' },
+    { id: 4, job: 'Writer' },
+  ];
+  assert.deepEqual(
+    selectImportantCrew(crew).map((credit: { id: number }) => credit.id),
+    [3, 4, 2]
+  );
+
+  const manyCrew = Array.from({ length: 25 }, (_, index) => ({ id: index + 10, job: 'Producer' }));
+  assert.equal(selectImportantCrew(manyCrew).length, 20);
 });

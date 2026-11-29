@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
@@ -9,12 +9,16 @@ import { Button, CMS_INPUT_CLASS } from '../../components/ui/Primitives';
 
 export function AdminLoginPage() {
   usePageMeta('Admin Sign In', 'Private administrator access for BeyondMarvel CMS.');
-  const { login, bootstrap } = useAdminAuth();
+  const { login, bootstrap, isAuthenticated, isRestoring, authError } = useAdminAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const redirectTo = (location.state as any)?.from || '/admin';
 
-  const statusQuery = useQuery({ queryKey: ['admin-auth-status'], queryFn: adminApi.authStatus });
+  const statusQuery = useQuery({
+    queryKey: ['admin-auth-status'],
+    queryFn: adminApi.authStatus,
+    staleTime: 0,
+  });
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -25,6 +29,12 @@ export function AdminLoginPage() {
   const supabaseConfigured = statusQuery.data?.supabaseConfigured ?? true;
   const schemaReady = statusQuery.data?.schemaReady ?? true;
   const needsBootstrap = statusQuery.data?.needsBootstrap ?? false;
+
+  useEffect(() => {
+    if (!isRestoring && isAuthenticated) {
+      navigate(redirectTo, { replace: true });
+    }
+  }, [isAuthenticated, isRestoring, navigate, redirectTo]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,9 +78,9 @@ export function AdminLoginPage() {
             : 'Public registration is disabled. Sign in with your Supabase administrator account.'}
         </p>
 
-        {error && (
-          <div className="mt-4 rounded-xl ring-1 ring-inset ring-[#E62429]/45 bg-[#E62429]/12 px-3.5 py-2.5 text-sm text-white">
-            {error}
+        {(error || authError) && (
+          <div className="mt-4 rounded-xl ring-1 ring-inset ring-accent/45 bg-accent/12 px-3.5 py-2.5 text-sm text-white">
+            {error || authError}
           </div>
         )}
 

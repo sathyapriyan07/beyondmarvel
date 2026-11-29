@@ -54,7 +54,9 @@ const AdminProfilePage = lazy(() => import('./pages/admin/AdminProfilePage').the
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 30_000,
+      staleTime: 2 * 60_000,
+      gcTime: 15 * 60_000,
+      refetchOnWindowFocus: false,
       retry: 1,
     },
   },
@@ -83,7 +85,7 @@ function NotFoundPage() {
       <div className="pt-2">
         <Link
           to="/"
-          className="inline-flex items-center justify-center h-10 px-6 rounded-xl bg-[#E62429] hover:bg-[#CF1D22] text-sm font-semibold text-white transition-colors"
+          className="inline-flex items-center justify-center h-10 px-6 rounded-xl bg-accent hover:bg-[#CF1D22] text-sm font-semibold text-white transition-colors"
         >
           Return Home
         </Link>

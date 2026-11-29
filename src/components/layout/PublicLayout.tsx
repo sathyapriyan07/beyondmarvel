@@ -30,7 +30,7 @@ export function PublicLayout() {
   return (
     <div
       data-theme={theme}
-      className="public-site min-h-screen flex flex-col bg-[#08090D] text-white"
+      className="public-site min-h-screen flex flex-col bg-canvas text-white"
     >
       <Navbar
         onOpenSearch={() => setSearchOpen(true)}

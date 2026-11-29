@@ -31,7 +31,7 @@ export function MovieDetailPage() {
     return (
       <div className="space-y-8 pb-16">
         <LoadingSkeleton variant="hero" />
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <div className="max-w-360 mx-auto px-4 sm:px-8">
           <LoadingSkeleton count={6} variant="poster" />
         </div>
       </div>
@@ -66,7 +66,6 @@ export function MovieDetailPage() {
         trailerUrl={trailerUrl}
         logo={movie.custom_logo_url || movie.logo_url}
         kicker={[
-          movie.saga_name,
           movie.phase_name,
           movie.timeline_year ? `Timeline ${movie.timeline_year}` : null,
         ]
@@ -105,7 +104,7 @@ export function MovieDetailPage() {
         }
       />
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-6 space-y-12">
+      <div className="max-w-360 mx-auto px-4 sm:px-8 pt-6 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
           <div className="lg:col-span-2 space-y-10 min-w-0">
             {principalPeople.length > 0 && (

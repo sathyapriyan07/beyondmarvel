@@ -9,11 +9,11 @@ type ButtonSize = 'sm' | 'md' | 'lg';
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   primary: 'bg-[#F2EEE2] text-[#111111] border-2 border-[#F2EEE2] hover:bg-white',
-  accent: 'bg-[#E62429] text-white border-2 border-[#E62429] hover:bg-[#CF1D22]',
+  accent: 'bg-accent text-white border-2 border-[#E62429] hover:bg-[#CF1D22]',
   secondary: 'bg-[#202020] text-white border-2 border-[#77736A] hover:bg-[#2B2B2B]',
   glass: 'bg-[#171717] text-white border-2 border-[#77736A] hover:bg-[#242424]',
   ghost: 'bg-transparent text-[#C5C1B7] border-2 border-transparent hover:text-white hover:bg-white/5',
-  danger: 'bg-transparent text-[#FF777A] border-2 border-[#E62429] hover:bg-[#E62429] hover:text-white',
+  danger: 'bg-transparent text-[#FF777A] border-2 border-[#E62429] hover:bg-accent hover:text-white',
 };
 
 const BUTTON_SIZES: Record<ButtonSize, string> = {
@@ -38,7 +38,7 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const classes = cn(
-    'inline-flex items-center justify-center font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62429]',
+    'inline-flex items-center justify-center font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
     BUTTON_VARIANTS[variant],
     BUTTON_SIZES[size],
     className
@@ -69,7 +69,7 @@ export function IconButton({
     <button
       type={type}
       className={cn(
-        'inline-flex items-center justify-center w-10 h-10 rounded-none bg-[#171717] text-[#C5C1B7] hover:text-white border-2 border-[#77736A] hover:border-white transition-colors duration-150 shrink-0 cursor-pointer disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62429]',
+        'inline-flex items-center justify-center w-10 h-10 rounded-none bg-[#171717] text-[#C5C1B7] hover:text-white border-2 border-[#77736A] hover:border-white transition-colors duration-150 shrink-0 cursor-pointer disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
         className
       )}
       {...rest}
@@ -91,8 +91,8 @@ export function Badge({
   className?: string;
 }) {
   const tones = {
-    neutral: 'text-[#A1A1AA] bg-white/5 ring-white/10',
-    accent: 'text-white bg-[#E62429]/20 ring-[#E62429]/40',
+    neutral: 'text-text-secondary bg-white/5 ring-white/10',
+    accent: 'text-white bg-accent/20 ring-[#E62429]/40',
     success: 'text-emerald-300 bg-emerald-500/15 ring-emerald-500/30',
     warning: 'text-amber-300 bg-amber-500/15 ring-amber-500/30',
   };
@@ -120,10 +120,10 @@ export function MetadataRow({
   const clean = items.filter((v): v is string | number => v !== null && v !== undefined && v !== false && String(v).trim() !== '');
   if (clean.length === 0) return null;
   return (
-    <div className={cn('flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-[#A1A1AA] font-mono-tabular', className)}>
+    <div className={cn('flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-text-secondary font-mono-tabular', className)}>
       {clean.map((item, idx) => (
         <span key={`${idx}-${item}`} className="inline-flex items-center gap-2">
-          {idx > 0 && <span aria-hidden="true" className="text-[#71717A]">·</span>}
+          {idx > 0 && <span aria-hidden="true" className="text-text-muted">·</span>}
           <span>{item}</span>
         </span>
       ))}
@@ -153,16 +153,16 @@ export function FilterDropdown({
         aria-label={label || placeholder || 'Filter'}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full appearance-none h-10 pl-3.5 pr-9 rounded-none bg-[#171717] text-sm text-white border-2 border-[#77736A] hover:border-[#F2EEE2] focus:outline-none focus:ring-2 focus:ring-[#E62429] transition-colors cursor-pointer"
+        className="w-full appearance-none h-10 pl-3.5 pr-9 rounded-none bg-[#171717] text-sm text-white border-2 border-[#77736A] hover:border-[#F2EEE2] focus:outline-none focus:ring-2 focus:ring-accent transition-colors cursor-pointer"
       >
         {placeholder && <option value="">{placeholder}</option>}
         {options.map((opt) => (
-          <option key={opt.value} value={opt.value} className="bg-[#101116] text-white">
+          <option key={opt.value} value={opt.value} className="bg-secondary text-white">
             {opt.label}
           </option>
         ))}
       </select>
-      <ChevronDown className="w-4 h-4 text-[#71717A] pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+      <ChevronDown className="w-4 h-4 text-text-muted pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
     </div>
   );
 }
@@ -182,7 +182,7 @@ export function TabNavigation<T extends string>({
 }) {
   return (
     <div className={cn('border-b-2 border-[#77736A] bg-[#101010]', className)}>
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 flex items-center gap-6 overflow-x-auto no-scrollbar">
+      <div className="max-w-360 mx-auto px-4 sm:px-8 flex items-center gap-6 overflow-x-auto no-scrollbar">
         {tabs.map((t) => {
           const isActive = active === t.id;
           return (
@@ -197,13 +197,13 @@ export function TabNavigation<T extends string>({
             >
               <span>{t.label}</span>
               {typeof t.count === 'number' && t.count > 0 && (
-                <span className="ml-1.5 text-xs font-mono-tabular text-[#71717A]">({t.count})</span>
+                <span className="ml-1.5 text-xs font-mono-tabular text-text-muted">({t.count})</span>
               )}
               {isActive && (
                 <motion.span
                   layoutId={layoutId}
                   transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute left-0 right-0 bottom-0 h-0.5 bg-[#E62429] rounded-full"
+                  className="absolute left-0 right-0 bottom-0 h-0.5 bg-accent rounded-full"
                 />
               )}
             </button>
@@ -235,10 +235,10 @@ export function PageTransition({
 
 // Shared editorial CMS styling constants
 export const CMS_INPUT_CLASS =
-  'w-full h-10 px-3.5 rounded-none bg-[#111111] text-sm text-[#F2EEE2] placeholder-[#98948B] border-2 border-[#77736A] focus:outline-none focus:border-[#E62429] focus:ring-2 focus:ring-[#E62429] transition-colors';
+  'w-full h-10 px-3.5 rounded-none bg-[#111111] text-sm text-[#F2EEE2] placeholder-[#98948B] border-2 border-[#77736A] focus:outline-none focus:border-[#E62429] focus:ring-2 focus:ring-accent transition-colors';
 
 export const CMS_TEXTAREA_CLASS =
-  'w-full px-3.5 py-2.5 rounded-none bg-[#111111] text-sm text-[#F2EEE2] placeholder-[#98948B] border-2 border-[#77736A] focus:outline-none focus:border-[#E62429] focus:ring-2 focus:ring-[#E62429] transition-colors';
+  'w-full px-3.5 py-2.5 rounded-none bg-[#111111] text-sm text-[#F2EEE2] placeholder-[#98948B] border-2 border-[#77736A] focus:outline-none focus:border-[#E62429] focus:ring-2 focus:ring-accent transition-colors';
 
 export const CMS_PANEL_CLASS =
   'bm-brutal-panel rounded-none bg-[#171717] border-2 border-[#77736A]';

@@ -69,13 +69,13 @@ export function AdminDashboardPage() {
           </Link>
           <Link
             to="/admin/movies/new"
-            className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-[#181A20] ring-1 ring-inset ring-white/10 hover:ring-white/25 text-xs font-medium text-white transition-all"
+            className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-[#181A20] ring-1 ring-inset ring-white/10 hover:ring-white/25 text-xs font-semibold text-white transition-all"
           >
             <Plus className="w-4 h-4" /> New Movie
           </Link>
           <Link
             to="/admin/sync"
-            className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-[#181A20] ring-1 ring-inset ring-white/10 hover:ring-white/25 text-xs font-medium text-white transition-all"
+            className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-[#181A20] ring-1 ring-inset ring-white/10 hover:ring-white/25 text-xs font-semibold text-white transition-all"
           >
             <RefreshCw className="w-4 h-4" /> Sync Manager
           </Link>
@@ -108,7 +108,7 @@ export function AdminDashboardPage() {
             className="rounded-2xl ring-1 ring-inset ring-white/10 bg-[#101116] hover:bg-[#181A20] hover:ring-white/25 p-4 transition-all"
           >
             <p className="text-xs text-[#A1A1AA]">{s.label}</p>
-            <p className="text-2xl font-bold font-mono-tabular text-white mt-1.5">{s.value}</p>
+            <p className="font-number text-2xl text-white mt-1.5">{s.value}</p>
           </Link>
         ))}
       </div>

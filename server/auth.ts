@@ -24,6 +24,14 @@ export type AdminPrincipal = {
   last_login_at: string | null;
 };
 
+export class InvalidAdminSessionError extends Error {}
+
+type AdminSessionResult = {
+  token: string;
+  refreshToken: string;
+  user: AdminPrincipal;
+};
+
 export interface AuthenticatedRequest extends Request {
   admin?: AdminPrincipal;
   accessToken?: string;
@@ -107,7 +115,7 @@ export async function bootstrapAdminUser(
   email: string,
   password: string,
   displayName: string
-): Promise<{ token: string; user: AdminPrincipal }> {
+): Promise<AdminSessionResult> {
   if (!isSupabaseConfigured() || !hasSupabaseServiceRole()) {
     throw new Error('SUPABASE_URL, SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY must be configured before claiming the initial admin.');
   }
@@ -161,6 +169,7 @@ export async function bootstrapAdminUser(
 
   return {
     token: signInData.session.access_token,
+    refreshToken: signInData.session.refresh_token,
     user: toPrincipal(profile as AdminProfile),
   };
 }
@@ -168,7 +177,7 @@ export async function bootstrapAdminUser(
 export async function authenticateAdmin(
   email: string,
   password: string
-): Promise<{ token: string; user: AdminPrincipal }> {
+): Promise<AdminSessionResult> {
   if (!isSupabaseConfigured()) {
     throw new Error('Supabase is not configured. Set SUPABASE_URL and SUPABASE_ANON_KEY in server secrets.');
   }
@@ -198,6 +207,32 @@ export async function authenticateAdmin(
   await touchAdminLastLogin(userClient, profile.id);
   return {
     token: accessToken,
+    refreshToken: data.session.refresh_token,
+    user: toPrincipal(profile),
+  };
+}
+
+export async function refreshAdminSession(refreshToken: string): Promise<AdminSessionResult> {
+  const anonClient = getSupabaseAnonClient();
+  const { data, error } = await anonClient.auth.refreshSession({ refresh_token: refreshToken });
+
+  if (error || !data.session || !data.user) {
+    const status = (error as { status?: number } | null)?.status;
+    if (status === 429 || (status !== undefined && status >= 500)) {
+      throw new Error(error?.message || 'Supabase authentication is temporarily unavailable.');
+    }
+    throw new InvalidAdminSessionError(error?.message || 'Admin session expired.');
+  }
+
+  const userClient = getSupabaseUserClient(data.session.access_token);
+  const profile = await fetchAdminProfile(userClient, data.user.id);
+  if (!profile || !profile.is_active) {
+    throw new InvalidAdminSessionError('This administrator profile is disabled or no longer exists.');
+  }
+
+  return {
+    token: data.session.access_token,
+    refreshToken: data.session.refresh_token,
     user: toPrincipal(profile),
   };
 }

@@ -14,7 +14,11 @@ async function request<T>(url: string, options: RequestInit = {}, token?: string
   if (token) {
     headers.Authorization = `Bearer ${token}`;
   }
-  const res = await fetch(url, { ...options, headers });
+  const res = await fetch(url, {
+    credentials: options.credentials ?? 'same-origin',
+    ...options,
+    headers,
+  });
   let data: any;
   try {
     data = await res.json();
@@ -95,6 +99,10 @@ export const adminApi = {
     request<{ token: string; user: any }>('/api/admin/auth/bootstrap', { method: 'POST', body: JSON.stringify(body) }),
   login: (body: { email: string; password: string }) =>
     request<{ token: string; user: any }>('/api/admin/auth/login', { method: 'POST', body: JSON.stringify(body) }),
+  restoreSession: () =>
+    request<{ token: string; user: any }>('/api/admin/auth/refresh', { method: 'POST' }),
+  logout: () =>
+    request<{ ok: boolean }>('/api/admin/auth/logout', { method: 'POST' }),
   me: (token: string) => request<{ user: any }>('/api/admin/auth/me', {}, token),
 
   getProfile: (token: string) => request<any>('/api/admin/profile', {}, token),

@@ -44,13 +44,13 @@ export function AdminSeriesListPage() {
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
             Series Manager
           </h1>
-          <p className="text-sm text-[#A1A1AA] mt-1">
+          <p className="text-sm text-text-secondary mt-1">
             Manage MCU television series, seasons, and episodes.
           </p>
         </div>
         <Link
           to="/admin/series/new"
-          className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E62429] hover:bg-[#CF1D22] text-xs font-semibold text-white transition-colors"
+          className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-accent hover:bg-[#CF1D22] text-xs font-semibold text-white transition-colors"
         >
           <Plus className="w-4 h-4" /> New Series
         </Link>
@@ -61,10 +61,10 @@ export function AdminSeriesListPage() {
       ) : items.length === 0 ? (
         <EmptyState title="No Series Found" description="Create or import an MCU series via TMDB." />
       ) : (
-        <div className="overflow-x-auto rounded-2xl ring-1 ring-inset ring-white/10 bg-[#101116]">
+        <div className="overflow-x-auto rounded-2xl ring-1 ring-inset ring-white/10 bg-secondary">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-xs text-[#71717A]">
+              <tr className="border-b border-white/10 text-xs text-text-muted">
                 <th className="py-3 px-4 font-medium">Title</th>
                 <th className="py-3 px-4 font-medium">First Aired</th>
                 <th className="py-3 px-4 font-medium">Seasons / Ep</th>
@@ -75,19 +75,19 @@ export function AdminSeriesListPage() {
             </thead>
             <tbody className="divide-y divide-white/8">
               {items.map((s: any) => (
-                <tr key={s.id} className="hover:bg-[#181A20]/70 transition-colors">
+                <tr key={s.id} className="hover:bg-elevated/70 transition-colors">
                   <td className="py-2.5 px-4 font-medium text-white">
-                    <Link to={`/admin/series/${s.id}`} className="hover:text-[#A1A1AA]">
+                    <Link to={`/admin/series/${s.id}`} className="hover:text-text-secondary">
                       {s.title}
                     </Link>
                   </td>
-                  <td className="py-2.5 px-4 font-mono-tabular text-[#A1A1AA]">
+                  <td className="py-2.5 px-4 font-mono-tabular text-text-secondary">
                     {formatYear(s.first_air_date)}
                   </td>
-                  <td className="py-2.5 px-4 font-mono-tabular text-[#A1A1AA]">
+                  <td className="py-2.5 px-4 font-mono-tabular text-text-secondary">
                     {s.number_of_seasons}S · {s.number_of_episodes}E
                   </td>
-                  <td className="py-2.5 px-4 text-[#A1A1AA]">{s.phase_name || 'Unassigned'}</td>
+                  <td className="py-2.5 px-4 text-text-secondary">{s.phase_name || 'Unassigned'}</td>
                   <td className="py-2.5 px-4">
                     <Badge variant={s.status === 'published' ? 'success' : 'warning'}>
                       {s.status}
@@ -96,14 +96,14 @@ export function AdminSeriesListPage() {
                   <td className="py-2.5 px-4 text-right space-x-3">
                     <Link
                       to={`/admin/series/${s.id}`}
-                      className="text-xs font-medium text-[#A1A1AA] hover:text-white"
+                      className="text-xs font-medium text-text-secondary hover:text-white"
                     >
                       Edit
                     </Link>
                     <button
                       type="button"
                       onClick={() => setDeleteId(s.id)}
-                      className="text-[#71717A] hover:text-[#E62429] cursor-pointer"
+                      className="text-text-muted hover:text-accent cursor-pointer"
                       aria-label={`Archive ${s.title}`}
                     >
                       <Trash2 className="w-4 h-4 inline" />
@@ -232,7 +232,7 @@ export function AdminSeriesFormPage() {
       <div>
         <Link
           to="/admin/series"
-          className="inline-flex items-center gap-1.5 text-xs text-[#A1A1AA] hover:text-white mb-2"
+          className="inline-flex items-center gap-1.5 text-xs text-text-secondary hover:text-white mb-2"
         >
           <ArrowLeft className="w-3.5 h-3.5" /> Back to Series
         </Link>
@@ -247,7 +247,7 @@ export function AdminSeriesFormPage() {
         </div>
       )}
       {error && (
-        <div className="rounded-xl ring-1 ring-inset ring-[#E62429]/45 bg-[#E62429]/10 px-4 py-2.5 text-sm text-white">
+        <div className="rounded-xl ring-1 ring-inset ring-accent/45 bg-accent/10 px-4 py-2.5 text-sm text-white">
           {error}
         </div>
       )}
@@ -263,7 +263,7 @@ export function AdminSeriesFormPage() {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs text-[#A1A1AA] mb-1.5">Title</label>
+            <label className="block text-xs text-text-secondary mb-1.5">Title</label>
             <input
               type="text"
               required
@@ -273,7 +273,7 @@ export function AdminSeriesFormPage() {
             />
           </div>
           <div>
-            <label className="block text-xs text-[#A1A1AA] mb-1.5">First Air Date</label>
+            <label className="block text-xs text-text-secondary mb-1.5">First Air Date</label>
             <input
               type="text"
               value={form.first_air_date}
@@ -282,7 +282,7 @@ export function AdminSeriesFormPage() {
             />
           </div>
           <div>
-            <label className="block text-xs text-[#A1A1AA] mb-1.5">Phase</label>
+            <label className="block text-xs text-text-secondary mb-1.5">Phase</label>
             <select
               value={form.phase_id}
               onChange={(e) => setForm({ ...form, phase_id: e.target.value })}
@@ -297,7 +297,7 @@ export function AdminSeriesFormPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs text-[#A1A1AA] mb-1.5">Saga</label>
+            <label className="block text-xs text-text-secondary mb-1.5">Saga</label>
             <select
               value={form.saga_id}
               onChange={(e) => setForm({ ...form, saga_id: e.target.value })}
@@ -312,7 +312,7 @@ export function AdminSeriesFormPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs text-[#A1A1AA] mb-1.5">Custom Poster Override</label>
+            <label className="block text-xs text-text-secondary mb-1.5">Custom Poster Override</label>
             <input
               type="text"
               value={form.custom_poster_url}
@@ -322,7 +322,7 @@ export function AdminSeriesFormPage() {
             {tmdbArtworkQuery.data?.posters?.length > 0 && (
               <div className="grid grid-cols-4 gap-2 mt-2">
                 {tmdbArtworkQuery.data.posters.slice(0, 8).map((image: any) => (
-                  <button type="button" key={image.file_path} onClick={() => setForm({ ...form, custom_poster_url: image.url })} className={`aspect-[2/3] rounded-lg overflow-hidden ring-2 ring-inset ${form.custom_poster_url === image.url ? 'ring-[#E62429]' : 'ring-white/10'}`}>
+                  <button type="button" key={image.file_path} onClick={() => setForm({ ...form, custom_poster_url: image.url })} className={`aspect-2/3 rounded-lg overflow-hidden ring-2 ring-inset ${form.custom_poster_url === image.url ? 'ring-accent' : 'ring-white/10'}`}>
                     <Artwork src={image.url} alt="Poster option" title={form.title} />
                   </button>
                 ))}
@@ -330,7 +330,7 @@ export function AdminSeriesFormPage() {
             )}
           </div>
           <div>
-            <label className="block text-xs text-[#A1A1AA] mb-1.5">Status</label>
+            <label className="block text-xs text-text-secondary mb-1.5">Status</label>
             <select
               value={form.status}
               onChange={(e) => setForm({ ...form, status: e.target.value })}
@@ -342,12 +342,12 @@ export function AdminSeriesFormPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs text-[#A1A1AA] mb-1.5">Custom Backdrop Override</label>
+            <label className="block text-xs text-text-secondary mb-1.5">Custom Backdrop Override</label>
             <input type="text" value={form.custom_backdrop_url} onChange={(e) => setForm({ ...form, custom_backdrop_url: e.target.value })} className={CMS_INPUT_CLASS} />
             {tmdbArtworkQuery.data?.backdrops?.length > 0 && (
               <div className="grid grid-cols-3 gap-2 mt-2">
                 {tmdbArtworkQuery.data.backdrops.slice(0, 6).map((image: any) => (
-                  <button type="button" key={image.file_path} onClick={() => setForm({ ...form, custom_backdrop_url: image.url })} className={`aspect-[16/9] rounded-lg overflow-hidden ring-2 ring-inset ${form.custom_backdrop_url === image.url ? 'ring-[#E62429]' : 'ring-white/10'}`}>
+                  <button type="button" key={image.file_path} onClick={() => setForm({ ...form, custom_backdrop_url: image.url })} className={`aspect-video rounded-lg overflow-hidden ring-2 ring-inset ${form.custom_backdrop_url === image.url ? 'ring-accent' : 'ring-white/10'}`}>
                     <Artwork src={image.url} alt="Backdrop option" title={form.title} variant="backdrop" />
                   </button>
                 ))}
@@ -355,12 +355,12 @@ export function AdminSeriesFormPage() {
             )}
           </div>
           <div>
-            <label className="block text-xs text-[#A1A1AA] mb-1.5">Custom Logo Override</label>
+            <label className="block text-xs text-text-secondary mb-1.5">Custom Logo Override</label>
             <input type="text" value={form.custom_logo_url} onChange={(e) => setForm({ ...form, custom_logo_url: e.target.value })} className={CMS_INPUT_CLASS} />
             {tmdbArtworkQuery.data?.logos?.length > 0 && (
               <div className="grid grid-cols-4 gap-2 mt-2">
                 {tmdbArtworkQuery.data.logos.slice(0, 8).map((image: any) => (
-                  <button type="button" key={image.file_path} onClick={() => setForm({ ...form, custom_logo_url: image.url })} className={`aspect-[16/9] rounded-lg overflow-hidden ring-2 ring-inset ${form.custom_logo_url === image.url ? 'ring-[#E62429]' : 'ring-white/10'}`}>
+                  <button type="button" key={image.file_path} onClick={() => setForm({ ...form, custom_logo_url: image.url })} className={`aspect-video rounded-lg overflow-hidden ring-2 ring-inset ${form.custom_logo_url === image.url ? 'ring-accent' : 'ring-white/10'}`}>
                     <Artwork src={image.url} alt="Logo option" title={form.title} variant="banner" />
                   </button>
                 ))}
@@ -368,7 +368,7 @@ export function AdminSeriesFormPage() {
             )}
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-xs text-[#A1A1AA] mb-1.5">Custom Trailer URL (YouTube)</label>
+            <label className="block text-xs text-text-secondary mb-1.5">Custom Trailer URL (YouTube)</label>
             <input
               type="url"
               value={form.custom_trailer_url}
@@ -376,13 +376,13 @@ export function AdminSeriesFormPage() {
               placeholder="https://www.youtube.com/watch?v=..."
               className={CMS_INPUT_CLASS}
             />
-            <p className="text-xs text-[#71717A] mt-1.5">
+            <p className="text-xs text-text-muted mt-1.5">
               Autoplays muted in the series hero instead of the backdrop image.
             </p>
           </div>
         </div>
         <div>
-          <label className="block text-xs text-[#A1A1AA] mb-1.5">Overview</label>
+          <label className="block text-xs text-text-secondary mb-1.5">Overview</label>
           <textarea
             rows={4}
             value={form.overview}
@@ -427,10 +427,10 @@ export function AdminSeasonsPage() {
       ) : (data?.items || []).length === 0 ? (
         <EmptyState title="No Seasons Found" description="Import MCU series via TMDB to populate seasons." />
       ) : (
-        <div className="overflow-x-auto rounded-2xl ring-1 ring-inset ring-white/10 bg-[#101116]">
+        <div className="overflow-x-auto rounded-2xl ring-1 ring-inset ring-white/10 bg-secondary">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-xs text-[#71717A]">
+              <tr className="border-b border-white/10 text-xs text-text-muted">
                 <th className="py-3 px-4 font-medium">Series</th>
                 <th className="py-3 px-4 font-medium">Season</th>
                 <th className="py-3 px-4 font-medium">Air Date</th>
@@ -439,10 +439,10 @@ export function AdminSeasonsPage() {
             </thead>
             <tbody className="divide-y divide-white/8">
               {(data?.items || []).map((sn: any) => (
-                <tr key={sn.id} className="hover:bg-[#181A20]/70 transition-colors">
+                <tr key={sn.id} className="hover:bg-elevated/70 transition-colors">
                   <td className="py-2.5 px-4 text-white font-medium">{sn.series_title}</td>
                   <td className="py-2.5 px-4 text-[#D4D4D8]">{sn.name}</td>
-                  <td className="py-2.5 px-4 font-mono-tabular text-[#A1A1AA]">
+                  <td className="py-2.5 px-4 font-mono-tabular text-text-secondary">
                     {sn.air_date || '—'}
                   </td>
                   <td className="py-2.5 px-4 font-mono-tabular text-white">{sn.episode_count}</td>
@@ -482,7 +482,7 @@ export function AdminEpisodesPage() {
         Episodes Manager
       </h1>
       {editing && (
-        <div className="rounded-2xl ring-1 ring-inset ring-white/15 bg-[#101116] p-5 space-y-4">
+        <div className="rounded-2xl ring-1 ring-inset ring-white/15 bg-secondary p-5 space-y-4">
           <p className="text-sm font-semibold text-white">
             Edit Episode: {editing.series_title} S{editing.season_number}E{editing.episode_number}
           </p>
@@ -524,10 +524,10 @@ export function AdminEpisodesPage() {
       ) : (data?.items || []).length === 0 ? (
         <EmptyState title="No Episodes Found" description="Import MCU series via TMDB to populate episodes." />
       ) : (
-        <div className="overflow-x-auto rounded-2xl ring-1 ring-inset ring-white/10 bg-[#101116]">
+        <div className="overflow-x-auto rounded-2xl ring-1 ring-inset ring-white/10 bg-secondary">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-xs text-[#71717A]">
+              <tr className="border-b border-white/10 text-xs text-text-muted">
                 <th className="py-3 px-4 font-medium">Series</th>
                 <th className="py-3 px-4 font-medium">Code</th>
                 <th className="py-3 px-4 font-medium">Episode Title</th>
@@ -537,20 +537,20 @@ export function AdminEpisodesPage() {
             </thead>
             <tbody className="divide-y divide-white/8">
               {(data?.items || []).map((ep: any) => (
-                <tr key={ep.id} className="hover:bg-[#181A20]/70 transition-colors">
+                <tr key={ep.id} className="hover:bg-elevated/70 transition-colors">
                   <td className="py-2.5 px-4 text-white font-medium">{ep.series_title}</td>
-                  <td className="py-2.5 px-4 font-mono-tabular text-[#A1A1AA]">
+                  <td className="py-2.5 px-4 font-mono-tabular text-text-secondary">
                     S{ep.season_number}E{ep.episode_number}
                   </td>
                   <td className="py-2.5 px-4 text-white">{ep.name}</td>
-                  <td className="py-2.5 px-4 text-[#A1A1AA]">
+                  <td className="py-2.5 px-4 text-text-secondary">
                     {ep.timeline_year || '—'} {ep.timeline_period ? `· ${ep.timeline_period}` : ''}
                   </td>
                   <td className="py-2.5 px-4 text-right">
                     <button
                       type="button"
                       onClick={() => setEditing(ep)}
-                      className="text-xs font-medium text-[#A1A1AA] hover:text-white cursor-pointer"
+                      className="text-xs font-medium text-text-secondary hover:text-white cursor-pointer"
                     >
                       Edit
                     </button>

@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { slugify, uid } from './db.ts';
+import { selectImportantCrew, selectPrincipalCast } from '../shared/tmdb-credits.ts';
 
 const TMDB_BASE = 'https://api.themoviedb.org/3';
 const TMDB_IMG = 'https://image.tmdb.org/t/p';
@@ -183,6 +184,8 @@ export async function previewTmdbResource(
     genres: raw.genres || [],
     castCount: raw.credits?.cast?.length || 0,
     crewCount: raw.credits?.crew?.length || 0,
+    principalCastCount: selectPrincipalCast(raw.credits?.cast).length,
+    importantCrewCount: selectImportantCrew(raw.credits?.crew).length,
     videosCount: raw.videos?.results?.length || 0,
     seasons: raw.seasons || [],
   };
@@ -330,8 +333,10 @@ export async function importTmdbMovie(
 
   if (opts.importCredits !== false && raw.credits) {
     await supabase.from('movie_cast').delete().eq('movie_id', movieId);
+    const principalCast = selectPrincipalCast(raw.credits.cast);
+    const importantCrew = selectImportantCrew(raw.credits.crew);
     const credits = [
-      ...(raw.credits.cast || []).map((credit: any) => ({
+      ...principalCast.map((credit: any) => ({
         credit,
         role_type: 'cast',
         character_name: credit.character || null,
@@ -340,7 +345,7 @@ export async function importTmdbMovie(
         billing_order: credit.order ?? 0,
         defaultDepartment: 'Acting',
       })),
-      ...(raw.credits.crew || []).map((credit: any) => ({
+      ...importantCrew.map((credit: any) => ({
         credit,
         role_type: 'crew',
         character_name: null,
@@ -541,24 +546,45 @@ export async function importTmdbSeries(
 
   if (opts.importCredits !== false && raw.credits) {
     await supabase.from('series_cast').delete().eq('series_id', seriesId);
-    const credits = (raw.credits.cast || []).slice(0, 15);
+    const principalCast = selectPrincipalCast(raw.credits.cast);
+    const importantCrew = selectImportantCrew(raw.credits.crew);
+    const credits = [
+      ...principalCast.map((credit: any) => ({
+        credit,
+        role_type: 'cast',
+        character_name: credit.character || null,
+        department: 'Acting',
+        job: null,
+        billing_order: credit.order ?? 0,
+        defaultDepartment: 'Acting',
+      })),
+      ...importantCrew.map((credit: any) => ({
+        credit,
+        role_type: 'crew',
+        character_name: null,
+        department: credit.department || 'Crew',
+        job: credit.job,
+        billing_order: 0,
+        defaultDepartment: credit.department || 'Crew',
+      })),
+    ];
     const personLookups = new Map<number, Promise<string>>();
-    const castRows = await mapWithConcurrency(credits, 6, async (credit: any) => {
-      let personLookup = personLookups.get(credit.id);
+    const castRows = await mapWithConcurrency(credits, 6, async (entry: any) => {
+      let personLookup = personLookups.get(entry.credit.id);
       if (!personLookup) {
-        personLookup = upsertPersonFromCredit(supabase, credit, 'Acting');
-        personLookups.set(credit.id, personLookup);
+        personLookup = upsertPersonFromCredit(supabase, entry.credit, entry.defaultDepartment);
+        personLookups.set(entry.credit.id, personLookup);
       }
       const pid = await personLookup;
       return {
         id: uid(),
         series_id: seriesId,
         person_id: pid,
-        role_type: 'cast',
-        character_name: credit.character || null,
-        department: 'Acting',
-        job: null,
-        billing_order: credit.order ?? 0,
+        role_type: entry.role_type,
+        character_name: entry.character_name,
+        department: entry.department,
+        job: entry.job,
+        billing_order: entry.billing_order,
       };
     });
     if (castRows.length) await supabase.from('series_cast').insert(castRows);

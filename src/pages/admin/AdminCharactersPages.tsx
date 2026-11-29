@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Plus, Save, Trash2 } from 'lucide-react';
 import { adminApi } from '../../lib/api';
+import { uploadAdminImage } from '../../lib/adminMedia';
 import { useAdminAuth } from '../../context/AuthContext';
 import { usePageMeta } from '../../lib/utils';
 import {
@@ -43,7 +44,7 @@ export function AdminCharactersListPage() {
         </div>
         <Link
           to="/admin/characters/new"
-          className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#E62429] hover:bg-[#CF1D22] text-xs font-semibold text-white transition-colors"
+          className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-accent hover:bg-[#CF1D22] text-xs font-semibold text-white transition-colors"
         >
           <Plus className="w-4 h-4" /> New Character
         </Link>
@@ -95,7 +96,7 @@ export function AdminCharactersListPage() {
                     <button
                       type="button"
                       onClick={() => deleteMut.mutate(c.id)}
-                      className="text-[#71717A] hover:text-[#E62429] cursor-pointer"
+                      className="text-[#71717A] hover:text-accent cursor-pointer"
                       aria-label={`Delete ${c.name}`}
                     >
                       <Trash2 className="w-4 h-4 inline" />
@@ -165,6 +166,22 @@ export function AdminCharacterFormPage() {
     portrayal_type: 'live_action',
   });
   const [msg, setMsg] = useState('');
+  const [portraitUploading, setPortraitUploading] = useState(false);
+  const [portraitUploadError, setPortraitUploadError] = useState('');
+
+  const handlePortraitUpload = async (file: File | null) => {
+    if (!file) return;
+    setPortraitUploadError('');
+    setPortraitUploading(true);
+    try {
+      const portraitUrl = await uploadAdminImage(token!, file, form.name || file.name, 'portrait');
+      setForm((current) => ({ ...current, portrait_url: portraitUrl }));
+    } catch (err) {
+      setPortraitUploadError(err instanceof Error ? err.message : 'Portrait upload failed.');
+    } finally {
+      setPortraitUploading(false);
+    }
+  };
 
   useEffect(() => {
     const d = charQuery.data;
@@ -218,6 +235,7 @@ export function AdminCharacterFormPage() {
       if (isNew && res?.id) navigate(`/admin/characters/${res.id}`, { replace: true });
       else setMsg('Character saved.');
     },
+    onError: (err: Error) => setMsg(err.message),
   });
 
   const addAppMut = useMutation({
@@ -257,7 +275,7 @@ export function AdminCharacterFormPage() {
       </div>
 
       {msg && (
-        <div className="rounded-xl ring-1 ring-inset ring-emerald-500/35 bg-emerald-500/10 px-4 py-2.5 text-sm text-emerald-300">
+        <div className={`rounded-xl ring-1 ring-inset px-4 py-2.5 text-sm ${saveMut.isError ? 'ring-accent/45 bg-accent/12 text-white' : 'ring-emerald-500/35 bg-emerald-500/10 text-emerald-300'}`}>
           {msg}
         </div>
       )}
@@ -312,7 +330,25 @@ export function AdminCharacterFormPage() {
             />
           </div>
           <div className="space-y-2">
-            <label className="block text-xs text-[#A1A1AA]">Portrait URL</label>
+            <label className="block text-xs text-[#A1A1AA]">Upload Portrait</label>
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              disabled={portraitUploading}
+              onChange={(e) => {
+                const file = e.target.files?.[0] || null;
+                e.target.value = '';
+                void handlePortraitUpload(file);
+              }}
+              className="text-xs text-[#A1A1AA] file:mr-3 file:h-9 file:px-3.5 file:border-2 file:border-[#77736A] file:bg-[#111111] file:text-[#F2EEE2] file:font-medium file:cursor-pointer disabled:opacity-50"
+            />
+            <p className="text-[11px] text-[#71717A]">
+              {portraitUploading ? 'Uploading portrait...' : 'PNG, JPEG, or WebP · up to 5 MB'}
+            </p>
+            {portraitUploadError && (
+              <p className="text-xs text-[#FF8585]" role="alert">{portraitUploadError}</p>
+            )}
+            <label className="block text-xs text-[#A1A1AA]">Or enter Portrait URL</label>
             <input
               type="text"
               value={form.portrait_url}
@@ -320,7 +356,7 @@ export function AdminCharacterFormPage() {
               className={CMS_INPUT_CLASS}
             />
             {form.portrait_url && (
-              <div className="w-20 aspect-[4/5] rounded-xl overflow-hidden bg-[#181A20] ring-1 ring-inset ring-white/10">
+              <div className="w-20 aspect-4/5 rounded-xl overflow-hidden bg-[#181A20] ring-1 ring-inset ring-white/10">
                 <Artwork
                   src={form.portrait_url}
                   alt="Portrait preview"
@@ -393,7 +429,7 @@ export function AdminCharacterFormPage() {
               onClick={() =>
                 setForm({ ...form, powers: [...form.powers, { power_name: '', description: '' }] })
               }
-              className="text-xs font-medium text-white hover:text-[#E62429] cursor-pointer"
+              className="text-xs font-medium text-white hover:text-accent cursor-pointer"
             >
               + Add Power
             </button>
@@ -441,7 +477,7 @@ export function AdminCharacterFormPage() {
                   ],
                 })
               }
-              className="text-xs font-medium text-white hover:text-[#E62429] cursor-pointer"
+              className="text-xs font-medium text-white hover:text-accent cursor-pointer"
             >
               + Add Affiliation
             </button>
@@ -483,8 +519,8 @@ export function AdminCharacterFormPage() {
             />
             Featured Character
           </label>
-          <Button type="submit" variant="danger" disabled={saveMut.isPending}>
-            <Save className="w-4 h-4" /> Save Character
+          <Button type="submit" variant="danger" disabled={saveMut.isPending || portraitUploading}>
+            <Save className="w-4 h-4" /> {saveMut.isPending ? 'Saving...' : 'Save Character'}
           </Button>
         </div>
       </form>
@@ -556,7 +592,7 @@ export function AdminCharacterFormPage() {
                 <button
                   type="button"
                   onClick={() => delAppMut.mutate(ap.id)}
-                  className="text-xs text-[#71717A] hover:text-[#E62429] cursor-pointer"
+                  className="text-xs text-[#71717A] hover:text-accent cursor-pointer"
                 >
                   Remove
                 </button>
@@ -645,7 +681,7 @@ export function AdminCategoriesPage() {
             <button
               type="button"
               onClick={() => deleteMut.mutate(cat.id)}
-              className="text-[#71717A] hover:text-[#E62429] cursor-pointer"
+              className="text-[#71717A] hover:text-accent cursor-pointer"
               aria-label={`Delete ${cat.name}`}
             >
               <Trash2 className="w-4 h-4" />

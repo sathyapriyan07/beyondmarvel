@@ -52,7 +52,7 @@ export function SeriesDetailPage() {
     return (
       <div className="space-y-8 pb-16">
         <LoadingSkeleton variant="hero" />
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <div className="max-w-360 mx-auto px-4 sm:px-8">
           <LoadingSkeleton count={4} variant="landscape" />
         </div>
       </div>
@@ -107,7 +107,7 @@ export function SeriesDetailPage() {
                 href={trailerUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-white text-[#08090D] hover:bg-white/90 text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-white text-canvas hover:bg-white/90 text-sm font-semibold transition-colors"
               >
                 <Play className="w-4 h-4 fill-current" /> Watch Trailer
               </a>
@@ -116,13 +116,13 @@ export function SeriesDetailPage() {
               to="/timeline"
               className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-white/10 hover:bg-white/16 ring-1 ring-inset ring-white/12 text-sm text-white transition-colors"
             >
-              <Clock className="w-4 h-4 text-[#E62429]" /> Timeline Placement
+              <Clock className="w-4 h-4 text-accent" /> Timeline Placement
             </Link>
           </>
         }
       />
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-12 space-y-16">
+      <div className="max-w-360 mx-auto px-4 sm:px-8 pt-12 space-y-16">
         {/* Apple TV Inline Season Selector & Episode Strip */}
         <section>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
@@ -131,7 +131,7 @@ export function SeriesDetailPage() {
                 Episodes
               </h2>
               {activeSeasonMeta?.overview && (
-                <p className="text-sm text-[#A1A1AA] mt-1 max-w-2xl line-clamp-2">
+                <p className="text-sm text-text-secondary mt-1 max-w-2xl line-clamp-2">
                   {activeSeasonMeta.overview}
                 </p>
               )}
@@ -150,7 +150,7 @@ export function SeriesDetailPage() {
                 />
                 <Link
                   to={`/series/${series.slug}/season/${selectedSeason}`}
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#A1A1AA] hover:text-white transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-text-secondary hover:text-white transition-colors whitespace-nowrap"
                 >
                   Full Guide <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -159,18 +159,18 @@ export function SeriesDetailPage() {
           </div>
 
           {seasons.length === 0 ? (
-            <p className="text-sm text-[#A1A1AA]">No seasons cataloged yet.</p>
+            <p className="text-sm text-text-secondary">No seasons cataloged yet.</p>
           ) : seasonQuery.isLoading ? (
             <LoadingSkeleton count={4} variant="landscape" />
           ) : episodes.length === 0 ? (
-            <div className="rounded-2xl bg-[#101116] ring-1 ring-inset ring-white/10 p-6 text-sm text-[#A1A1AA]">
+            <div className="rounded-2xl bg-secondary ring-1 ring-inset ring-white/10 p-6 text-sm text-text-secondary">
               No episodes published for Season {selectedSeason} yet.
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {episodes.map((ep: any) => (
                 <div key={ep.id} className="group space-y-2.5">
-                  <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#1C1E25] ring-1 ring-inset ring-white/10 transition-all duration-200 group-hover:scale-[1.02] group-hover:ring-white/25">
+                  <div className="relative aspect-video rounded-2xl overflow-hidden bg-card ring-1 ring-inset ring-white/10 transition-all duration-200 group-hover:scale-[1.02] group-hover:ring-white/25">
                     <Artwork
                       src={ep.still_url || backdrop}
                       alt={ep.name}
@@ -178,7 +178,7 @@ export function SeriesDetailPage() {
                       variant="backdrop"
                       className="transition-transform duration-300 group-hover:scale-[1.03]"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                    <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/65 via-transparent to-transparent" />
                     <span className="pointer-events-none absolute bottom-3 left-3 text-xs font-mono-tabular font-medium text-white/95">
                       Episode {ep.episode_number}
                       {ep.runtime ? ` · ${formatRuntime(ep.runtime)}` : ''}
@@ -188,13 +188,13 @@ export function SeriesDetailPage() {
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="text-base font-semibold text-white truncate">{ep.name}</h3>
                       {ep.air_date && (
-                        <span className="text-xs font-mono-tabular text-[#71717A] shrink-0">
+                        <span className="text-xs font-mono-tabular text-text-muted shrink-0">
                           {formatDate(ep.air_date)}
                         </span>
                       )}
                     </div>
                     {ep.overview && (
-                      <p className="text-xs sm:text-sm text-[#A1A1AA] line-clamp-2 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-text-secondary line-clamp-2 leading-relaxed">
                         {ep.overview}
                       </p>
                     )}

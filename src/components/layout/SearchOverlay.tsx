@@ -107,20 +107,20 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
               onSubmit={handleSubmit}
               className="flex items-center gap-3 px-4 sm:px-6 py-4 border-b-2 border-[#77736A]"
             >
-              <Search className="w-5 h-5 text-[#A1A1AA] shrink-0" aria-hidden="true" />
+              <Search className="w-5 h-5 text-text-secondary shrink-0" aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search movies, series, characters, cast, collections, phases..."
-                className="w-full bg-transparent text-white placeholder-[#71717A] text-base sm:text-lg focus:outline-none"
+                className="w-full bg-transparent text-white placeholder-text-muted text-base sm:text-lg focus:outline-none"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
-                  className="text-xs text-[#A1A1AA] hover:text-white px-2 py-1 cursor-pointer"
+                  className="text-xs text-text-secondary hover:text-white px-2 py-1 cursor-pointer"
                 >
                   Clear
                 </button>
@@ -138,7 +138,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
             <div className="max-h-[68vh] overflow-y-auto bm-scrollbar p-4 sm:p-6 space-y-6">
               {!debounced && data?.popularSearches?.length > 0 && (
                 <div>
-                  <p className="text-xs font-medium text-[#71717A] mb-3">Popular MCU Searches</p>
+                  <p className="text-xs font-medium text-text-muted mb-3">Popular MCU Searches</p>
                   <div className="flex flex-wrap gap-2">
                     {data.popularSearches.map((term: string) => (
                       <button
@@ -154,12 +154,12 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                 </div>
               )}
 
-              {loading && <p className="text-sm text-[#A1A1AA]">Searching BeyondMarvel...</p>}
+              {loading && <p className="text-sm text-text-secondary">Searching BeyondMarvel...</p>}
 
               {debounced && !loading && !hasResults && (
                 <div className="py-10 text-center">
                   <p className="text-base font-medium text-white">No matches for "{debounced}"</p>
-                  <p className="text-sm text-[#A1A1AA] mt-1">
+                  <p className="text-sm text-text-secondary mt-1">
                     Try searching for an Avenger, series, phase, or actor name.
                   </p>
                 </div>
@@ -169,21 +169,21 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                 <div className="space-y-6">
                   {data.movies?.length > 0 && (
                     <div>
-                      <p className="text-xs font-medium text-[#A1A1AA] mb-2.5">Movies</p>
+                      <p className="text-xs font-medium text-text-secondary mb-2.5">Movies</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {data.movies.map((m: any) => (
                           <button
                             key={m.id}
                             type="button"
                             onClick={() => goTo(`/movies/${m.slug}`)}
-                            className="flex items-center gap-3 p-2.5 rounded-none bg-[#202020] border-2 border-[#77736A] hover:border-[#E62429] hover:bg-[#252525] text-left transition-colors cursor-pointer"
+                            className="flex items-center gap-3 p-2.5 rounded-none bg-[#202020] border-2 border-[#77736A] hover:border-accent hover:bg-[#252525] text-left transition-colors cursor-pointer"
                           >
-                            <div className="w-10 aspect-[2/3] rounded-lg overflow-hidden shrink-0 bg-[#101116]">
+                            <div className="w-10 aspect-2/3 rounded-lg overflow-hidden shrink-0 bg-secondary">
                               <Artwork src={m.poster_url} alt={m.title} title={m.title} />
                             </div>
                             <div className="min-w-0">
-                              <p className="text-sm font-medium text-white truncate">{m.title}</p>
-                              <p className="text-xs text-[#A1A1AA] font-mono-tabular">
+                              <p className="font-display text-sm font-semibold text-white truncate">{m.title}</p>
+                              <p className="text-xs text-text-secondary font-mono-tabular">
                                 {formatYear(m.release_date)}
                               </p>
                             </div>
@@ -195,21 +195,21 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
 
                   {data.series?.length > 0 && (
                     <div>
-                      <p className="text-xs font-medium text-[#A1A1AA] mb-2.5">Series</p>
+                      <p className="text-xs font-medium text-text-secondary mb-2.5">Series</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {data.series.map((s: any) => (
                           <button
                             key={s.id}
                             type="button"
                             onClick={() => goTo(`/series/${s.slug}`)}
-                            className="flex items-center gap-3 p-2.5 rounded-none bg-[#202020] border-2 border-[#77736A] hover:border-[#E62429] hover:bg-[#252525] text-left transition-colors cursor-pointer"
+                            className="flex items-center gap-3 p-2.5 rounded-none bg-[#202020] border-2 border-[#77736A] hover:border-accent hover:bg-[#252525] text-left transition-colors cursor-pointer"
                           >
-                            <div className="w-10 aspect-[2/3] rounded-lg overflow-hidden shrink-0 bg-[#101116]">
+                            <div className="w-10 aspect-2/3 rounded-lg overflow-hidden shrink-0 bg-secondary">
                               <Artwork src={s.poster_url} alt={s.title} title={s.title} subtitle="Series" />
                             </div>
                             <div className="min-w-0">
-                              <p className="text-sm font-medium text-white truncate">{s.title}</p>
-                              <p className="text-xs text-[#A1A1AA] font-mono-tabular">
+                              <p className="font-display text-sm font-semibold text-white truncate">{s.title}</p>
+                              <p className="text-xs text-text-secondary font-mono-tabular">
                                 {formatYear(s.first_air_date)}
                               </p>
                             </div>
@@ -221,21 +221,21 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
 
                   {data.characters?.length > 0 && (
                     <div>
-                      <p className="text-xs font-medium text-[#A1A1AA] mb-2.5">Characters</p>
+                      <p className="text-xs font-medium text-text-secondary mb-2.5">Characters</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {data.characters.map((ch: any) => (
                           <button
                             key={ch.id}
                             type="button"
                             onClick={() => goTo(`/characters/${ch.slug}`)}
-                            className="flex items-center gap-3 p-2.5 rounded-none bg-[#202020] border-2 border-[#77736A] hover:border-[#E62429] hover:bg-[#252525] text-left transition-colors cursor-pointer"
+                            className="flex items-center gap-3 p-2.5 rounded-none bg-[#202020] border-2 border-[#77736A] hover:border-accent hover:bg-[#252525] text-left transition-colors cursor-pointer"
                           >
-                            <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-[#101116]">
+                            <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-secondary">
                               <Artwork src={ch.portrait_url} alt={ch.name} title={ch.name} variant="portrait" />
                             </div>
                             <div className="min-w-0">
-                              <p className="text-sm font-medium text-white truncate">{ch.name}</p>
-                              <p className="text-xs text-[#A1A1AA] truncate">{ch.species || 'MCU Character'}</p>
+                              <p className="font-display text-sm font-bold text-white truncate">{ch.name}</p>
+                              <p className="text-xs text-text-secondary truncate">{ch.species || 'MCU Character'}</p>
                             </div>
                           </button>
                         ))}
@@ -245,21 +245,21 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
 
                   {data.cast?.length > 0 && (
                     <div>
-                      <p className="text-xs font-medium text-[#A1A1AA] mb-2.5">Cast & Crew</p>
+                      <p className="text-xs font-medium text-text-secondary mb-2.5">Cast & Crew</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {data.cast.map((p: any) => (
                           <button
                             key={p.id}
                             type="button"
                             onClick={() => goTo(`/cast/${p.slug}`)}
-                            className="flex items-center gap-3 p-2.5 rounded-xl bg-[#181A20] ring-1 ring-inset ring-white/8 hover:ring-white/25 hover:bg-[#1C1E25] text-left transition-all cursor-pointer"
+                            className="flex items-center gap-3 p-2.5 rounded-xl bg-elevated ring-1 ring-inset ring-white/8 hover:ring-white/25 hover:bg-card text-left transition-all cursor-pointer"
                           >
-                            <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-[#101116]">
+                            <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-secondary">
                               <Artwork src={p.profile_url} alt={p.name} title={p.name} variant="portrait" />
                             </div>
                             <div className="min-w-0">
                               <p className="text-sm font-medium text-white truncate">{p.name}</p>
-                              <p className="text-xs text-[#A1A1AA]">{p.known_for_department || 'Cast'}</p>
+                              <p className="text-xs text-text-secondary">{p.known_for_department || 'Cast'}</p>
                             </div>
                           </button>
                         ))}
@@ -271,14 +271,14 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {data.collections?.length > 0 && (
                         <div>
-                          <p className="text-xs font-medium text-[#A1A1AA] mb-2">Collections</p>
+                          <p className="text-xs font-medium text-text-secondary mb-2">Collections</p>
                           <div className="space-y-1.5">
                             {data.collections.map((c: any) => (
                               <button
                                 key={c.id}
                                 type="button"
                                 onClick={() => goTo(`/collections/${c.slug}`)}
-                                className="w-full text-left px-3.5 py-2.5 rounded-xl bg-[#181A20] ring-1 ring-inset ring-white/8 hover:ring-white/25 text-sm text-white transition-all cursor-pointer"
+                                className="w-full text-left px-3.5 py-2.5 rounded-xl bg-elevated ring-1 ring-inset ring-white/8 hover:ring-white/25 text-sm text-white transition-all cursor-pointer"
                               >
                                 {c.title}
                               </button>
@@ -288,14 +288,14 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                       )}
                       {data.phases?.length > 0 && (
                         <div>
-                          <p className="text-xs font-medium text-[#A1A1AA] mb-2">MCU Phases</p>
+                          <p className="text-xs font-medium text-text-secondary mb-2">MCU Phases</p>
                           <div className="space-y-1.5">
                             {data.phases.map((ph: any) => (
                               <button
                                 key={ph.id}
                                 type="button"
                                 onClick={() => goTo(`/phases/${ph.slug}`)}
-                                className="w-full text-left px-3.5 py-2.5 rounded-xl bg-[#181A20] ring-1 ring-inset ring-white/8 hover:ring-white/25 text-sm text-white transition-all cursor-pointer"
+                                className="w-full text-left px-3.5 py-2.5 rounded-xl bg-elevated ring-1 ring-inset ring-white/8 hover:ring-white/25 text-sm text-white transition-all cursor-pointer"
                               >
                                 {ph.name}
                               </button>
@@ -310,7 +310,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                     <button
                       type="button"
                       onClick={() => goTo(`/search?q=${encodeURIComponent(debounced)}`)}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-[#E62429] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-accent transition-colors cursor-pointer"
                     >
                       View all results <ArrowRight className="w-4 h-4" />
                     </button>

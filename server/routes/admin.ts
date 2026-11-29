@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { Router, type Request, type Response } from 'express';
 import { z } from 'zod';
 import { slugify, uid } from '../db.ts';
 import { getYouTubeVideoId } from '../../shared/youtube.ts';
@@ -7,8 +7,10 @@ import {
   authenticateAdmin,
   bootstrapAdminUser,
   getAuthStatus,
+  InvalidAdminSessionError,
   logAdminActivity,
   requireAdmin,
+  refreshAdminSession,
 } from '../auth.ts';
 import {
   fetchAdminProfile,
@@ -32,6 +34,42 @@ import {
 } from '../tmdb.ts';
 
 export const adminRouter = Router();
+const ADMIN_REFRESH_COOKIE = 'beyondmarvel_admin_refresh';
+const ADMIN_REFRESH_COOKIE_MAX_AGE = 30 * 24 * 60 * 60 * 1000;
+
+function refreshCookieOptions(req: Request) {
+  const forwardedProto = req.get('x-forwarded-proto')?.split(',')[0].trim();
+  return {
+    httpOnly: true,
+    secure: req.secure || forwardedProto === 'https',
+    sameSite: 'lax' as const,
+    path: '/api/admin/auth',
+    maxAge: ADMIN_REFRESH_COOKIE_MAX_AGE,
+  };
+}
+
+function setRefreshCookie(req: Request, res: Response, refreshToken: string) {
+  res.cookie(ADMIN_REFRESH_COOKIE, refreshToken, refreshCookieOptions(req));
+}
+
+function clearRefreshCookie(req: Request, res: Response) {
+  const { maxAge: _maxAge, ...options } = refreshCookieOptions(req);
+  res.clearCookie(ADMIN_REFRESH_COOKIE, options);
+}
+
+function readCookie(req: Request, name: string): string | null {
+  const pair = req.headers.cookie
+    ?.split(';')
+    .map((part) => part.trim())
+    .find((part) => part.startsWith(`${name}=`));
+  if (!pair) return null;
+
+  try {
+    return decodeURIComponent(pair.slice(name.length + 1));
+  } catch {
+    return null;
+  }
+}
 
 function isSafeUrlOrNull(val: string | null | undefined): boolean {
   if (!val) return true;
@@ -88,7 +126,9 @@ adminRouter.post('/auth/bootstrap', async (req, res) => {
       result.user.id,
       'Claimed initial BeyondMarvel super_admin profile'
     );
-    res.json(result);
+    const { refreshToken, ...clientResult } = result;
+    setRefreshCookie(req, res, refreshToken);
+    res.json(clientResult);
   } catch (err: any) {
     res.status(409).json({ error: err.message || 'Admin account already exists or setup incomplete' });
   }
@@ -108,10 +148,38 @@ adminRouter.post('/auth/login', async (req, res) => {
     const result = await authenticateAdmin(parsed.data.email, parsed.data.password);
     const userClient = getSupabaseUserClient(result.token);
     await logAdminActivity(userClient, result.user.email, 'login', 'admin_profile', result.user.id, 'Signed in to Admin CMS');
-    res.json(result);
+    const { refreshToken, ...clientResult } = result;
+    setRefreshCookie(req, res, refreshToken);
+    res.json(clientResult);
   } catch (err: any) {
     res.status(401).json({ error: err.message || 'Authentication failed' });
   }
+});
+
+adminRouter.post('/auth/refresh', async (req, res) => {
+  const refreshToken = readCookie(req, ADMIN_REFRESH_COOKIE);
+  if (!refreshToken) {
+    res.status(401).json({ error: 'No administrator session to restore.' });
+    return;
+  }
+
+  try {
+    const result = await refreshAdminSession(refreshToken);
+    setRefreshCookie(req, res, result.refreshToken);
+    res.json({ token: result.token, user: result.user });
+  } catch (err: any) {
+    if (err instanceof InvalidAdminSessionError) {
+      clearRefreshCookie(req, res);
+      res.status(401).json({ error: err.message });
+      return;
+    }
+    res.status(503).json({ error: err.message || 'Unable to restore the administrator session.' });
+  }
+});
+
+adminRouter.post('/auth/logout', (_req, res) => {
+  clearRefreshCookie(_req, res);
+  res.json({ ok: true });
 });
 
 adminRouter.get('/auth/me', requireAdmin, (req: AuthenticatedRequest, res) => {
@@ -1511,8 +1579,7 @@ adminRouter.get('/activity', async (req: AuthenticatedRequest, res) => {
 
 // --- TMDB Importer ---
 adminRouter.get('/tmdb/status', async (req: AuthenticatedRequest, res) => {
-  const { data: logs } = await req.supabase!.from('tmdb_import_logs').select('*').order('created_at', { ascending: false }).limit(30);
-  res.json({ configured: isTmdbConfigured(), logs: logs || [] });
+  res.json({ configured: isTmdbConfigured() });
 });
 
 adminRouter.get('/tmdb/search', async (req: AuthenticatedRequest, res) => {
