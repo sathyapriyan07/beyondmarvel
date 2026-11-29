@@ -541,7 +541,7 @@ export function DetailHero({
   const trailerVideoId = getYouTubeVideoId(trailerUrl);
 
   return (
-    <section className="relative pt-36 sm:pt-40 pb-12 border-b border-white/10 overflow-hidden">
+    <section className="relative pt-40 sm:pt-44 pb-12 border-b border-white/10 overflow-hidden">
       <div className="absolute inset-0">
         <div className="absolute inset-x-0 top-0 aspect-video sm:inset-0 sm:aspect-auto">
           {trailerVideoId ? (
@@ -579,7 +579,7 @@ export function DetailHero({
             <div className="w-full md:w-auto flex-1 min-w-0 pt-1 text-center md:text-left">
               {kicker && <p className="text-xs font-medium text-[#A1A1AA] font-mono-tabular">{kicker}</p>}
               {logo ? (
-                <img src={safeImageUrl(logo) || undefined} alt={title} referrerPolicy="no-referrer" className="max-h-14 sm:max-h-16 max-w-[20rem] sm:max-w-[24rem] w-auto object-contain mt-2 mx-auto md:mx-0" />
+                <img src={safeImageUrl(logo) || undefined} alt={title} referrerPolicy="no-referrer" className="max-h-12 sm:max-h-14 max-w-[18rem] sm:max-w-[22rem] w-auto object-contain mt-2 mx-auto md:mx-0" />
               ) : (
                 <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mt-2 [text-wrap:balance]">
                   {title}
