@@ -86,25 +86,33 @@ export function CastDetailPage() {
             {data.movies?.length === 0 ? (
               <p className="text-sm text-text-muted">No MCU movie credits linked.</p>
             ) : (
-              <div className="divide-y divide-white/8 rounded-2xl bg-secondary ring-1 ring-inset ring-white/10 overflow-hidden">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
                 {data.movies.map((m: any, i: number) => (
                   <Link
                     key={`${m.id}-${i}`}
                     to={`/movies/${m.slug}`}
-                    className="flex items-center gap-4 p-3.5 hover:bg-elevated transition-colors"
+                    className="bm-brutal-frame group flex h-full flex-col overflow-hidden bg-secondary transition-colors hover:border-accent"
                   >
-                    <div className="w-14 aspect-2/3 rounded-lg overflow-hidden bg-card ring-1 ring-inset ring-white/10 shrink-0">
-                      <Artwork src={m.poster_url} alt={m.title} title={m.title} />
+                    <div className="bm-brutal-frame relative aspect-2/3 overflow-hidden bg-[#1C1E25]">
+                      <Artwork
+                        src={m.poster_url}
+                        alt={m.title}
+                        title={m.title}
+                        subtitle="MCU Film"
+                        className="transition-transform duration-300 group-hover:scale-[1.04]"
+                      />
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-white truncate">{m.title}</p>
-                      <p className="text-xs text-text-secondary mt-0.5 truncate">
+                    <div className="flex flex-1 flex-col gap-1 border-t-2 border-[#77736A] p-3">
+                      <p className="font-display line-clamp-2 text-sm font-semibold text-white group-hover:text-[#A1A1AA]">
+                        {m.title}
+                      </p>
+                      <p className="line-clamp-2 text-xs text-text-secondary">
                         {m.character_name ? `as ${m.character_name}` : m.job || m.department}
                       </p>
+                      <span className="mt-auto pt-1 text-xs font-mono-tabular text-text-muted">
+                        {formatYear(m.release_date)}
+                      </span>
                     </div>
-                    <span className="text-xs font-mono-tabular text-text-muted shrink-0">
-                      {formatYear(m.release_date)}
-                    </span>
                   </Link>
                 ))}
               </div>
@@ -118,26 +126,34 @@ export function CastDetailPage() {
             {data.series?.length === 0 ? (
               <p className="text-sm text-text-muted">No MCU series credits linked.</p>
             ) : (
-              <div className="divide-y divide-white/8 rounded-2xl bg-secondary ring-1 ring-inset ring-white/10 overflow-hidden">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
                 {data.series.map((s: any, i: number) => (
                   <Link
                     key={`${s.id}-${i}`}
                     to={`/series/${s.slug}`}
-                    className="flex items-center gap-4 p-3.5 hover:bg-elevated transition-colors"
+                    className="bm-brutal-frame group flex h-full flex-col overflow-hidden bg-secondary transition-colors hover:border-accent"
                   >
-                    <div className="w-14 aspect-2/3 rounded-lg overflow-hidden bg-card ring-1 ring-inset ring-white/10 shrink-0">
-                      <Artwork src={s.poster_url} alt={s.title} title={s.title} subtitle="Series" />
+                    <div className="bm-brutal-frame relative aspect-2/3 overflow-hidden bg-[#1C1E25]">
+                      <Artwork
+                        src={s.poster_url}
+                        alt={s.title}
+                        title={s.title}
+                        subtitle="MCU Series"
+                        className="transition-transform duration-300 group-hover:scale-[1.04]"
+                      />
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-white truncate">{s.title}</p>
-                      <p className="text-xs text-text-secondary mt-0.5 truncate">
+                    <div className="flex flex-1 flex-col gap-1 border-t-2 border-[#77736A] p-3">
+                      <p className="font-display line-clamp-2 text-sm font-semibold text-white group-hover:text-[#A1A1AA]">
+                        {s.title}
+                      </p>
+                      <p className="line-clamp-2 text-xs text-text-secondary">
                         {s.character_name ? `as ${s.character_name}` : s.job || s.department}
                         {s.episode_count ? ` · ${s.episode_count} episodes` : ''}
                       </p>
+                      <span className="mt-auto pt-1 text-xs font-mono-tabular text-text-muted">
+                        {formatYear(s.first_air_date)}
+                      </span>
                     </div>
-                    <span className="text-xs font-mono-tabular text-text-muted shrink-0">
-                      {formatYear(s.first_air_date)}
-                    </span>
                   </Link>
                 ))}
               </div>
