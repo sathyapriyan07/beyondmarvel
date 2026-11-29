@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { Clock, Film, Layers, Shield, Tv, Users } from 'lucide-react';
+import { ArrowUpRight, Bookmark, Clock, Film, Layers, Shield, Tv, Users } from 'lucide-react';
 import { publicApi } from '../../lib/api';
 import { formatRuntime, formatYear, usePageMeta } from '../../lib/utils';
 import { Artwork } from '../../components/ui/Artwork';
@@ -30,6 +30,11 @@ export function HomePage() {
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ['public-home'],
     queryFn: publicApi.getHome,
+  });
+  const timelinesQuery = useQuery({
+    queryKey: ['homepage-timelines'],
+    queryFn: publicApi.getTimelines,
+    enabled: Boolean(data?.sections?.some((section: any) => section.section_key === 'timeline_preview')),
   });
 
   if (isLoading) {
@@ -94,7 +99,7 @@ export function HomePage() {
     : null;
 
   return (
-    <PageTransition className="pb-16">
+    <PageTransition className="home-content pb-16">
       <HeroBanner
         image={heroImage}
         title={heroTitle}
@@ -116,9 +121,9 @@ export function HomePage() {
         trailerUrl={heroTrailerUrl}
       />
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-14 sm:space-y-16 pt-12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-16 pt-10 sm:space-y-24 sm:pt-14">
         {!hasContent && (
-          <div className="rounded-2xl bg-[#101116] ring-1 ring-inset ring-white/10 p-10 text-center max-w-2xl mx-auto">
+          <div className="bm-brutal-panel mx-auto max-w-2xl bg-[#151515] p-8 text-left sm:p-10">
             <h2 className="font-display text-2xl font-semibold text-white">No Published Catalog Yet</h2>
             <p className="text-sm text-[#A1A1AA] mt-2">
               Your database starts clean. Import titles from TMDB or publish movies, series, phases, and timelines in the Admin CMS.
@@ -128,31 +133,110 @@ export function HomePage() {
 
         {sections
           .filter((s: any) => s.section_key !== 'hero_spotlight')
-          .map((section: any) => {
+          .map((section: any, sectionIndex: number) => {
             if (section.section_key === 'explore_mcu') {
               const hubs = [
-                { to: '/movies', label: 'Movies', desc: 'Theatrical film archive', icon: Film },
-                { to: '/series', label: 'Series', desc: 'Seasons & episode guides', icon: Tv },
-                { to: '/characters', label: 'Characters', desc: 'Powers & affiliations', icon: Shield },
-                { to: '/timeline', label: 'Timeline', desc: 'Chronological & release', icon: Clock },
-                { to: '/collections', label: 'Collections', desc: 'Curated sagas & arcs', icon: Layers },
-                { to: '/cast', label: 'Cast & Crew', desc: 'Actors & filmographies', icon: Users },
+                {
+                  to: '/movies',
+                  label: 'Movies',
+                  desc: 'The theatrical archive',
+                  icon: Film,
+                  number: '01',
+                  span: 'col-span-2 row-span-2 lg:col-span-5 lg:row-span-2',
+                  tone: 'paper',
+                },
+                {
+                  to: '/series',
+                  label: 'Series',
+                  desc: 'Seasons and episode guides',
+                  icon: Tv,
+                  number: '02',
+                  span: 'lg:col-span-4',
+                  tone: 'ink',
+                },
+                {
+                  to: '/characters',
+                  label: 'Characters',
+                  desc: 'Aliases, powers, and affiliations',
+                  icon: Shield,
+                  number: '03',
+                  span: 'lg:col-span-3',
+                  tone: 'ink',
+                },
+                {
+                  to: '/cast',
+                  label: 'Cast & Crew',
+                  desc: 'People and MCU credits',
+                  icon: Users,
+                  number: '04',
+                  span: 'lg:col-span-4',
+                  tone: 'red',
+                },
+                {
+                  to: '/timeline',
+                  label: 'Timeline',
+                  desc: 'Chronological and release order',
+                  icon: Clock,
+                  number: '05',
+                  span: 'lg:col-span-4',
+                  tone: 'ink',
+                },
+                {
+                  to: '/phases',
+                  label: 'Phases & Sagas',
+                  desc: 'Explore the MCU structure',
+                  icon: Layers,
+                  number: '06',
+                  span: 'lg:col-span-4',
+                  tone: 'signal',
+                },
+                {
+                  to: '/collections',
+                  label: 'Collections',
+                  desc: 'Curated arcs and viewing lists',
+                  icon: Bookmark,
+                  number: '07',
+                  span: 'lg:col-span-4',
+                  tone: 'ink',
+                },
               ];
               return (
                 <section key={section.id}>
-                  <SectionHeader title={section.title} subtitle={section.subtitle} />
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
+                  <SectionHeader
+                    title={section.title}
+                    subtitle={section.subtitle}
+                    number={sectionIndex + 1}
+                  />
+                  <div className="grid auto-rows-[8.5rem] grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:auto-rows-[9rem] lg:grid-cols-12">
                     {hubs.map((hub) => {
                       const Icon = hub.icon;
+                      const toneClass =
+                        hub.tone === 'paper'
+                          ? 'bg-[#F3F0E8] text-[#111111] border-[#F3F0E8]'
+                          : hub.tone === 'red'
+                          ? 'bg-[#E62429] text-white border-[#E62429]'
+                          : hub.tone === 'signal'
+                          ? 'bg-[#F5D547] text-[#111111] border-[#F5D547]'
+                          : 'bg-[#151515] text-[#F3F0E8] border-[#77736A]';
+                      const numberClass =
+                        hub.tone === 'paper' || hub.tone === 'signal' ? 'text-[#111111]/65' : 'text-[#F5D547]';
                       return (
                         <Link
                           key={hub.to}
                           to={hub.to}
-                          className="group rounded-2xl bg-[#101116] ring-1 ring-inset ring-white/10 hover:bg-[#181A20] hover:ring-white/25 hover:scale-[1.02] p-4 transition-all duration-200"
+                          className={`bm-brutal-frame group relative flex min-h-36 flex-col justify-between overflow-hidden border-2 p-4 transition-[background-color,border-color,box-shadow] duration-150 hover:border-[#E62429] hover:shadow-[6px_6px_0_#E62429] sm:p-5 ${hub.span} ${toneClass} ${
+                            hub.number === '01' ? 'min-h-64 sm:min-h-72' : ''
+                          }`}
                         >
-                          <Icon className="w-5 h-5 text-[#A1A1AA] group-hover:text-white transition-colors" />
-                          <h3 className="text-sm font-semibold text-white mt-3">{hub.label}</h3>
-                          <p className="text-xs text-[#71717A] mt-0.5 line-clamp-1">{hub.desc}</p>
+                          <span className={`font-mono-tabular text-xs ${numberClass}`}>{hub.number}</span>
+                          <div>
+                            <div className="mb-3 flex items-center justify-between gap-3">
+                              <Icon className="h-5 w-5" aria-hidden="true" />
+                              <ArrowUpRight className="h-4 w-4 opacity-70 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                            </div>
+                            <h3 className="font-display text-xl font-semibold leading-tight sm:text-2xl">{hub.label}</h3>
+                            <p className="mt-1 text-xs opacity-70">{hub.desc}</p>
+                          </div>
                         </Link>
                       );
                     })}
@@ -164,6 +248,7 @@ export function HomePage() {
             if (section.section_key === 'timeline_preview') {
               const items = section.items || [];
               if (items.length === 0) return null;
+              const timelineOptions = timelinesQuery.data?.items || [];
               return (
                 <section key={section.id}>
                   <SectionHeader
@@ -171,41 +256,64 @@ export function HomePage() {
                     subtitle={section.subtitle}
                     actionLabel="Full Timeline"
                     actionTo="/timeline"
+                    number={sectionIndex + 1}
                   />
-                  <ContentRail variant="landscape">
-                    {items.map((item: any) => {
-                      const link =
-                        item.item_type === 'movie'
-                          ? `/movies/${item.slug}`
-                          : item.item_type === 'series'
-                          ? `/series/${item.slug}`
-                          : `/series/${item.series_slug}/season/${item.season_number}`;
-                      return (
-                        <Link key={item.id} to={link} className={getRailItemClass('landscape') + ' group block'}>
-                          <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#1C1E25] ring-1 ring-inset ring-white/10 transition-all duration-200 group-hover:scale-[1.025] group-hover:ring-white/25 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.65)]">
-                            <Artwork
-                              src={item.poster_url}
-                              alt={item.title}
-                              title={item.title}
-                              subtitle={`#${String(item.sequence_number).padStart(2, '0')} · ${item.timeline_year || 'MCU'}`}
-                              variant="backdrop"
-                              className="transition-transform duration-300 group-hover:scale-[1.03]"
-                            />
-                            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                          </div>
-                          <div className="mt-2.5 px-0.5 space-y-0.5">
-                            <h3 className="text-[15px] font-semibold text-white group-hover:text-[#A1A1AA] transition-colors truncate">
-                              {item.title}
-                            </h3>
-                            <p className="text-xs font-mono-tabular text-[#A1A1AA] truncate">
-                              #{String(item.sequence_number).padStart(2, '0')} · {item.timeline_year || 'MCU'}
-                              {item.phase_name ? ` · ${item.phase_name}` : ''}
-                            </p>
-                          </div>
+                  {timelineOptions.length > 0 && (
+                    <nav className="mb-5 flex flex-wrap gap-2" aria-label="Select an MCU timeline">
+                      {timelineOptions.map((timeline: any) => (
+                        <Link
+                          key={timeline.id}
+                          to={`/timeline?mode=${encodeURIComponent(timeline.slug)}`}
+                          className="inline-flex min-h-10 items-center border-2 border-[#77736A] bg-[#151515] px-3 text-xs font-medium text-[#F3F0E8] transition-colors hover:border-[#F5D547] hover:text-[#F5D547]"
+                        >
+                          {timeline.title}
                         </Link>
-                      );
-                    })}
-                  </ContentRail>
+                      ))}
+                    </nav>
+                  )}
+                  <div className="relative overflow-x-auto pb-2">
+                    <div className="absolute left-4 right-4 top-4 h-0.5 bg-[#77736A]" aria-hidden="true" />
+                    <div className="relative flex w-max snap-x snap-mandatory gap-5">
+                      {items.map((item: any) => {
+                        const link =
+                          item.item_type === 'movie'
+                            ? `/movies/${item.slug}`
+                            : item.item_type === 'series'
+                            ? `/series/${item.slug}`
+                            : `/series/${item.series_slug}/season/${item.season_number}`;
+                        return (
+                          <Link key={item.id} to={link} className="group w-64 shrink-0 snap-start sm:w-72 lg:w-80">
+                            <div className="mb-3 flex h-8 items-center gap-3">
+                              <span className="relative z-10 inline-flex h-8 w-8 items-center justify-center border-2 border-[#F5D547] bg-[#0B0B0B] font-mono-tabular text-xs text-[#F5D547]">
+                                {String(item.sequence_number).padStart(2, '0')}
+                              </span>
+                              <span className="font-mono-tabular text-xs text-[#A5A5A5]">
+                                {item.timeline_year || 'MCU'}
+                              </span>
+                            </div>
+                            <div className="bm-brutal-frame relative aspect-[16/9] overflow-hidden bg-[#1C1E25] transition-colors duration-150 group-hover:border-[#E62429]">
+                              <Artwork
+                                src={item.poster_url}
+                                alt={item.title}
+                                title={item.title}
+                                subtitle={item.phase_name || 'MCU timeline'}
+                                variant="backdrop"
+                                className="transition-transform duration-300 group-hover:scale-[1.025]"
+                              />
+                            </div>
+                            <div className="mt-3 border-l-2 border-[#E62429] pl-3">
+                              <h3 className="font-display text-lg font-semibold leading-tight text-white group-hover:text-[#F5D547] transition-colors">
+                                {item.title}
+                              </h3>
+                              <p className="mt-1 text-xs text-[#A5A5A5]">
+                                {item.phase_name || (item.item_type === 'series' ? 'Series' : 'Film')}
+                              </p>
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </section>
               );
             }
@@ -220,14 +328,23 @@ export function HomePage() {
                     subtitle={section.subtitle}
                     actionLabel="All Phases"
                     actionTo="/phases"
+                    number={sectionIndex + 1}
                   />
-                  <ContentRail variant="landscape">
-                    {items.map((phase: any) => (
-                      <div key={phase.id} className={getRailItemClass('landscape')}>
-                        <PhaseCard phase={phase} />
-                      </div>
-                    ))}
-                  </ContentRail>
+                  {section.layout_type === 'grid' ? (
+                    <ContentGrid variant="landscape">
+                      {items.map((phase: any) => (
+                        <PhaseCard key={phase.id} phase={phase} />
+                      ))}
+                    </ContentGrid>
+                  ) : (
+                    <ContentRail variant="landscape">
+                      {items.map((phase: any) => (
+                        <div key={phase.id} className={getRailItemClass('landscape')}>
+                          <PhaseCard phase={phase} />
+                        </div>
+                      ))}
+                    </ContentRail>
+                  )}
                 </section>
               );
             }
@@ -242,12 +359,23 @@ export function HomePage() {
                     subtitle={section.subtitle}
                     actionLabel="All Collections"
                     actionTo="/collections"
+                    number={sectionIndex + 1}
                   />
-                  <ContentGrid variant="landscape">
-                    {items.map((coll: any) => (
-                      <CollectionCard key={coll.id} collection={coll} />
-                    ))}
-                  </ContentGrid>
+                  {section.layout_type === 'grid' ? (
+                    <ContentGrid variant="landscape">
+                      {items.map((coll: any, index: number) => (
+                        <CollectionCard key={coll.id} collection={coll} sequence={index + 1} />
+                      ))}
+                    </ContentGrid>
+                  ) : (
+                    <ContentRail variant="landscape">
+                      {items.map((coll: any, index: number) => (
+                        <div key={coll.id} className={getRailItemClass('landscape')}>
+                          <CollectionCard collection={coll} sequence={index + 1} />
+                        </div>
+                      ))}
+                    </ContentRail>
+                  )}
                 </section>
               );
             }
@@ -262,14 +390,64 @@ export function HomePage() {
                     subtitle={section.subtitle}
                     actionLabel="All Characters"
                     actionTo="/characters"
+                    number={sectionIndex + 1}
                   />
-                  <ContentRail variant="character">
-                    {items.slice(0, 10).map((ch: any) => (
-                      <div key={ch.id} className={getRailItemClass('character')}>
-                        <CharacterCard character={ch} />
-                      </div>
-                    ))}
-                  </ContentRail>
+                  {section.layout_type === 'grid' ? (
+                    <ContentGrid variant="character">
+                      {items.map((ch: any) => (
+                        <CharacterCard key={ch.id} character={ch} />
+                      ))}
+                    </ContentGrid>
+                  ) : (
+                    <div className="grid gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-8">
+                      <Link
+                        to={`/characters/${items[0].slug}`}
+                        className="bm-brutal-frame group overflow-hidden bg-[#151515] transition-colors hover:border-[#E62429]"
+                      >
+                        <div className="relative aspect-[4/3] overflow-hidden bg-[#1C1E25]">
+                          <Artwork
+                            src={items[0].portrait_url}
+                            alt={items[0].name}
+                            title={items[0].name}
+                            subtitle="Character spotlight"
+                            variant="portrait"
+                            className="transition-transform duration-300 group-hover:scale-[1.025]"
+                          />
+                          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B0B0B]/90 to-transparent" />
+                        </div>
+                        <div className="space-y-3 border-t-2 border-[#77736A] p-4 sm:p-5">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                            {items[0].first_appearance_text && (
+                              <p className="font-mono-tabular text-xs text-[#F5D547]">
+                                First appearance · {items[0].first_appearance_text}
+                              </p>
+                            )}
+                            {items[0].species && (
+                              <p className="text-xs text-[#A5A5A5]">{items[0].species}</p>
+                            )}
+                          </div>
+                          <h3 className="font-display text-2xl font-semibold leading-tight text-white sm:text-3xl">
+                            {items[0].name}
+                          </h3>
+                          {items[0].biography && (
+                            <p className="line-clamp-4 text-sm leading-relaxed text-[#A5A5A5]">
+                              {items[0].biography}
+                            </p>
+                          )}
+                          <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#F3F0E8]">
+                            Character profile <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                        </div>
+                      </Link>
+                      {items.length > 1 && (
+                        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                          {items.slice(1).map((ch: any) => (
+                            <CharacterCard key={ch.id} character={ch} />
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </section>
               );
             }
@@ -284,14 +462,23 @@ export function HomePage() {
                     subtitle={section.subtitle}
                     actionLabel="Cast & Crew"
                     actionTo="/cast"
+                    number={sectionIndex + 1}
                   />
-                  <ContentRail variant="cast">
-                    {items.slice(0, 10).map((person: any) => (
-                      <div key={person.id} className={getRailItemClass('cast')}>
-                        <CastCard person={person} />
-                      </div>
-                    ))}
-                  </ContentRail>
+                  {section.layout_type === 'grid' ? (
+                    <ContentGrid variant="cast">
+                      {items.map((person: any) => (
+                        <CastCard key={person.id} person={person} />
+                      ))}
+                    </ContentGrid>
+                  ) : (
+                    <ContentRail variant="cast">
+                      {items.map((person: any) => (
+                        <div key={person.id} className={getRailItemClass('cast')}>
+                          <CastCard person={person} />
+                        </div>
+                      ))}
+                    </ContentRail>
+                  )}
                 </section>
               );
             }
@@ -299,7 +486,9 @@ export function HomePage() {
             const items = section.items || [];
             if (items.length === 0) return null;
             const isFeaturedEditorial =
-              section.section_key === 'featured_movies' || section.section_key === 'editors_picks';
+              section.section_key === 'featured_movies' ||
+              section.section_key === 'featured_series' ||
+              section.section_key === 'editors_picks';
             const actionTo =
               section.section_key === 'featured_series' ? '/series' : '/movies';
 
@@ -327,12 +516,35 @@ export function HomePage() {
                   subtitle={section.subtitle}
                   actionLabel="View All"
                   actionTo={actionTo}
+                  number={sectionIndex + 1}
                 />
                 {section.layout_type === 'grid' ? (
                   <ContentGrid variant={isFeaturedEditorial ? 'featured' : 'poster'}>
                     {items.map((item: any) => (
                       <div key={item.id}>{renderItem(item)}</div>
                     ))}
+                ) : section.layout_type === 'timeline' ? (
+                  <div className="relative space-y-4">
+                    <div className="absolute bottom-4 left-4 top-4 w-0.5 bg-[#77736A]" aria-hidden="true" />
+                    {items.map((item: any, index: number) => {
+                      const date = item.timeline_year || item.release_date || item.first_air_date;
+                      return (
+                        <div key={item.id} className="relative grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-4">
+                          <span className="relative z-10 inline-flex h-8 w-8 items-center justify-center border-2 border-[#F5D547] bg-[#0B0B0B] font-mono-tabular text-xs text-[#F5D547]">
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                          <div className="min-w-0">
+                            {date && (
+                              <p className="mb-2 font-mono-tabular text-xs text-[#A5A5A5]">
+                                {typeof date === 'string' && date.includes('-') ? formatYear(date) : date}
+                              </p>
+                            )}
+                            {renderItem(item)}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
                   </ContentGrid>
                 ) : (
                   <ContentRail variant={railVariant}>

@@ -12,17 +12,30 @@ export function SectionHeader({
   subtitle,
   actionLabel = 'View All',
   actionTo,
+  number,
   className,
 }: {
   title: string;
   subtitle?: string | null;
   actionLabel?: string;
   actionTo?: string;
+  number?: number;
   className?: string;
 }) {
   return (
-    <div className={cn('flex items-end justify-between gap-4 mb-5', className)}>
+    <div
+      className={cn(
+        'flex items-end justify-between gap-4 mb-5',
+        number !== undefined && 'border-t-2 border-[#77736A] pt-4',
+        className
+      )}
+    >
       <div className="min-w-0">
+        {number !== undefined && (
+          <span className="mb-1 block font-mono-tabular text-xs text-[#F5D547]">
+            {String(number).padStart(2, '0')}
+          </span>
+        )}
         {actionTo ? (
           <Link to={actionTo} className="group inline-flex items-center gap-1.5">
             <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-white">
@@ -83,7 +96,7 @@ export function ContentRail({
         type="button"
         onClick={() => scrollByAmount(-1)}
         aria-label="Scroll left"
-        className="hidden md:flex items-center justify-center w-10 h-10 rounded-none bg-[#101116] border-2 border-[#77736A] text-white hover:bg-[#252525] opacity-0 group-hover/shelf:opacity-100 transition-colors duration-150 absolute left-2 top-[38%] -translate-y-1/2 z-20 cursor-pointer"
+        className="hidden md:flex items-center justify-center w-10 h-10 rounded-none bg-[#101116] border-2 border-[#77736A] text-white hover:bg-[#252525] opacity-0 group-hover/shelf:opacity-100 focus-visible:opacity-100 transition-colors duration-150 absolute left-2 top-[38%] -translate-y-1/2 z-20 cursor-pointer"
       >
         <ChevronLeft className="w-5 h-5" />
       </button>
@@ -97,7 +110,7 @@ export function ContentRail({
         type="button"
         onClick={() => scrollByAmount(1)}
         aria-label="Scroll right"
-        className="hidden md:flex items-center justify-center w-10 h-10 rounded-none bg-[#101116] border-2 border-[#77736A] text-white hover:bg-[#252525] opacity-0 group-hover/shelf:opacity-100 transition-colors duration-150 absolute right-2 top-[38%] -translate-y-1/2 z-20 cursor-pointer"
+        className="hidden md:flex items-center justify-center w-10 h-10 rounded-none bg-[#101116] border-2 border-[#77736A] text-white hover:bg-[#252525] opacity-0 group-hover/shelf:opacity-100 focus-visible:opacity-100 transition-colors duration-150 absolute right-2 top-[38%] -translate-y-1/2 z-20 cursor-pointer"
       >
         <ChevronRight className="w-5 h-5" />
       </button>
@@ -215,8 +228,11 @@ export function FeaturedCard({ item }: { item: any }) {
   const dateStr = isSeries ? item.first_air_date : item.release_date;
 
   return (
-    <Link to={to} className="group block">
-      <div className="bm-brutal-frame relative aspect-[16/9] overflow-hidden bg-[#1C1E25] transition-colors duration-150 group-hover:border-[#E62429]">
+    <Link
+      to={to}
+      className="bm-brutal-frame group flex h-full flex-col overflow-hidden bg-[#151515] transition-colors duration-150 hover:border-[#E62429]"
+    >
+      <div className="relative aspect-[16/9] overflow-hidden bg-[#1C1E25]">
         <Artwork
           src={artwork}
           alt={item.title}
@@ -225,19 +241,34 @@ export function FeaturedCard({ item }: { item: any }) {
           variant="backdrop"
           className="transition-transform duration-300 group-hover:scale-[1.03]"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-4 bottom-3.5">
-          <p className="text-[11px] font-mono-tabular text-[#A1A1AA] truncate">
-            {isSeries ? 'MCU Series' : 'MCU Film'}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+        <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-3">
+          <span className="border-2 border-[#F3F0E8] bg-[#0B0B0B]/90 px-2 py-1 text-[11px] font-medium text-[#F3F0E8]">
+            {isSeries ? 'Series feature' : 'Film feature'}
+          </span>
+          {rating && <span className="font-mono-tabular text-xs text-white">{rating}</span>}
+        </div>
+        <div className="absolute inset-x-4 bottom-4">
+          <p className="text-xs font-mono-tabular text-[#F3F0E8]">
+            {formatYear(dateStr)}
             {item.phase_name ? ` · ${item.phase_name}` : ''}
-            {rating ? ` · ${rating}` : ''}
           </p>
-          <h3 className="text-base sm:text-lg font-semibold text-white truncate mt-0.5">{item.title}</h3>
+          <h3 className="mt-1 font-display text-2xl sm:text-3xl font-semibold leading-tight text-white [text-wrap:balance]">
+            {item.title}
+          </h3>
         </div>
       </div>
-      <div className="mt-2 px-0.5 flex items-center justify-between gap-2 text-xs text-[#A1A1AA]">
-        <span className="truncate">{item.overview || 'Explore full MCU cast, timeline placement, and artwork.'}</span>
-        <span className="font-mono-tabular text-[#71717A] shrink-0">{formatYear(dateStr)}</span>
+      <div className="flex flex-1 flex-col gap-3 border-t-2 border-[#77736A] p-4 sm:p-5">
+        {item.overview && (
+          <p className="line-clamp-3 text-sm leading-relaxed text-[#A5A5A5]">{item.overview}</p>
+        )}
+        <span className="mt-auto inline-flex items-center gap-2 text-xs font-semibold text-[#F3F0E8]">
+          Explore title <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <span className="sr-only">
+          {isSeries ? 'Series' : 'Film'}
+          {rating ? ` rated ${rating}` : ''}
+        </span>
       </div>
     </Link>
   );
@@ -274,7 +305,7 @@ export function CastCard({ person }: { person: any }) {
   const img = person.custom_profile_url || person.profile_url;
   return (
     <Link to={`/cast/${person.slug}`} className="group block text-center">
-      <div className="theme-dark-surface relative aspect-square rounded-full overflow-hidden bg-[#1C1E25] border-2 border-[#77736A] transition-colors duration-150 group-hover:border-[#E62429] mx-auto">
+      <div className="theme-dark-surface bm-brutal-frame relative aspect-[3/4] overflow-hidden bg-[#1C1E25] transition-colors duration-150 group-hover:border-[#E62429] mx-auto">
         <Artwork
           src={img}
           alt={person.name}
@@ -297,7 +328,13 @@ export function CastCard({ person }: { person: any }) {
   );
 }
 
-export function CollectionCard({ collection }: { collection: any }) {
+export function CollectionCard({
+  collection,
+  sequence,
+}: {
+  collection: any;
+  sequence?: number;
+}) {
   const img = collection.banner_url || collection.poster_url;
   return (
     <Link to={`/collections/${collection.slug}`} className="group block">
@@ -311,6 +348,11 @@ export function CollectionCard({ collection }: { collection: any }) {
           className="transition-transform duration-300 group-hover:scale-[1.03]"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+        {sequence !== undefined && (
+          <span className="absolute left-3 top-3 border-2 border-[#F5D547] bg-[#0B0B0B] px-2 py-1 font-mono-tabular text-xs text-[#F5D547]">
+            {String(sequence).padStart(2, '0')}
+          </span>
+        )}
       </div>
       <div className="mt-2.5 px-0.5 space-y-0.5">
         <h3 className="text-[15px] font-semibold text-white group-hover:text-[#A1A1AA] transition-colors truncate">
@@ -338,6 +380,11 @@ export function PhaseCard({ phase }: { phase: any }) {
           className="transition-transform duration-300 group-hover:scale-[1.03]"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+        {phase.phase_number !== undefined && phase.phase_number !== null && (
+          <span className="absolute left-3 top-3 border-2 border-[#F5D547] bg-[#0B0B0B] px-2 py-1 font-mono-tabular text-xs text-[#F5D547]">
+            Phase {phase.phase_number}
+          </span>
+        )}
       </div>
       <div className="mt-2.5 px-0.5 space-y-0.5">
         <h3 className="text-[15px] font-semibold text-white group-hover:text-[#A1A1AA] transition-colors truncate">
@@ -449,8 +496,14 @@ export function HeroBanner({
   secondaryLabel?: string;
   trailerUrl?: string | null;
 }) {
+  const cleanMeta =
+    meta?.filter(
+      (item): item is string | number =>
+        item !== null && item !== undefined && item !== false && String(item).trim() !== ''
+    ) || [];
+
   return (
-    <section className="theme-dark-surface relative min-h-[76vh] lg:min-h-[84vh] flex items-end overflow-hidden border-b-4 border-[#F2EEE2]">
+    <section className="theme-dark-surface relative flex min-h-[78svh] items-end overflow-hidden border-b-4 border-[#F3F0E8] lg:min-h-[84svh]">
       <div className="absolute inset-0">
         <Artwork
           src={image}
@@ -458,57 +511,78 @@ export function HeroBanner({
           title={title}
           variant="backdrop"
           priority
-          className="w-full h-full object-cover"
+          className="h-full w-full object-cover object-[64%_center] sm:object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#08090D] via-[#08090D]/55 to-[#08090D]/25" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#08090D]/90 via-[#08090D]/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/55 to-[#0B0B0B]/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0B]/95 via-[#0B0B0B]/65 to-transparent lg:via-[#0B0B0B]/30" />
       </div>
 
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-28 pb-12 sm:pb-18"
+        className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-28 pb-8 sm:pb-12 lg:py-28"
       >
-        <div className="max-w-2xl">
+        <div className="max-w-3xl lg:w-7/12">
           {kicker && (
-            <p className="text-xs font-medium text-[#F2EEE2] border-l-4 border-[#E62429] pl-3 mb-4">{kicker}</p>
+            <p className="mb-4 inline-flex items-center gap-3 border-l-4 border-[#E62429] pl-3 text-xs font-medium uppercase tracking-wide text-[#F3F0E8]">
+              <span className="font-mono-tabular text-[#F5D547]">01</span>
+              {kicker}
+            </p>
           )}
-          <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.02] [text-wrap:balance]">
+          <h1 className="font-display break-words text-5xl font-semibold leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-8xl [text-wrap:balance]">
             {title}
           </h1>
-          {meta && meta.length > 0 && <MetadataRow items={meta} className="mt-3.5" />}
+          {cleanMeta.length > 0 && (
+            <div className="mt-5 grid grid-cols-2 border-y-2 border-[#77736A] sm:flex sm:flex-wrap">
+              {cleanMeta.map((item, index) => (
+                <span
+                  key={`${index}-${item}`}
+                  className={cn(
+                    'flex min-w-0 items-center gap-2 border-b-2 border-[#77736A] py-2 text-xs font-mono-tabular text-[#F3F0E8] sm:border-b-0 sm:border-r-2 sm:px-3 sm:text-sm',
+                    index % 2 === 1 && 'border-l-2 border-[#77736A] pl-3 sm:border-l-0',
+                    index === 0 && 'pl-0',
+                    index === cleanMeta.length - 1 && 'border-b-0 sm:border-r-0'
+                  )}
+                >
+                  <span className="h-1.5 w-1.5 shrink-0 bg-[#F5D547]" aria-hidden="true" />
+                  <span className="min-w-0 break-words">{item}</span>
+                </span>
+              ))}
+            </div>
+          )}
           {overview && (
-            <p className="text-sm sm:text-base text-[#D4D4D8] mt-4 leading-relaxed line-clamp-3 max-w-xl">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#D4D4D8] sm:text-base line-clamp-3">
               {overview}
             </p>
           )}
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
               to={primaryTo}
-              className="inline-flex items-center gap-2 h-11 px-6 rounded-none bg-[#F2EEE2] border-2 border-[#F2EEE2] text-[#111111] hover:bg-white font-semibold text-sm transition-colors whitespace-nowrap"
+              className="inline-flex h-11 items-center gap-2 border-2 border-[#E62429] bg-[#E62429] px-5 text-sm font-semibold text-white shadow-[4px_4px_0_#111111] transition-colors hover:bg-[#C81E23] hover:border-[#C81E23] whitespace-nowrap"
             >
               {primaryLabel} <ArrowRight className="w-4 h-4" />
             </Link>
-            {trailerUrl && (
-              <a
-                href={trailerUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-none bg-[#171717] border-2 border-[#77736A] text-white font-medium text-sm hover:border-[#F2EEE2] transition-colors whitespace-nowrap"
-              >
-                <Play className="w-4 h-4 fill-current" /> Watch Trailer
-              </a>
-            )}
             {secondaryTo && secondaryLabel && (
               <Link
                 to={secondaryTo}
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-none bg-[#171717] border-2 border-[#77736A] text-white font-medium text-sm hover:border-[#F2EEE2] transition-colors whitespace-nowrap"
+                className="inline-flex h-11 items-center gap-2 border-2 border-[#F3F0E8] bg-[#0B0B0B]/80 px-5 text-sm font-medium text-[#F3F0E8] transition-colors hover:bg-[#151515] whitespace-nowrap"
               >
-                {secondaryLabel}
+                {secondaryLabel} <ArrowRight className="w-4 h-4" />
               </Link>
             )}
           </div>
+          {trailerUrl && (
+            <a
+              href={trailerUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-[#F3F0E8] underline decoration-[#E62429] decoration-2 underline-offset-4 transition-colors hover:text-[#F5D547]"
+            >
+              <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+              Watch trailer
+            </a>
+          )}
         </div>
       </motion.div>
     </section>

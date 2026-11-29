@@ -5,32 +5,35 @@
 @theme {
   --font-sans: 'Be Vietnam Pro', sans-serif;
   --font-mono: 'Be Vietnam Pro', sans-serif;
-  --color-canvas: #08090D;
-  --color-secondary: #101116;
-  --color-elevated: #181A20;
-  --color-card: #1C1E25;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --color-canvas: #0B0B0B;
+  --color-secondary: #151515;
+  --color-elevated: #1D1D1D;
+  --color-card: #242424;
   --color-accent: #E62429;
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #A1A1AA;
-  --color-text-muted: #71717A;
+  --color-signal-yellow: #F5D547;
+  --color-text-primary: #F3F0E8;
+  --color-text-secondary: #A5A5A5;
+  --color-text-muted: #777777;
 }
 
 @layer base {
   :root {
-    --bm-bg: #101010;
-    --bm-bg-secondary: #171717;
-    --bm-surface: #202020;
-    --bm-card: #272727;
+    --bm-bg: #0B0B0B;
+    --bm-bg-secondary: #151515;
+    --bm-surface: #1D1D1D;
+    --bm-card: #242424;
     --bm-border: rgba(242, 238, 226, 0.22);
     --bm-border-strong: rgba(242, 238, 226, 0.58);
     --bm-red: #E62429;
-    --bm-paper: #F2EEE2;
+    --bm-yellow: #F5D547;
+    --bm-paper: #F3F0E8;
     --bm-ink: #111111;
-    --bm-text: #F2EEE2;
-    --bm-secondary: #C5C1B7;
-    --bm-muted: #98948B;
+    --bm-text: #F3F0E8;
+    --bm-secondary: #A5A5A5;
+    --bm-muted: #777777;
     --bm-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --bm-hard-shadow: #706C63;
+    --bm-hard-shadow: #5C5544;
   }
 
   html,
@@ -43,13 +46,13 @@
   }
 
   html {
-    background-color: var(--bm-bg);
+    background-color: #0B0B0B;
     color-scheme: dark;
     overflow-x: hidden;
   }
 
   body {
-    background-color: var(--bm-bg);
+    background-color: #0B0B0B;
     color: var(--bm-text);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -363,10 +366,13 @@
 }
 
 .public-site [class*='hover:scale']:hover,
-.public-site .group:hover [class*='group-hover:scale'],
 .admin-site [class*='hover:scale']:hover,
 .admin-site .group:hover [class*='group-hover:scale'] {
   transform: none !important;
+}
+
+.public-site .home-content .group:hover [class*='group-hover:scale'] {
+  transform: scale(1.025) !important;
 }
 
 .public-site [class~='uppercase'],
@@ -474,7 +480,7 @@
 }
 
 .font-display {
-  font-family: 'Be Vietnam Pro', sans-serif;
+  font-family: var(--font-display);
   letter-spacing: -0.025em;
 }
 
