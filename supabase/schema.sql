@@ -161,6 +161,12 @@ CREATE TABLE IF NOT EXISTS public.series (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
+ALTER TABLE public.movies
+  ADD COLUMN IF NOT EXISTS custom_trailer_url text;
+
+ALTER TABLE public.series
+  ADD COLUMN IF NOT EXISTS custom_trailer_url text;
+
 CREATE TABLE IF NOT EXISTS public.seasons (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   series_id uuid NOT NULL REFERENCES public.series(id) ON DELETE CASCADE,

@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { slugify, uid } from '../db.ts';
+import { getYouTubeVideoId } from '../../shared/youtube.ts';
 import {
   AuthenticatedRequest,
   authenticateAdmin,
@@ -41,6 +42,10 @@ function isSafeUrlOrNull(val: string | null | undefined): boolean {
   } catch {
     return false;
   }
+}
+
+function isSafeYouTubeUrlOrNull(val: string | null | undefined): boolean {
+  return !val || getYouTubeVideoId(val) !== null;
 }
 
 function parseAliases(raw: string | null | undefined): string[] {
@@ -356,6 +361,7 @@ const movieSchema = z.object({
   backdrop_url: z.string().max(500).nullable().optional().refine(isSafeUrlOrNull, 'Invalid URL'),
   custom_poster_url: z.string().max(500).nullable().optional().refine(isSafeUrlOrNull, 'Invalid URL'),
   custom_backdrop_url: z.string().max(500).nullable().optional().refine(isSafeUrlOrNull, 'Invalid URL'),
+  custom_trailer_url: z.string().max(500).nullable().optional().refine(isSafeYouTubeUrlOrNull, 'Invalid YouTube trailer URL'),
   logo_url: z.string().max(500).nullable().optional().refine(isSafeUrlOrNull, 'Invalid URL'),
   custom_logo_url: z.string().max(500).nullable().optional().refine(isSafeUrlOrNull, 'Invalid URL'),
   tmdb_id: z.coerce.number().int().positive().nullable().optional(),
@@ -396,6 +402,7 @@ adminRouter.post('/movies', async (req: AuthenticatedRequest, res) => {
     backdrop_url: d.backdrop_url || null,
     custom_poster_url: d.custom_poster_url || null,
     custom_backdrop_url: d.custom_backdrop_url || null,
+    custom_trailer_url: d.custom_trailer_url || null,
     logo_url: d.logo_url || null,
     custom_logo_url: d.custom_logo_url || null,
     phase_id: d.phase_id || null,
@@ -463,6 +470,7 @@ adminRouter.put('/movies/:id', async (req: AuthenticatedRequest, res) => {
       backdrop_url: d.backdrop_url !== undefined ? d.backdrop_url : existing.backdrop_url,
       custom_poster_url: d.custom_poster_url !== undefined ? d.custom_poster_url : existing.custom_poster_url,
       custom_backdrop_url: d.custom_backdrop_url !== undefined ? d.custom_backdrop_url : existing.custom_backdrop_url,
+      custom_trailer_url: d.custom_trailer_url !== undefined ? d.custom_trailer_url : existing.custom_trailer_url,
       logo_url: d.logo_url !== undefined ? d.logo_url : existing.logo_url,
       custom_logo_url: d.custom_logo_url !== undefined ? d.custom_logo_url : existing.custom_logo_url,
       phase_id: d.phase_id !== undefined ? d.phase_id || null : existing.phase_id,
@@ -544,6 +552,7 @@ const seriesSchema = z.object({
   backdrop_url: z.string().max(500).nullable().optional().refine(isSafeUrlOrNull, 'Invalid URL'),
   custom_poster_url: z.string().max(500).nullable().optional().refine(isSafeUrlOrNull, 'Invalid URL'),
   custom_backdrop_url: z.string().max(500).nullable().optional().refine(isSafeUrlOrNull, 'Invalid URL'),
+  custom_trailer_url: z.string().max(500).nullable().optional().refine(isSafeYouTubeUrlOrNull, 'Invalid YouTube trailer URL'),
   logo_url: z.string().max(500).nullable().optional().refine(isSafeUrlOrNull, 'Invalid URL'),
   custom_logo_url: z.string().max(500).nullable().optional().refine(isSafeUrlOrNull, 'Invalid URL'),
   phase_id: z.string().nullable().optional(),
@@ -581,6 +590,7 @@ adminRouter.post('/series', async (req: AuthenticatedRequest, res) => {
     backdrop_url: d.backdrop_url || null,
     custom_poster_url: d.custom_poster_url || null,
     custom_backdrop_url: d.custom_backdrop_url || null,
+    custom_trailer_url: d.custom_trailer_url || null,
     logo_url: d.logo_url || null,
     custom_logo_url: d.custom_logo_url || null,
     phase_id: d.phase_id || null,
@@ -624,6 +634,7 @@ adminRouter.put('/series/:id', async (req: AuthenticatedRequest, res) => {
       backdrop_url: d.backdrop_url !== undefined ? d.backdrop_url : existing.backdrop_url,
       custom_poster_url: d.custom_poster_url !== undefined ? d.custom_poster_url : existing.custom_poster_url,
       custom_backdrop_url: d.custom_backdrop_url !== undefined ? d.custom_backdrop_url : existing.custom_backdrop_url,
+      custom_trailer_url: d.custom_trailer_url !== undefined ? d.custom_trailer_url : existing.custom_trailer_url,
       logo_url: d.logo_url !== undefined ? d.logo_url : existing.logo_url,
       custom_logo_url: d.custom_logo_url !== undefined ? d.custom_logo_url : existing.custom_logo_url,
       phase_id: d.phase_id !== undefined ? d.phase_id || null : existing.phase_id,

@@ -72,9 +72,9 @@ export function SeriesDetailPage() {
 
   const backdrop = series.custom_backdrop_url || series.backdrop_url;
   const primaryVideo = (data.videos || []).find((v: any) => v.video_key);
-  const trailerUrl = primaryVideo
-    ? `https://www.youtube.com/watch?v=${encodeURIComponent(primaryVideo.video_key)}`
-    : null;
+  const trailerUrl =
+    series.custom_trailer_url ||
+    (primaryVideo ? `https://www.youtube.com/watch?v=${encodeURIComponent(primaryVideo.video_key)}` : null);
   const activeSeasonMeta = seasons.find((s: any) => s.season_number === selectedSeason);
   const episodes = seasonQuery.data?.episodes || [];
 
@@ -82,6 +82,7 @@ export function SeriesDetailPage() {
     <PageTransition className="pb-20">
       <DetailHero
         backdrop={backdrop}
+        trailerUrl={series.custom_trailer_url}
         logo={series.custom_logo_url || series.logo_url}
         kicker={[
           series.saga_name,

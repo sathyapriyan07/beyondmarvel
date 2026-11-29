@@ -66,9 +66,9 @@ export function MovieDetailPage() {
   const castList = (data.cast || []).filter((c: any) => c.role_type === 'cast');
   const crewList = (data.cast || []).filter((c: any) => c.role_type === 'crew');
   const primaryVideo = (data.videos || []).find((v: any) => v.video_key);
-  const trailerUrl = primaryVideo
-    ? `https://www.youtube.com/watch?v=${encodeURIComponent(primaryVideo.video_key)}`
-    : null;
+  const trailerUrl =
+    movie.custom_trailer_url ||
+    (primaryVideo ? `https://www.youtube.com/watch?v=${encodeURIComponent(primaryVideo.video_key)}` : null);
 
   const tabs: Array<{ id: MovieTab; label: string }> = [
     { id: 'overview', label: 'Overview' },
@@ -83,6 +83,7 @@ export function MovieDetailPage() {
     <PageTransition className="pb-20">
       <DetailHero
         backdrop={backdrop}
+        trailerUrl={movie.custom_trailer_url}
         logo={movie.custom_logo_url || movie.logo_url}
         kicker={[
           movie.saga_name,

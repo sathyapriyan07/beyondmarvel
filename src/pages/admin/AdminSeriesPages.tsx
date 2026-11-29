@@ -165,12 +165,14 @@ export function AdminSeriesFormPage() {
     backdrop_url: '',
     custom_poster_url: '',
     custom_backdrop_url: '',
+    custom_trailer_url: '',
     custom_logo_url: '',
     timeline_year: '',
     status: 'draft',
     is_featured: 0,
   });
   const [msg, setMsg] = useState('');
+  const [error, setError] = useState('');
 
   useEffect(() => {
     const s = seriesQuery.data?.series;
@@ -187,6 +189,7 @@ export function AdminSeriesFormPage() {
         backdrop_url: s.backdrop_url || '',
         custom_poster_url: s.custom_poster_url || '',
         custom_backdrop_url: s.custom_backdrop_url || '',
+        custom_trailer_url: s.custom_trailer_url || '',
         custom_logo_url: s.custom_logo_url || '',
         timeline_year: s.timeline_year || '',
         status: s.status || 'draft',
@@ -208,17 +211,20 @@ export function AdminSeriesFormPage() {
             ...form,
             phase_id: form.phase_id || null,
             saga_id: form.saga_id || null,
+            custom_trailer_url: form.custom_trailer_url || null,
           })
         : adminApi.updateSeries(token!, id!, {
             ...form,
             phase_id: form.phase_id || null,
             saga_id: form.saga_id || null,
+            custom_trailer_url: form.custom_trailer_url || null,
           }),
     onSuccess: (res: any) => {
       qc.invalidateQueries({ queryKey: ['admin-series'] });
       if (isNew && res?.id) navigate(`/admin/series/${res.id}`, { replace: true });
       else setMsg('Series updated.');
     },
+    onError: (err: Error) => setError(err.message || 'Failed to save series'),
   });
 
   return (
@@ -240,10 +246,17 @@ export function AdminSeriesFormPage() {
           {msg}
         </div>
       )}
+      {error && (
+        <div className="rounded-xl ring-1 ring-inset ring-[#E62429]/45 bg-[#E62429]/10 px-4 py-2.5 text-sm text-white">
+          {error}
+        </div>
+      )}
 
       <form
         onSubmit={(e) => {
           e.preventDefault();
+          setError('');
+          setMsg('');
           saveMut.mutate();
         }}
         className={CMS_PANEL_CLASS + ' space-y-5'}
@@ -353,6 +366,19 @@ export function AdminSeriesFormPage() {
                 ))}
               </div>
             )}
+          </div>
+          <div className="sm:col-span-2">
+            <label className="block text-xs text-[#A1A1AA] mb-1.5">Custom Trailer URL (YouTube)</label>
+            <input
+              type="url"
+              value={form.custom_trailer_url}
+              onChange={(e) => setForm({ ...form, custom_trailer_url: e.target.value })}
+              placeholder="https://www.youtube.com/watch?v=..."
+              className={CMS_INPUT_CLASS}
+            />
+            <p className="text-xs text-[#71717A] mt-1.5">
+              Autoplays muted in the series hero instead of the backdrop image.
+            </p>
           </div>
         </div>
         <div>

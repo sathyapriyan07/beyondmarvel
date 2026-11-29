@@ -6,6 +6,7 @@ import path from 'node:path';
 const { slugify, uid } = await import('../server/db.ts');
 const { isSupabaseConfigured, hasSupabaseServiceRole, sanitizePostgrestSearch } = await import('../server/supabase.ts');
 const { getAuthStatus } = await import('../server/auth.ts');
+const { getYouTubeVideoId } = await import('../shared/youtube.ts');
 
 test('mock/seed data has been removed from server/db.ts', () => {
   const dbSource = fs.readFileSync(path.resolve(process.cwd(), 'server', 'db.ts'), 'utf8');
@@ -51,4 +52,16 @@ test('supabase config helpers and PostgREST search sanitizer work safely', async
   if (prevUrl) process.env.SUPABASE_URL = prevUrl;
   if (prevAnon) process.env.SUPABASE_ANON_KEY = prevAnon;
   if (prevService) process.env.SUPABASE_SERVICE_ROLE_KEY = prevService;
+});
+
+test('YouTube trailer links accept supported formats and reject invalid sources', () => {
+  const videoId = 'M7lc1UVf-VE';
+
+  assert.equal(getYouTubeVideoId(`https://www.youtube.com/watch?v=${videoId}`), videoId);
+  assert.equal(getYouTubeVideoId(`https://youtu.be/${videoId}?feature=shared`), videoId);
+  assert.equal(getYouTubeVideoId(`https://youtube.com/shorts/${videoId}`), videoId);
+  assert.equal(getYouTubeVideoId(`https://youtube-nocookie.com/embed/${videoId}`), videoId);
+  assert.equal(getYouTubeVideoId(`http://youtube.com/watch?v=${videoId}`), null);
+  assert.equal(getYouTubeVideoId(`https://youtube.com.evil.example/watch?v=${videoId}`), null);
+  assert.equal(getYouTubeVideoId('not a url'), null);
 });

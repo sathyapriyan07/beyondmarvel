@@ -49,6 +49,7 @@ export function AdminMovieFormPage() {
     backdrop_url: '',
     custom_poster_url: '',
     custom_backdrop_url: '',
+    custom_trailer_url: '',
     custom_logo_url: '',
     phase_id: '',
     saga_id: '',
@@ -84,6 +85,7 @@ export function AdminMovieFormPage() {
         backdrop_url: m.backdrop_url || '',
         custom_poster_url: m.custom_poster_url || '',
         custom_backdrop_url: m.custom_backdrop_url || '',
+        custom_trailer_url: m.custom_trailer_url || '',
         custom_logo_url: m.custom_logo_url || '',
         phase_id: m.phase_id || '',
         saga_id: m.saga_id || '',
@@ -126,6 +128,7 @@ export function AdminMovieFormPage() {
         backdrop_url: form.backdrop_url || null,
         custom_poster_url: form.custom_poster_url || null,
         custom_backdrop_url: form.custom_backdrop_url || null,
+        custom_trailer_url: form.custom_trailer_url || null,
       };
       if (isNew) return adminApi.createMovie(token!, payload);
       return adminApi.updateMovie(token!, id!, payload);
@@ -348,6 +351,19 @@ export function AdminMovieFormPage() {
                   ))}
                 </div>
               )}
+            </div>
+            <div className="space-y-2 sm:col-span-2">
+              <label className="block text-xs text-[#A1A1AA]">Custom Trailer URL (YouTube)</label>
+              <input
+                type="url"
+                value={form.custom_trailer_url}
+                onChange={(e) => updateField('custom_trailer_url', e.target.value)}
+                placeholder="https://www.youtube.com/watch?v=..."
+                className={CMS_INPUT_CLASS}
+              />
+              <p className="text-xs text-[#71717A]">
+                Autoplays muted in the movie hero instead of the backdrop image.
+              </p>
             </div>
           </div>
         </div>

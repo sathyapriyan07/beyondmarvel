@@ -5,6 +5,7 @@ import { motion } from 'motion/react';
 import { Artwork } from '../ui/Artwork';
 import { MetadataRow } from '../ui/Primitives';
 import { cn, formatRuntime, formatYear, safeImageUrl } from '../../lib/utils';
+import { getYouTubeVideoId } from '../../../shared/youtube';
 
 export function SectionHeader({
   title,
@@ -516,6 +517,7 @@ export function HeroBanner({
 
 export function DetailHero({
   backdrop,
+  trailerUrl,
   logo,
   kicker,
   title,
@@ -526,6 +528,7 @@ export function DetailHero({
   rightSlot,
 }: {
   backdrop?: string | null;
+  trailerUrl?: string | null;
   logo?: string | null;
   kicker?: string;
   title: string;
@@ -535,18 +538,32 @@ export function DetailHero({
   actions?: ReactNode;
   rightSlot?: ReactNode;
 }) {
+  const trailerVideoId = getYouTubeVideoId(trailerUrl);
+
   return (
     <section className="relative pt-36 sm:pt-40 pb-12 border-b border-white/10 overflow-hidden">
       <div className="absolute inset-0">
         <div className="absolute inset-x-0 top-0 aspect-video sm:inset-0 sm:aspect-auto">
-          <Artwork
-            src={backdrop}
-            alt={title}
-            title={title}
-            variant="backdrop"
-            priority
-            className="object-contain object-top sm:object-cover"
-          />
+          {trailerVideoId ? (
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${trailerVideoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${trailerVideoId}&playsinline=1&rel=0`}
+              title={`${title} trailer background`}
+              allow="autoplay; encrypted-media; picture-in-picture"
+              referrerPolicy="strict-origin-when-cross-origin"
+              aria-hidden="true"
+              tabIndex={-1}
+              className="pointer-events-none absolute inset-0 h-full w-full sm:left-1/2 sm:top-1/2 sm:h-[56.25vw] sm:w-[177.78vh] sm:min-h-full sm:min-w-full sm:-translate-x-1/2 sm:-translate-y-1/2"
+            />
+          ) : (
+            <Artwork
+              src={backdrop}
+              alt={title}
+              title={title}
+              variant="backdrop"
+              priority
+              className="object-contain object-top sm:object-cover"
+            />
+          )}
           <div className="absolute inset-x-0 bottom-0 h-24 sm:h-48 bg-gradient-to-t from-[#08090D] via-[#08090D]/55 to-transparent" />
         </div>
       </div>
