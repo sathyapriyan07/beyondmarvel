@@ -544,6 +544,7 @@ export function DetailHero({
 }) {
   const trailerVideoId = getYouTubeVideoId(trailerUrl);
   const [overviewExpanded, setOverviewExpanded] = useState(false);
+  const [trailerStarted, setTrailerStarted] = useState(false);
   const canExpandOverview = Boolean(overview && overview.length > 180);
   const hasBackdropCard = backdropCard && Boolean(backdrop);
 
@@ -593,7 +594,12 @@ export function DetailHero({
           hasBackdropCard && 'grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-10'
         )}
       >
-        <div className="flex flex-col md:flex-row gap-8 items-start justify-between text-left">
+        <div
+          className={cn(
+            'flex flex-col md:flex-row gap-8 items-start justify-between text-left',
+            hasBackdropCard && 'order-2 lg:order-1'
+          )}
+        >
           <div className="flex w-full flex-col md:flex-row gap-7 items-start flex-1 min-w-0 md:w-auto">
             <div className="w-full md:w-auto flex-1 min-w-0 pt-1 text-left">
               {kicker && <p className="text-xs font-medium text-[#F2EEE2] font-mono-tabular border-l-4 border-[#E62429] pl-3">{kicker}</p>}
@@ -635,19 +641,56 @@ export function DetailHero({
         </div>
 
         {hasBackdropCard && (
-          <figure className="bm-brutal-panel min-w-0 overflow-hidden">
+          <figure className="bm-brutal-panel order-1 min-w-0 overflow-hidden lg:order-2">
             <div className="aspect-video bg-[#08090D]">
-              <Artwork
-                src={backdrop}
-                alt={`${title} backdrop`}
-                title={title}
-                subtitle="Backdrop"
-                variant="backdrop"
-                priority
-              />
+              {trailerVideoId ? (
+                trailerStarted ? (
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${trailerVideoId}?autoplay=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3`}
+                    title={`${title} trailer`}
+                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    className="h-full w-full"
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setTrailerStarted(true)}
+                    aria-label={`Play ${title} trailer`}
+                    className="relative block h-full w-full cursor-pointer text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#F2EEE2]"
+                  >
+                    <Artwork
+                      src={backdrop}
+                      alt={`${title} trailer preview`}
+                      title={title}
+                      subtitle="Trailer"
+                      variant="backdrop"
+                      priority
+                    />
+                    <span className="absolute inset-0 flex items-center justify-center bg-black/20">
+                      <span className="inline-flex h-10 items-center gap-2 border-2 border-[#F2EEE2] bg-[#08090D]/90 px-3 text-xs font-medium text-white">
+                        <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                        Play trailer
+                      </span>
+                    </span>
+                  </button>
+                )
+              ) : (
+                <Artwork
+                  src={backdrop}
+                  alt={`${title} backdrop`}
+                  title={title}
+                  subtitle="Backdrop"
+                  variant="backdrop"
+                  priority
+                />
+              )}
             </div>
             <figcaption className="flex items-center justify-between gap-3 border-t-2 border-[#77736A] px-4 py-3">
-              <span className="text-sm font-medium text-[#F2EEE2]">Backdrop</span>
+              <span className="text-sm font-medium text-[#F2EEE2]">
+                {trailerVideoId ? 'Trailer' : 'Backdrop'}
+              </span>
               <span className="truncate text-xs text-[#A1A1AA]">{title}</span>
             </figcaption>
           </figure>

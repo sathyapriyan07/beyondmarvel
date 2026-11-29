@@ -63,7 +63,7 @@ export function MovieDetailPage() {
       <DetailHero
         backdrop={backdrop}
         backdropCard
-        trailerUrl={movie.custom_trailer_url}
+        trailerUrl={trailerUrl}
         logo={movie.custom_logo_url || movie.logo_url}
         kicker={[
           movie.saga_name,
