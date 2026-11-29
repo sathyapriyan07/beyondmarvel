@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
-import { Clock, Layers, Play } from 'lucide-react';
+import { Layers, Play } from 'lucide-react';
 import { publicApi } from '../../lib/api';
 import { formatDate, formatRuntime, formatYear, usePageMeta } from '../../lib/utils';
 import { Artwork } from '../../components/ui/Artwork';
@@ -16,7 +16,6 @@ import {
   DetailHero,
   getRailItemClass,
   MovieCard,
-  SectionHeader,
   SeriesCard,
   VideoCard,
 } from '../../components/cards/ContentCards';
@@ -108,9 +107,9 @@ export function MovieDetailPage() {
                 href={trailerUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-white text-[#08090D] hover:bg-white/90 text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-white text-[#08090D] hover:bg-white/90 text-xs font-semibold transition-colors"
               >
-                <Play className="w-4 h-4 fill-current" /> Watch Trailer
+                <Play className="w-3.5 h-3.5 fill-current" /> Watch Trailer
               </a>
             )}
             {movie.phase_slug && (
@@ -121,12 +120,6 @@ export function MovieDetailPage() {
                 <Layers className="w-4 h-4 text-[#A1A1AA]" /> {movie.phase_name}
               </Link>
             )}
-            <Link
-              to="/timeline"
-              className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-white/10 hover:bg-white/16 ring-1 ring-inset ring-white/12 text-sm text-white transition-colors"
-            >
-              <Clock className="w-4 h-4 text-[#E62429]" /> MCU Timeline
-            </Link>
           </>
         }
       />
@@ -137,23 +130,6 @@ export function MovieDetailPage() {
         {tab === 'overview' && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
             <div className="lg:col-span-2 space-y-10 min-w-0">
-              <div>
-                <h2 className="font-display text-2xl font-semibold text-white mb-3">
-                  Synopsis & Context
-                </h2>
-                <p className="text-base text-[#D4D4D8] leading-relaxed">
-                  {movie.overview || 'Detailed synopsis has not yet been added.'}
-                </p>
-                {movie.editorial_notes && (
-                  <div className="mt-6 rounded-2xl ring-1 ring-inset ring-white/10 bg-[#101116] p-5">
-                    <p className="text-xs font-mono-tabular text-[#A1A1AA] mb-1.5">
-                      BeyondMarvel Editorial Note
-                    </p>
-                    <p className="text-sm text-[#D4D4D8] leading-relaxed">{movie.editorial_notes}</p>
-                  </div>
-                )}
-              </div>
-
               {castList.length > 0 && (
                 <div>
                   <div className="flex items-end justify-between mb-5">
@@ -168,38 +144,37 @@ export function MovieDetailPage() {
                   </div>
                   <ul
                     aria-label="Principal cast"
-                    className="flex flex-nowrap gap-4 overflow-x-auto no-scrollbar pb-2"
+                    className="flex flex-nowrap gap-3 overflow-x-auto no-scrollbar pb-2"
                   >
                     {castList.slice(0, 12).map((c: any) => {
                       const personContent = (
-                        <>
-                          <div className="mx-auto aspect-square w-16 overflow-hidden rounded-full bg-[#1C1E25] ring-1 ring-inset ring-white/10 transition-all group-hover:ring-white/30 sm:w-20">
+                        <span className="inline-flex items-center gap-2 rounded-full bg-[#181A20] py-1.5 pl-1.5 pr-3 ring-1 ring-inset ring-white/10 transition-colors group-hover:bg-[#23252D] group-hover:ring-white/20">
+                          <span className="aspect-square w-9 shrink-0 overflow-hidden rounded-full bg-[#1C1E25] ring-1 ring-inset ring-white/10">
                             <Artwork
                               src={c.custom_profile_url || c.profile_url}
                               alt={c.name}
-                              title={c.name}
+                              title=""
                               variant="portrait"
-                              className="transition-transform duration-300 group-hover:scale-[1.04]"
                             />
-                          </div>
-                          <p className="mt-2 w-20 truncate text-center text-xs font-medium text-white group-hover:text-[#A1A1AA] sm:w-24">
+                          </span>
+                          <span className="text-sm font-medium text-white whitespace-nowrap">
                             {c.name}
-                          </p>
-                        </>
+                          </span>
+                        </span>
                       );
 
                       return (
-                        <li key={c.id} className="w-20 shrink-0 sm:w-24">
+                        <li key={c.id} className="shrink-0">
                           {c.slug ? (
                             <Link
                               to={`/cast/${c.slug}`}
-                              className="group block"
+                              className="group inline-flex"
                               aria-label={`View ${c.name}'s cast page`}
                             >
                               {personContent}
                             </Link>
                           ) : (
-                            <div className="group">{personContent}</div>
+                            <span className="group inline-flex">{personContent}</span>
                           )}
                         </li>
                       );
@@ -208,16 +183,6 @@ export function MovieDetailPage() {
                 </div>
               )}
 
-              {data.videos?.length > 0 && (
-                <div>
-                  <SectionHeader title="Trailers & Featurettes" />
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    {data.videos.slice(0, 4).map((v: any) => (
-                      <VideoCard key={v.id} video={v} fallbackBackdrop={backdrop} />
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
 
             <aside className="rounded-2xl ring-1 ring-inset ring-white/10 bg-[#101116] p-6 space-y-4 h-fit">
