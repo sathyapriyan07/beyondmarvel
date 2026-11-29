@@ -539,20 +539,22 @@ export function DetailHero({
   rightSlot?: ReactNode;
 }) {
   const trailerVideoId = getYouTubeVideoId(trailerUrl);
+  const [overviewExpanded, setOverviewExpanded] = useState(false);
+  const canExpandOverview = Boolean(overview && overview.length > 180);
 
   return (
     <section className="relative pt-40 sm:pt-44 pb-12 border-b border-white/10 overflow-hidden">
       <div className="absolute inset-0">
-        <div className="absolute inset-x-0 top-0 aspect-video sm:inset-0 sm:aspect-auto">
+        <div className="absolute inset-x-0 top-0 aspect-video overflow-hidden sm:inset-0 sm:aspect-auto">
           {trailerVideoId ? (
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${trailerVideoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${trailerVideoId}&playsinline=1&rel=0`}
+              src={`https://www.youtube-nocookie.com/embed/${trailerVideoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${trailerVideoId}&playsinline=1&rel=0&modestbranding=1&showinfo=0&autohide=1&iv_load_policy=3&disablekb=1&fs=0`}
               title={`${title} trailer background`}
               allow="autoplay; encrypted-media; picture-in-picture"
               referrerPolicy="strict-origin-when-cross-origin"
               aria-hidden="true"
               tabIndex={-1}
-              className="pointer-events-none absolute inset-0 h-full w-full sm:left-1/2 sm:top-1/2 sm:h-[56.25vw] sm:w-[177.78vh] sm:min-h-full sm:min-w-full sm:-translate-x-1/2 sm:-translate-y-1/2"
+              className="pointer-events-none absolute inset-0 h-full w-full scale-[1.4] sm:left-1/2 sm:top-1/2 sm:h-[56.25vw] sm:w-[177.78vh] sm:min-h-full sm:min-w-full sm:-translate-x-1/2 sm:-translate-y-1/2"
             />
           ) : (
             <Artwork
@@ -585,10 +587,28 @@ export function DetailHero({
                   {title}
                 </h1>
               )}
-              {tagline && <p className="text-base italic text-[#A1A1AA] mt-2">{tagline}</p>}
+              {tagline && <p className="text-sm italic text-[#A1A1AA] mt-2">{tagline}</p>}
               {meta && meta.length > 0 && <MetadataRow items={meta} className="mt-4 justify-center md:justify-start" />}
               {overview && (
-                <p className="text-sm sm:text-base text-[#D4D4D8] leading-relaxed mt-5 max-w-3xl mx-auto md:mx-0">{overview}</p>
+                <>
+                  <p
+                    className={cn(
+                      'text-xs sm:text-sm text-justify text-[#D4D4D8] leading-relaxed mt-5 max-w-3xl mx-auto md:mx-0',
+                      canExpandOverview && !overviewExpanded && 'line-clamp-3'
+                    )}
+                  >
+                    {overview}
+                  </p>
+                  {canExpandOverview && (
+                    <button
+                      type="button"
+                      onClick={() => setOverviewExpanded((expanded) => !expanded)}
+                      className="mt-1 text-xs font-medium text-[#A1A1AA] hover:text-white transition-colors"
+                    >
+                      {overviewExpanded ? 'View less' : 'View more'}
+                    </button>
+                  )}
+                </>
               )}
               {actions && <div className="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-3">{actions}</div>}
             </div>
