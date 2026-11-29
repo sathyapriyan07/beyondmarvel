@@ -3,20 +3,13 @@ import path from 'node:path';
 import dotenv from 'dotenv';
 import { createServer as createViteServer } from 'vite';
 import { getSupabaseAnonClient, isSupabaseConfigured } from './server/supabase.ts';
-import { publicRouter } from './server/routes/public.ts';
-import { adminRouter } from './server/routes/admin.ts';
+import { createApiApp } from './server/api-app.ts';
 
 dotenv.config();
 
 async function startServer() {
-  const app = express();
+  const app = createApiApp();
   const PORT = Number(process.env.PORT || 3000);
-
-  app.use(express.json({ limit: '12mb' }));
-
-  // Public & Admin API routes (backed by Supabase with RLS policies)
-  app.use('/api/public', publicRouter);
-  app.use('/api/admin', adminRouter);
 
   // Dynamic SEO endpoints
   app.get('/robots.txt', (_req, res) => {

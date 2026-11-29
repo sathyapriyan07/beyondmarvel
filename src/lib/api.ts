@@ -15,7 +15,15 @@ async function request<T>(url: string, options: RequestInit = {}, token?: string
     headers.Authorization = `Bearer ${token}`;
   }
   const res = await fetch(url, { ...options, headers });
-  const data = await res.json().catch(() => ({}));
+  let data: any;
+  try {
+    data = await res.json();
+  } catch {
+    if (!res.ok) {
+      throw new ApiError(`Request failed (${res.status})`, res.status);
+    }
+    throw new ApiError(`Invalid JSON response from ${url}`, res.status);
+  }
   if (!res.ok) {
     throw new ApiError(data.error || `Request failed (${res.status})`, res.status);
   }
@@ -23,7 +31,7 @@ async function request<T>(url: string, options: RequestInit = {}, token?: string
 }
 
 export const publicApi = {
-  getHome: () => request<any>('/api/public/home'),
+  getHome: () => request<{ hero: any; sections: any[]; settings: Record<string, string> }>('/api/public/home'),
   getSettings: () => request<Record<string, string>>('/api/public/settings'),
   getMovies: (params: Record<string, string | number | undefined>) => {
     const sp = new URLSearchParams();

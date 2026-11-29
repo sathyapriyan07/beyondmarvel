@@ -55,6 +55,17 @@ export function HomePage() {
     );
   }
 
+  if (!Array.isArray(data.sections) || !data.settings || typeof data.settings !== 'object') {
+    return (
+      <div className="pt-28 px-4">
+        <ErrorState
+          message="The homepage API returned invalid data. Check the deployment configuration and try again."
+          onRetry={() => refetch()}
+        />
+      </div>
+    );
+  }
+
   const { hero, sections, settings } = data;
   const hasContent = Boolean(hero) || (sections && sections.length > 0);
   const heroTitle =
