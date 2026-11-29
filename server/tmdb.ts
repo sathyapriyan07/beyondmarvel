@@ -331,7 +331,7 @@ export async function importTmdbMovie(
   if (opts.importCredits !== false && raw.credits) {
     await supabase.from('movie_cast').delete().eq('movie_id', movieId);
     const credits = [
-      ...(raw.credits.cast || []).slice(0, 18).map((credit: any) => ({
+      ...(raw.credits.cast || []).map((credit: any) => ({
         credit,
         role_type: 'cast',
         character_name: credit.character || null,
@@ -340,18 +340,15 @@ export async function importTmdbMovie(
         billing_order: credit.order ?? 0,
         defaultDepartment: 'Acting',
       })),
-      ...(raw.credits.crew || [])
-        .filter((credit: any) => ['Director', 'Producer', 'Writer', 'Screenplay'].includes(credit.job))
-        .slice(0, 8)
-        .map((credit: any) => ({
-          credit,
-          role_type: 'crew',
-          character_name: null,
-          department: credit.department || 'Directing',
-          job: credit.job,
-          billing_order: 0,
-          defaultDepartment: credit.department || 'Directing',
-        })),
+      ...(raw.credits.crew || []).map((credit: any) => ({
+        credit,
+        role_type: 'crew',
+        character_name: null,
+        department: credit.department || 'Crew',
+        job: credit.job,
+        billing_order: 0,
+        defaultDepartment: credit.department || 'Crew',
+      })),
     ];
     const personLookups = new Map<number, Promise<string>>();
     const castRows = await mapWithConcurrency(credits, 6, async (entry) => {

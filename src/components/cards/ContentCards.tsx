@@ -526,6 +526,7 @@ export function DetailHero({
   overview,
   actions,
   rightSlot,
+  compactBottom = false,
 }: {
   backdrop?: string | null;
   trailerUrl?: string | null;
@@ -537,13 +538,19 @@ export function DetailHero({
   overview?: string | null;
   actions?: ReactNode;
   rightSlot?: ReactNode;
+  compactBottom?: boolean;
 }) {
   const trailerVideoId = getYouTubeVideoId(trailerUrl);
   const [overviewExpanded, setOverviewExpanded] = useState(false);
   const canExpandOverview = Boolean(overview && overview.length > 180);
 
   return (
-    <section className="relative pt-40 sm:pt-44 pb-12 border-b border-white/10 overflow-hidden">
+    <section
+      className={cn(
+        'relative pt-40 sm:pt-44 overflow-hidden',
+        compactBottom ? 'pb-0' : 'pb-12 border-b border-white/10'
+      )}
+    >
       <div className="absolute inset-0">
         <div className="absolute inset-x-0 top-0 aspect-video overflow-hidden sm:inset-0 sm:aspect-auto">
           {trailerVideoId ? (
@@ -593,7 +600,7 @@ export function DetailHero({
                 <>
                   <p
                     className={cn(
-                      'text-xs sm:text-sm text-justify text-[#D4D4D8] leading-relaxed mt-5 max-w-3xl mx-auto md:mx-0',
+                      'text-xs sm:text-sm text-center text-[#D4D4D8] leading-relaxed mt-5 max-w-3xl mx-auto',
                       canExpandOverview && !overviewExpanded && 'line-clamp-3'
                     )}
                   >
