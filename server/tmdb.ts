@@ -13,6 +13,27 @@ function imgUrl(path: string | null | undefined, size = 'w500'): string | null {
   return `${TMDB_IMG}/${size}${path}`;
 }
 
+async function mapWithConcurrency<T, R>(
+  items: T[],
+  concurrency: number,
+  mapper: (item: T) => Promise<R>
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let nextIndex = 0;
+  const workerCount = Math.min(Math.max(1, concurrency), items.length);
+
+  await Promise.all(
+    Array.from({ length: workerCount }, async () => {
+      while (nextIndex < items.length) {
+        const index = nextIndex++;
+        results[index] = await mapper(items[index]);
+      }
+    })
+  );
+
+  return results;
+}
+
 export async function tmdbFetch(endpoint: string, params: Record<string, string | number> = {}, attempt = 0): Promise<any> {
   const apiKey = process.env.TMDB_API_KEY?.trim();
   if (!apiKey) {
@@ -288,7 +309,7 @@ export async function importTmdbMovie(
     if (error) throw new Error(error.message);
   }
 
-  for (const g of raw.genres || []) {
+  await mapWithConcurrency(raw.genres || [], 6, async (g: any) => {
     const gSlug = slugify(g.name);
     let { data: gRow } = await supabase
       .from('genres')
@@ -305,39 +326,52 @@ export async function importTmdbMovie(
     await supabase
       .from('movie_genres')
       .upsert({ movie_id: movieId, genre_id: gRow.id }, { onConflict: 'movie_id,genre_id', ignoreDuplicates: true });
-  }
+  });
 
   if (opts.importCredits !== false && raw.credits) {
     await supabase.from('movie_cast').delete().eq('movie_id', movieId);
-    const castRows: any[] = [];
-    for (const c of (raw.credits.cast || []).slice(0, 18)) {
-      const pid = await upsertPersonFromCredit(supabase, c, 'Acting');
-      castRows.push({
-        id: uid(),
-        movie_id: movieId,
-        person_id: pid,
+    const credits = [
+      ...(raw.credits.cast || []).slice(0, 18).map((credit: any) => ({
+        credit,
         role_type: 'cast',
-        character_name: c.character || null,
+        character_name: credit.character || null,
         department: 'Acting',
         job: null,
-        billing_order: c.order ?? 0,
-      });
-    }
-    for (const cr of (raw.credits.crew || [])
-      .filter((x: any) => ['Director', 'Producer', 'Writer', 'Screenplay'].includes(x.job))
-      .slice(0, 8)) {
-      const pid = await upsertPersonFromCredit(supabase, cr, cr.department || 'Directing');
-      castRows.push({
+        billing_order: credit.order ?? 0,
+        defaultDepartment: 'Acting',
+      })),
+      ...(raw.credits.crew || [])
+        .filter((credit: any) => ['Director', 'Producer', 'Writer', 'Screenplay'].includes(credit.job))
+        .slice(0, 8)
+        .map((credit: any) => ({
+          credit,
+          role_type: 'crew',
+          character_name: null,
+          department: credit.department || 'Directing',
+          job: credit.job,
+          billing_order: 0,
+          defaultDepartment: credit.department || 'Directing',
+        })),
+    ];
+    const personLookups = new Map<number, Promise<string>>();
+    const castRows = await mapWithConcurrency(credits, 6, async (entry) => {
+      let personLookup = personLookups.get(entry.credit.id);
+      if (!personLookup) {
+        personLookup = upsertPersonFromCredit(supabase, entry.credit, entry.defaultDepartment);
+        personLookups.set(entry.credit.id, personLookup);
+      }
+      const pid = await personLookup;
+      return {
         id: uid(),
         movie_id: movieId,
         person_id: pid,
-        role_type: 'crew',
-        character_name: null,
-        department: cr.department || 'Directing',
-        job: cr.job,
-        billing_order: 0,
-      });
-    }
+        role_type: entry.role_type,
+        character_name: entry.character_name,
+        department: entry.department,
+        job: entry.job,
+        billing_order: entry.billing_order,
+      };
+    });
     if (castRows.length) await supabase.from('movie_cast').insert(castRows);
   }
 
@@ -456,7 +490,8 @@ export async function importTmdbSeries(
   }
 
   if (opts.importSeasons !== false && Array.isArray(raw.seasons)) {
-    for (const s of raw.seasons.filter((x: any) => x.season_number >= 0).slice(0, 10)) {
+    const seasons = raw.seasons.filter((x: any) => x.season_number >= 0).slice(0, 10);
+    await mapWithConcurrency(seasons, 4, async (s: any) => {
       const { data: seasonRow } = await supabase
         .from('seasons')
         .select('id')
@@ -504,25 +539,31 @@ export async function importTmdbSeries(
           // Continue if individual season fetch fails
         }
       }
-    }
+    });
   }
 
   if (opts.importCredits !== false && raw.credits) {
     await supabase.from('series_cast').delete().eq('series_id', seriesId);
-    const castRows: any[] = [];
-    for (const c of (raw.credits.cast || []).slice(0, 15)) {
-      const pid = await upsertPersonFromCredit(supabase, c, 'Acting');
-      castRows.push({
+    const credits = (raw.credits.cast || []).slice(0, 15);
+    const personLookups = new Map<number, Promise<string>>();
+    const castRows = await mapWithConcurrency(credits, 6, async (credit: any) => {
+      let personLookup = personLookups.get(credit.id);
+      if (!personLookup) {
+        personLookup = upsertPersonFromCredit(supabase, credit, 'Acting');
+        personLookups.set(credit.id, personLookup);
+      }
+      const pid = await personLookup;
+      return {
         id: uid(),
         series_id: seriesId,
         person_id: pid,
         role_type: 'cast',
-        character_name: c.character || null,
+        character_name: credit.character || null,
         department: 'Acting',
         job: null,
-        billing_order: c.order ?? 0,
-      });
-    }
+        billing_order: credit.order ?? 0,
+      };
+    });
     if (castRows.length) await supabase.from('series_cast').insert(castRows);
   }
 

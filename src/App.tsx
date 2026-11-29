@@ -1,65 +1,55 @@
+import { lazy, Suspense } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MotionConfig } from 'motion/react';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { PublicLayout } from './components/layout/PublicLayout';
-import { AdminLayout } from './components/layout/AdminLayout';
+import { PageLoading } from './components/ui/States';
 
-import { HomePage } from './pages/public/HomePage';
-import { MoviesPage } from './pages/public/MoviesPage';
-import { MovieDetailPage } from './pages/public/MovieDetailPage';
-import { SeriesPage } from './pages/public/SeriesPage';
-import { SeriesDetailPage } from './pages/public/SeriesDetailPage';
-import { SeasonDetailPage } from './pages/public/SeasonDetailPage';
-import { CollectionsPage } from './pages/public/CollectionsPage';
-import { CollectionDetailPage } from './pages/public/CollectionDetailPage';
-import { CastDirectoryPage } from './pages/public/CastDirectoryPage';
-import { CastDetailPage } from './pages/public/CastDetailPage';
-import { CharactersPage } from './pages/public/CharactersPage';
-import { CharacterDetailPage } from './pages/public/CharacterDetailPage';
-import { TimelinePage } from './pages/public/TimelinePage';
-import { PhasesPage } from './pages/public/PhasesPage';
-import { PhaseDetailPage } from './pages/public/PhaseDetailPage';
-import { SearchPage } from './pages/public/SearchPage';
-import { AboutPage } from './pages/public/AboutPage';
+const HomePage = lazy(() => import('./pages/public/HomePage').then((module) => ({ default: module.HomePage })));
+const MoviesPage = lazy(() => import('./pages/public/MoviesPage').then((module) => ({ default: module.MoviesPage })));
+const MovieDetailPage = lazy(() => import('./pages/public/MovieDetailPage').then((module) => ({ default: module.MovieDetailPage })));
+const SeriesPage = lazy(() => import('./pages/public/SeriesPage').then((module) => ({ default: module.SeriesPage })));
+const SeriesDetailPage = lazy(() => import('./pages/public/SeriesDetailPage').then((module) => ({ default: module.SeriesDetailPage })));
+const SeasonDetailPage = lazy(() => import('./pages/public/SeasonDetailPage').then((module) => ({ default: module.SeasonDetailPage })));
+const CollectionsPage = lazy(() => import('./pages/public/CollectionsPage').then((module) => ({ default: module.CollectionsPage })));
+const CollectionDetailPage = lazy(() => import('./pages/public/CollectionDetailPage').then((module) => ({ default: module.CollectionDetailPage })));
+const CastDirectoryPage = lazy(() => import('./pages/public/CastDirectoryPage').then((module) => ({ default: module.CastDirectoryPage })));
+const CastDetailPage = lazy(() => import('./pages/public/CastDetailPage').then((module) => ({ default: module.CastDetailPage })));
+const CharactersPage = lazy(() => import('./pages/public/CharactersPage').then((module) => ({ default: module.CharactersPage })));
+const CharacterDetailPage = lazy(() => import('./pages/public/CharacterDetailPage').then((module) => ({ default: module.CharacterDetailPage })));
+const TimelinePage = lazy(() => import('./pages/public/TimelinePage').then((module) => ({ default: module.TimelinePage })));
+const PhasesPage = lazy(() => import('./pages/public/PhasesPage').then((module) => ({ default: module.PhasesPage })));
+const PhaseDetailPage = lazy(() => import('./pages/public/PhaseDetailPage').then((module) => ({ default: module.PhaseDetailPage })));
+const SearchPage = lazy(() => import('./pages/public/SearchPage').then((module) => ({ default: module.SearchPage })));
+const AboutPage = lazy(() => import('./pages/public/AboutPage').then((module) => ({ default: module.AboutPage })));
 
-import { AdminLoginPage } from './pages/admin/AdminLoginPage';
-import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
-import { AdminMoviesPage } from './pages/admin/AdminMoviesPage';
-import { AdminMovieFormPage } from './pages/admin/AdminMovieFormPage';
-import {
-  AdminEpisodesPage,
-  AdminSeasonsPage,
-  AdminSeriesFormPage,
-  AdminSeriesListPage,
-} from './pages/admin/AdminSeriesPages';
-import { AdminCastPage } from './pages/admin/AdminCastPage';
-import {
-  AdminCategoriesPage,
-  AdminCharacterFormPage,
-  AdminCharactersListPage,
-} from './pages/admin/AdminCharactersPages';
-import {
-  AdminCollectionDetailPage,
-  AdminCollectionsListPage,
-} from './pages/admin/AdminCollectionsPage';
-import {
-  AdminTimelineDetailPage,
-  AdminTimelinesListPage,
-} from './pages/admin/AdminTimelinesPage';
-import {
-  AdminPhasesPage,
-  AdminSagasPage,
-} from './pages/admin/AdminPhasesSagasPage';
-import { AdminHomepageBuilderPage } from './pages/admin/AdminHomepageBuilderPage';
-import { AdminTmdbImporterPage } from './pages/admin/AdminTmdbImporterPage';
-import { AdminSyncPage } from './pages/admin/AdminSyncPage';
-import { AdminMediaPage } from './pages/admin/AdminMediaPage';
-import {
-  AdminActivityPage,
-  AdminSettingsPage,
-} from './pages/admin/AdminSettingsActivityPage';
-import { AdminProfilePage } from './pages/admin/AdminProfilePage';
+const AdminLayout = lazy(() => import('./components/layout/AdminLayout').then((module) => ({ default: module.AdminLayout })));
+const AdminLoginPage = lazy(() => import('./pages/admin/AdminLoginPage').then((module) => ({ default: module.AdminLoginPage })));
+const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage').then((module) => ({ default: module.AdminDashboardPage })));
+const AdminMoviesPage = lazy(() => import('./pages/admin/AdminMoviesPage').then((module) => ({ default: module.AdminMoviesPage })));
+const AdminMovieFormPage = lazy(() => import('./pages/admin/AdminMovieFormPage').then((module) => ({ default: module.AdminMovieFormPage })));
+const AdminEpisodesPage = lazy(() => import('./pages/admin/AdminSeriesPages').then((module) => ({ default: module.AdminEpisodesPage })));
+const AdminSeasonsPage = lazy(() => import('./pages/admin/AdminSeriesPages').then((module) => ({ default: module.AdminSeasonsPage })));
+const AdminSeriesFormPage = lazy(() => import('./pages/admin/AdminSeriesPages').then((module) => ({ default: module.AdminSeriesFormPage })));
+const AdminSeriesListPage = lazy(() => import('./pages/admin/AdminSeriesPages').then((module) => ({ default: module.AdminSeriesListPage })));
+const AdminCastPage = lazy(() => import('./pages/admin/AdminCastPage').then((module) => ({ default: module.AdminCastPage })));
+const AdminCategoriesPage = lazy(() => import('./pages/admin/AdminCharactersPages').then((module) => ({ default: module.AdminCategoriesPage })));
+const AdminCharacterFormPage = lazy(() => import('./pages/admin/AdminCharactersPages').then((module) => ({ default: module.AdminCharacterFormPage })));
+const AdminCharactersListPage = lazy(() => import('./pages/admin/AdminCharactersPages').then((module) => ({ default: module.AdminCharactersListPage })));
+const AdminCollectionDetailPage = lazy(() => import('./pages/admin/AdminCollectionsPage').then((module) => ({ default: module.AdminCollectionDetailPage })));
+const AdminCollectionsListPage = lazy(() => import('./pages/admin/AdminCollectionsPage').then((module) => ({ default: module.AdminCollectionsListPage })));
+const AdminTimelineDetailPage = lazy(() => import('./pages/admin/AdminTimelinesPage').then((module) => ({ default: module.AdminTimelineDetailPage })));
+const AdminTimelinesListPage = lazy(() => import('./pages/admin/AdminTimelinesPage').then((module) => ({ default: module.AdminTimelinesListPage })));
+const AdminPhasesPage = lazy(() => import('./pages/admin/AdminPhasesSagasPage').then((module) => ({ default: module.AdminPhasesPage })));
+const AdminSagasPage = lazy(() => import('./pages/admin/AdminPhasesSagasPage').then((module) => ({ default: module.AdminSagasPage })));
+const AdminHomepageBuilderPage = lazy(() => import('./pages/admin/AdminHomepageBuilderPage').then((module) => ({ default: module.AdminHomepageBuilderPage })));
+const AdminTmdbImporterPage = lazy(() => import('./pages/admin/AdminTmdbImporterPage').then((module) => ({ default: module.AdminTmdbImporterPage })));
+const AdminSyncPage = lazy(() => import('./pages/admin/AdminSyncPage').then((module) => ({ default: module.AdminSyncPage })));
+const AdminMediaPage = lazy(() => import('./pages/admin/AdminMediaPage').then((module) => ({ default: module.AdminMediaPage })));
+const AdminActivityPage = lazy(() => import('./pages/admin/AdminSettingsActivityPage').then((module) => ({ default: module.AdminActivityPage })));
+const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsActivityPage').then((module) => ({ default: module.AdminSettingsPage })));
+const AdminProfilePage = lazy(() => import('./pages/admin/AdminProfilePage').then((module) => ({ default: module.AdminProfilePage })));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -122,10 +112,24 @@ export default function App() {
               </Route>
 
               {/* Admin Auth */}
-              <Route path="/admin/login" element={<AdminLoginPage />} />
+              <Route
+                path="/admin/login"
+                element={
+                  <Suspense fallback={<PageLoading />}>
+                    <AdminLoginPage />
+                  </Suspense>
+                }
+              />
 
               {/* Private Admin CMS */}
-              <Route path="/admin" element={<AdminLayout />}>
+              <Route
+                path="/admin"
+                element={
+                  <Suspense fallback={<PageLoading />}>
+                    <AdminLayout />
+                  </Suspense>
+                }
+              >
                 <Route index element={<AdminDashboardPage />} />
                 <Route path="movies" element={<AdminMoviesPage />} />
                 <Route path="movies/new" element={<AdminMovieFormPage />} />

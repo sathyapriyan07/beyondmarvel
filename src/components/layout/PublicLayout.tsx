@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
-import { SearchOverlay } from './SearchOverlay';
+import { PageLoading } from '../ui/States';
+
+const SearchOverlay = lazy(() => import('./SearchOverlay').then((module) => ({ default: module.SearchOverlay })));
 
 export function PublicLayout() {
   const [searchOpen, setSearchOpen] = useState(false);
@@ -22,10 +24,16 @@ export function PublicLayout() {
     <div className="min-h-screen flex flex-col bg-[#08090D] text-white">
       <Navbar onOpenSearch={() => setSearchOpen(true)} />
       <main className="flex-1">
-        <Outlet />
+        <Suspense fallback={<PageLoading />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
-      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
+        </Suspense>
+      )}
     </div>
   );
 }

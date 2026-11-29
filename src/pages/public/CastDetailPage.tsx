@@ -55,8 +55,6 @@ export function CastDetailPage() {
     <PageTransition className="pb-20 space-y-14">
       <DetailHero
         backdrop={profileImg}
-        poster={profileImg}
-        posterVariant="portrait"
         kicker={person.known_for_department || 'MCU Contributor'}
         title={person.name}
         meta={[

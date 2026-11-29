@@ -71,7 +71,6 @@ export function SeriesDetailPage() {
   }
 
   const backdrop = series.custom_backdrop_url || series.backdrop_url;
-  const poster = series.custom_poster_url || series.poster_url;
   const primaryVideo = (data.videos || []).find((v: any) => v.video_key);
   const trailerUrl = primaryVideo
     ? `https://www.youtube.com/watch?v=${encodeURIComponent(primaryVideo.video_key)}`
@@ -83,7 +82,6 @@ export function SeriesDetailPage() {
     <PageTransition className="pb-20">
       <DetailHero
         backdrop={backdrop}
-        poster={poster}
         logo={series.custom_logo_url || series.logo_url}
         kicker={[
           series.saga_name,

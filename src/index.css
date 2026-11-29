@@ -3,8 +3,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Rubik', sans-serif;
-  --font-mono: 'Rubik', sans-serif;
+  --font-sans: 'Be Vietnam Pro', sans-serif;
+  --font-mono: 'Be Vietnam Pro', sans-serif;
   --color-canvas: #08090D;
   --color-secondary: #101116;
   --color-elevated: #181A20;
@@ -37,7 +37,7 @@
   pre,
   kbd,
   samp {
-    font-family: 'Rubik', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
   }
 
   html {
@@ -56,12 +56,12 @@
 }
 
 .font-display {
-  font-family: 'Rubik', sans-serif;
+  font-family: 'Be Vietnam Pro', sans-serif;
   letter-spacing: -0.025em;
 }
 
 .font-mono-tabular {
-  font-family: 'Rubik', sans-serif;
+  font-family: 'Be Vietnam Pro', sans-serif;
   font-variant-numeric: tabular-nums;
 }
 

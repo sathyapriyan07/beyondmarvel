@@ -516,9 +516,7 @@ export function HeroBanner({
 
 export function DetailHero({
   backdrop,
-  poster,
   logo,
-  posterVariant = 'poster',
   kicker,
   title,
   tagline,
@@ -528,9 +526,7 @@ export function DetailHero({
   rightSlot,
 }: {
   backdrop?: string | null;
-  poster?: string | null;
   logo?: string | null;
-  posterVariant?: 'poster' | 'portrait' | 'banner';
   kicker?: string;
   title: string;
   tagline?: string | null;
@@ -540,7 +536,7 @@ export function DetailHero({
   rightSlot?: ReactNode;
 }) {
   return (
-    <section className="relative pt-24 pb-12 border-b border-white/10 overflow-hidden">
+    <section className="relative pt-36 sm:pt-40 pb-12 border-b border-white/10 overflow-hidden">
       <div className="absolute inset-0">
         <div className="absolute inset-x-0 top-0 aspect-video sm:inset-0 sm:aspect-auto">
           <Artwork
@@ -563,12 +559,6 @@ export function DetailHero({
       >
         <div className="flex flex-col md:flex-row gap-8 items-center md:items-start justify-between text-center md:text-left">
           <div className="flex w-full flex-col md:flex-row gap-7 items-center md:items-start flex-1 min-w-0 md:w-auto">
-            {poster !== undefined && (
-              <div className="w-32 sm:w-40 aspect-[2/3] rounded-2xl overflow-hidden bg-[#181A20] ring-1 ring-inset ring-white/15 shrink-0 shadow-2xl translate-y-4 md:translate-y-0">
-                <Artwork src={poster} alt={title} title={title} variant={posterVariant} priority />
-              </div>
-            )}
-
             <div className="w-full md:w-auto flex-1 min-w-0 pt-1 text-center md:text-left">
               {kicker && <p className="text-xs font-medium text-[#A1A1AA] font-mono-tabular">{kicker}</p>}
               {logo ? (

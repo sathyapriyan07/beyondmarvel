@@ -52,8 +52,6 @@ export function CharacterDetailPage() {
     <PageTransition className="pb-20 space-y-14">
       <DetailHero
         backdrop={character.portrait_url}
-        poster={character.portrait_url}
-        posterVariant="portrait"
         kicker={[
           data.categories?.map((c: any) => c.name).join(' · ') || 'MCU Character',
           character.species,

@@ -83,7 +83,6 @@ export function MovieDetailPage() {
     <PageTransition className="pb-20">
       <DetailHero
         backdrop={backdrop}
-        poster={poster}
         logo={movie.custom_logo_url || movie.logo_url}
         kicker={[
           movie.saga_name,

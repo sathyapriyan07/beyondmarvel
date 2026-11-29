@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { useAdminAuth } from '../../context/AuthContext';
 import { cn } from '../../lib/utils';
+import { PageLoading } from '../ui/States';
 
 const ADMIN_NAV = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -208,7 +209,9 @@ export function AdminLayout() {
         </header>
 
         <main className="flex-1 p-4 sm:p-8 max-w-[1440px] w-full mx-auto">
-          <Outlet />
+          <Suspense fallback={<PageLoading />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>

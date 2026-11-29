@@ -3,6 +3,14 @@ import { AlertTriangle, ChevronLeft, ChevronRight, Inbox } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { cn } from '../../lib/utils';
 
+export function PageLoading() {
+  return (
+    <div className="min-h-[40vh] flex items-center justify-center" role="status" aria-label="Loading page">
+      <div className="w-8 h-8 rounded-full border-2 border-white/15 border-t-[#E62429] animate-spin" />
+    </div>
+  );
+}
+
 export function LoadingSkeleton({
   count = 6,
   variant = 'poster',
