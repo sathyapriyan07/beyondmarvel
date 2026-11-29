@@ -166,22 +166,45 @@ export function MovieDetailPage() {
                       Full Cast & Crew
                     </button>
                   </div>
-                  <ContentRail variant="castCompact">
-                    {castList.slice(0, 12).map((c: any) => (
-                      <div key={c.id} className={getRailItemClass('castCompact')}>
-                        <CastCard
-                          person={{
-                            id: c.person_id,
-                            slug: c.slug,
-                            name: c.name,
-                            profile_url: c.profile_url,
-                            custom_profile_url: c.custom_profile_url,
-                            known_character: c.character_name,
-                          }}
-                        />
-                      </div>
-                    ))}
-                  </ContentRail>
+                  <ul
+                    aria-label="Principal cast"
+                    className="flex flex-nowrap gap-4 overflow-x-auto no-scrollbar pb-2"
+                  >
+                    {castList.slice(0, 12).map((c: any) => {
+                      const personContent = (
+                        <>
+                          <div className="mx-auto aspect-square w-16 overflow-hidden rounded-full bg-[#1C1E25] ring-1 ring-inset ring-white/10 transition-all group-hover:ring-white/30 sm:w-20">
+                            <Artwork
+                              src={c.custom_profile_url || c.profile_url}
+                              alt={c.name}
+                              title={c.name}
+                              variant="portrait"
+                              className="transition-transform duration-300 group-hover:scale-[1.04]"
+                            />
+                          </div>
+                          <p className="mt-2 w-20 truncate text-center text-xs font-medium text-white group-hover:text-[#A1A1AA] sm:w-24">
+                            {c.name}
+                          </p>
+                        </>
+                      );
+
+                      return (
+                        <li key={c.id} className="w-20 shrink-0 sm:w-24">
+                          {c.slug ? (
+                            <Link
+                              to={`/cast/${c.slug}`}
+                              className="group block"
+                              aria-label={`View ${c.name}'s cast page`}
+                            >
+                              {personContent}
+                            </Link>
+                          ) : (
+                            <div className="group">{personContent}</div>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
               )}
 
