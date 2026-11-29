@@ -82,6 +82,7 @@ export function SeriesDetailPage() {
     <PageTransition className="pb-20">
       <DetailHero
         backdrop={backdrop}
+        backdropCard
         trailerUrl={series.custom_trailer_url}
         logo={series.custom_logo_url || series.logo_url}
         kicker={[

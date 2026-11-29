@@ -88,7 +88,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-50 bg-[#08090D]/80 backdrop-blur-xl flex items-start justify-center pt-14 sm:pt-22 px-4"
+          className="fixed inset-0 z-50 bg-[#101010]/95 flex items-start justify-center pt-14 sm:pt-22 px-4"
           role="dialog"
           aria-modal="true"
           aria-label="Global MCU Search"
@@ -101,11 +101,11 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.985 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full max-w-3xl rounded-2xl ring-1 ring-white/12 bg-[#101116] overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.8)]"
+            className="w-full max-w-3xl rounded-none border-2 border-[#F2EEE2] bg-[#171717] overflow-hidden shadow-[6px_6px_0_#050505]"
           >
             <form
               onSubmit={handleSubmit}
-              className="flex items-center gap-3 px-4 sm:px-6 py-4 border-b border-white/10"
+              className="flex items-center gap-3 px-4 sm:px-6 py-4 border-b-2 border-[#77736A]"
             >
               <Search className="w-5 h-5 text-[#A1A1AA] shrink-0" aria-hidden="true" />
               <input
@@ -129,7 +129,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close search"
-                className="w-9 h-9 inline-flex items-center justify-center rounded-xl text-[#A1A1AA] hover:text-white hover:bg-[#181A20] cursor-pointer"
+                className="w-9 h-9 inline-flex items-center justify-center rounded-none border-2 border-[#77736A] text-[#C5C1B7] hover:text-white hover:bg-[#202020] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -145,7 +145,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                         key={term}
                         type="button"
                         onClick={() => setQuery(term)}
-                        className="px-3.5 py-1.5 text-sm rounded-xl bg-[#181A20] ring-1 ring-inset ring-white/10 text-[#D4D4D8] hover:text-white hover:ring-white/25 transition-colors cursor-pointer"
+                        className="px-3.5 py-1.5 text-sm rounded-none bg-[#202020] border-2 border-[#77736A] text-[#D4D4D8] hover:text-white hover:border-white transition-colors cursor-pointer"
                       >
                         {term}
                       </button>
@@ -176,7 +176,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                             key={m.id}
                             type="button"
                             onClick={() => goTo(`/movies/${m.slug}`)}
-                            className="flex items-center gap-3 p-2.5 rounded-xl bg-[#181A20] ring-1 ring-inset ring-white/8 hover:ring-white/25 hover:bg-[#1C1E25] text-left transition-all cursor-pointer"
+                            className="flex items-center gap-3 p-2.5 rounded-none bg-[#202020] border-2 border-[#77736A] hover:border-[#E62429] hover:bg-[#252525] text-left transition-colors cursor-pointer"
                           >
                             <div className="w-10 aspect-[2/3] rounded-lg overflow-hidden shrink-0 bg-[#101116]">
                               <Artwork src={m.poster_url} alt={m.title} title={m.title} />
@@ -202,7 +202,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                             key={s.id}
                             type="button"
                             onClick={() => goTo(`/series/${s.slug}`)}
-                            className="flex items-center gap-3 p-2.5 rounded-xl bg-[#181A20] ring-1 ring-inset ring-white/8 hover:ring-white/25 hover:bg-[#1C1E25] text-left transition-all cursor-pointer"
+                            className="flex items-center gap-3 p-2.5 rounded-none bg-[#202020] border-2 border-[#77736A] hover:border-[#E62429] hover:bg-[#252525] text-left transition-colors cursor-pointer"
                           >
                             <div className="w-10 aspect-[2/3] rounded-lg overflow-hidden shrink-0 bg-[#101116]">
                               <Artwork src={s.poster_url} alt={s.title} title={s.title} subtitle="Series" />
@@ -228,7 +228,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                             key={ch.id}
                             type="button"
                             onClick={() => goTo(`/characters/${ch.slug}`)}
-                            className="flex items-center gap-3 p-2.5 rounded-xl bg-[#181A20] ring-1 ring-inset ring-white/8 hover:ring-white/25 hover:bg-[#1C1E25] text-left transition-all cursor-pointer"
+                            className="flex items-center gap-3 p-2.5 rounded-none bg-[#202020] border-2 border-[#77736A] hover:border-[#E62429] hover:bg-[#252525] text-left transition-colors cursor-pointer"
                           >
                             <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-[#101116]">
                               <Artwork src={ch.portrait_url} alt={ch.name} title={ch.name} variant="portrait" />

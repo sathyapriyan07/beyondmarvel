@@ -45,8 +45,8 @@ export function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08090D] text-white flex items-center justify-center px-4">
-      <div className="w-full max-w-md rounded-2xl ring-1 ring-inset ring-white/10 bg-[#101116] p-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+    <div className="admin-site min-h-screen bg-[#101010] text-white flex items-center justify-center px-4">
+      <div className="bm-brutal-panel w-full max-w-md rounded-none bg-[#171717] border-2 border-[#F2EEE2] p-6 sm:p-8 shadow-[6px_6px_0_#050505]">
         <div className="flex items-center justify-between mb-6">
           <Link to="/" className="inline-flex items-center">
             <img src="/assets/beyondmarvel-logo.png" alt="BeyondMarvel" className="w-14 h-14 object-contain" />

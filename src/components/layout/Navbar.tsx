@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { Menu, Search, X } from 'lucide-react';
+import { Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
 const NAV_LINKS = [
@@ -14,7 +14,15 @@ const NAV_LINKS = [
   { to: '/timeline', label: 'Timeline' },
 ];
 
-export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
+export function Navbar({
+  onOpenSearch,
+  theme,
+  onToggleTheme,
+}: {
+  onOpenSearch: () => void;
+  theme: 'dark' | 'light';
+  onToggleTheme: () => void;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
@@ -38,10 +46,10 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-40 transition-all duration-300',
+          'public-nav-header fixed top-0 left-0 right-0 z-40 transition-colors duration-150',
           solidHeader
-            ? 'bg-[#08090D]/90 backdrop-blur-xl'
-            : 'bg-gradient-to-b from-[#08090D]/80 via-[#08090D]/35 to-transparent'
+            ? 'bg-[#101010]'
+            : 'bg-[#101010]/85'
         )}
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-6">
@@ -84,9 +92,19 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
+              onClick={onToggleTheme}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+              aria-pressed={theme === 'light'}
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+              className="theme-toggle inline-flex items-center justify-center w-9 h-9 rounded-none bg-[#171717] border-2 border-[#77736A] text-[#C5C1B7] hover:text-white hover:border-white transition-colors cursor-pointer"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+            <button
+              type="button"
               onClick={onOpenSearch}
               aria-label="Search MCU"
-              className="inline-flex items-center gap-2 h-9 px-3.5 rounded-xl bg-white/8 hover:bg-white/14 ring-1 ring-inset ring-white/10 text-sm text-[#A1A1AA] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 h-9 px-3.5 rounded-none bg-[#171717] border-2 border-[#77736A] text-sm text-[#C5C1B7] hover:text-white hover:border-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Search className="w-4 h-4" />
               <span className="hidden sm:inline">Search</span>
@@ -96,7 +114,7 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/8 hover:bg-white/14 ring-1 ring-inset ring-white/10 text-white cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-none bg-[#171717] border-2 border-[#77736A] text-white cursor-pointer"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -111,7 +129,7 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-30 lg:hidden bg-[#08090D]/98 backdrop-blur-xl pt-20 px-6 pb-8 overflow-y-auto"
+            className="fixed inset-0 z-30 lg:hidden bg-[#101010] pt-20 px-6 pb-8 overflow-y-auto border-t-4 border-[#E62429]"
           >
             <nav className="flex flex-col divide-y divide-white/8" aria-label="Mobile Navigation">
               {[...NAV_LINKS, { to: '/phases', label: 'Phases' }, { to: '/about', label: 'About' }].map((item) => (

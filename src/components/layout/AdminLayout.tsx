@@ -75,10 +75,10 @@ export function AdminLayout() {
           onClick={onNavigate}
           className={({ isActive }) =>
             cn(
-              'flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-colors whitespace-nowrap',
+              'flex items-center gap-3 px-3 py-2 rounded-none text-sm font-medium transition-colors whitespace-nowrap border-l-4',
               isActive
-                ? 'bg-[#181A20] text-white ring-1 ring-inset ring-white/12'
-                : 'text-[#A1A1AA] hover:text-white hover:bg-[#181A20]/60'
+                ? 'bg-[#202020] text-white border-[#E62429]'
+                : 'text-[#C5C1B7] border-transparent hover:text-white hover:bg-[#202020]'
             )
           }
         >
@@ -94,10 +94,10 @@ export function AdminLayout() {
     });
 
   return (
-    <div className="min-h-screen bg-[#08090D] text-white flex">
+    <div className="admin-site min-h-screen bg-[#101010] text-white flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col border-r border-white/10 bg-[#101116] shrink-0">
-        <div className="h-16 px-5 flex items-center justify-between border-b border-white/10">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col border-r-2 border-[#77736A] bg-[#141414] shrink-0">
+        <div className="h-16 px-5 flex items-center justify-between border-b-2 border-[#77736A]">
           <Link to="/admin" className="inline-flex items-center">
             <img src="/assets/beyondmarvel-logo.png" alt="BeyondMarvel" className="w-12 h-12 object-contain" />
           </Link>
@@ -144,9 +144,9 @@ export function AdminLayout() {
               animate={{ x: 0 }}
               exit={{ x: -280 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="w-72 bg-[#101116] border-r border-white/10 flex flex-col relative z-10"
+              className="w-72 bg-[#141414] border-r-2 border-[#77736A] flex flex-col relative z-10"
             >
-              <div className="h-16 px-5 flex items-center justify-between border-b border-white/10">
+              <div className="h-16 px-5 flex items-center justify-between border-b-2 border-[#77736A]">
                 <span className="inline-flex items-center">
                   <img src="/assets/beyondmarvel-logo.png" alt="BeyondMarvel" className="w-12 h-12 object-contain" />
                 </span>
@@ -167,7 +167,7 @@ export function AdminLayout() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="flex-1 bg-black/75 backdrop-blur-sm"
+              className="flex-1 bg-black/85"
               onClick={() => setSidebarOpen(false)}
             />
           </div>
@@ -176,7 +176,7 @@ export function AdminLayout() {
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 h-16 border-b border-white/10 bg-[#08090D]/90 backdrop-blur-xl px-4 sm:px-8 flex items-center justify-between gap-4">
+        <header className="admin-topbar sticky top-0 z-30 h-16 border-b-2 border-[#77736A] bg-[#101010] px-4 sm:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"

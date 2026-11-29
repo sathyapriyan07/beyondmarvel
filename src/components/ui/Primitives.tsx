@@ -8,18 +8,18 @@ type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'glass' | 'ghost' | 'd
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-white text-[#08090D] hover:bg-white/90 shadow-sm',
-  accent: 'bg-[#E62429] text-white hover:bg-[#cf1e23] shadow-sm',
-  secondary: 'bg-[#181A20] text-white ring-1 ring-inset ring-white/10 hover:bg-[#1C1E25] hover:ring-white/20',
-  glass: 'bg-white/12 text-white backdrop-blur-md ring-1 ring-inset ring-white/15 hover:bg-white/20',
-  ghost: 'bg-transparent text-[#A1A1AA] hover:text-white hover:bg-white/5',
-  danger: 'bg-[#E62429]/15 text-[#FF6B6F] ring-1 ring-inset ring-[#E62429]/30 hover:bg-[#E62429] hover:text-white',
+  primary: 'bg-[#F2EEE2] text-[#111111] border-2 border-[#F2EEE2] hover:bg-white',
+  accent: 'bg-[#E62429] text-white border-2 border-[#E62429] hover:bg-[#CF1D22]',
+  secondary: 'bg-[#202020] text-white border-2 border-[#77736A] hover:bg-[#2B2B2B]',
+  glass: 'bg-[#171717] text-white border-2 border-[#77736A] hover:bg-[#242424]',
+  ghost: 'bg-transparent text-[#C5C1B7] border-2 border-transparent hover:text-white hover:bg-white/5',
+  danger: 'bg-transparent text-[#FF777A] border-2 border-[#E62429] hover:bg-[#E62429] hover:text-white',
 };
 
 const BUTTON_SIZES: Record<ButtonSize, string> = {
-  sm: 'h-9 px-3.5 text-xs gap-1.5 rounded-lg',
-  md: 'h-10 px-4 text-sm gap-2 rounded-xl',
-  lg: 'h-12 px-6 text-sm gap-2 rounded-xl',
+  sm: 'h-9 px-3.5 text-xs gap-1.5 rounded-none',
+  md: 'h-10 px-4 text-sm gap-2 rounded-none',
+  lg: 'h-12 px-6 text-sm gap-2 rounded-none',
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -38,7 +38,7 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const classes = cn(
-    'inline-flex items-center justify-center font-semibold transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62429]/70',
+    'inline-flex items-center justify-center font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62429]',
     BUTTON_VARIANTS[variant],
     BUTTON_SIZES[size],
     className
@@ -69,7 +69,7 @@ export function IconButton({
     <button
       type={type}
       className={cn(
-        'inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#181A20]/90 text-[#A1A1AA] hover:text-white ring-1 ring-inset ring-white/10 hover:ring-white/25 transition-all duration-200 shrink-0 cursor-pointer disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62429]/70',
+        'inline-flex items-center justify-center w-10 h-10 rounded-none bg-[#171717] text-[#C5C1B7] hover:text-white border-2 border-[#77736A] hover:border-white transition-colors duration-150 shrink-0 cursor-pointer disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E62429]',
         className
       )}
       {...rest}
@@ -100,7 +100,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium font-mono-tabular ring-1 ring-inset whitespace-nowrap',
+        'inline-flex items-center px-2 py-0.5 rounded-none text-[11px] font-medium font-mono-tabular border border-current/50 whitespace-nowrap',
         tones[resolvedTone],
         className
       )}
@@ -153,7 +153,7 @@ export function FilterDropdown({
         aria-label={label || placeholder || 'Filter'}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full appearance-none h-10 pl-3.5 pr-9 rounded-xl bg-[#181A20] text-sm text-white ring-1 ring-inset ring-white/10 hover:ring-white/20 focus:outline-none focus:ring-2 focus:ring-[#E62429]/70 transition-all cursor-pointer"
+        className="w-full appearance-none h-10 pl-3.5 pr-9 rounded-none bg-[#171717] text-sm text-white border-2 border-[#77736A] hover:border-[#F2EEE2] focus:outline-none focus:ring-2 focus:ring-[#E62429] transition-colors cursor-pointer"
       >
         {placeholder && <option value="">{placeholder}</option>}
         {options.map((opt) => (
@@ -181,7 +181,7 @@ export function TabNavigation<T extends string>({
   className?: string;
 }) {
   return (
-    <div className={cn('border-b border-white/10 bg-[#08090D]/90 backdrop-blur-md', className)}>
+    <div className={cn('border-b-2 border-[#77736A] bg-[#101010]', className)}>
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 flex items-center gap-6 overflow-x-auto no-scrollbar">
         {tabs.map((t) => {
           const isActive = active === t.id;
@@ -192,7 +192,7 @@ export function TabNavigation<T extends string>({
               onClick={() => onChange(t.id)}
               className={cn(
                 'relative py-4 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer',
-                isActive ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
+                isActive ? 'text-white' : 'text-[#C5C1B7] hover:text-white'
               )}
             >
               <span>{t.label}</span>
@@ -235,10 +235,10 @@ export function PageTransition({
 
 // Shared editorial CMS styling constants
 export const CMS_INPUT_CLASS =
-  'w-full h-10 px-3.5 rounded-xl bg-[#181A20] text-sm text-white placeholder-[#71717A] ring-1 ring-inset ring-white/10 focus:outline-none focus:ring-2 focus:ring-[#E62429]/70 transition-all';
+  'w-full h-10 px-3.5 rounded-none bg-[#111111] text-sm text-[#F2EEE2] placeholder-[#98948B] border-2 border-[#77736A] focus:outline-none focus:border-[#E62429] focus:ring-2 focus:ring-[#E62429] transition-colors';
 
 export const CMS_TEXTAREA_CLASS =
-  'w-full px-3.5 py-2.5 rounded-xl bg-[#181A20] text-sm text-white placeholder-[#71717A] ring-1 ring-inset ring-white/10 focus:outline-none focus:ring-2 focus:ring-[#E62429]/70 transition-all';
+  'w-full px-3.5 py-2.5 rounded-none bg-[#111111] text-sm text-[#F2EEE2] placeholder-[#98948B] border-2 border-[#77736A] focus:outline-none focus:border-[#E62429] focus:ring-2 focus:ring-[#E62429] transition-colors';
 
 export const CMS_PANEL_CLASS =
-  'rounded-2xl bg-[#101116] ring-1 ring-inset ring-white/10';
+  'bm-brutal-panel rounded-none bg-[#171717] border-2 border-[#77736A]';

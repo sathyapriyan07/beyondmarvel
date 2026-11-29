@@ -8,6 +8,13 @@ const SearchOverlay = lazy(() => import('./SearchOverlay').then((module) => ({ d
 
 export function PublicLayout() {
   const [searchOpen, setSearchOpen] = useState(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() =>
+    window.localStorage.getItem('beyondmarvel-theme') === 'light' ? 'light' : 'dark'
+  );
+
+  useEffect(() => {
+    window.localStorage.setItem('beyondmarvel-theme', theme);
+  }, [theme]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -21,8 +28,15 @@ export function PublicLayout() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#08090D] text-white">
-      <Navbar onOpenSearch={() => setSearchOpen(true)} />
+    <div
+      data-theme={theme}
+      className="public-site min-h-screen flex flex-col bg-[#08090D] text-white"
+    >
+      <Navbar
+        onOpenSearch={() => setSearchOpen(true)}
+        theme={theme}
+        onToggleTheme={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
+      />
       <main className="flex-1">
         <Suspense fallback={<PageLoading />}>
           <Outlet />

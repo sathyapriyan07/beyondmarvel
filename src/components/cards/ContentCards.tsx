@@ -83,7 +83,7 @@ export function ContentRail({
         type="button"
         onClick={() => scrollByAmount(-1)}
         aria-label="Scroll left"
-        className="hidden md:flex items-center justify-center w-10 h-10 rounded-full bg-[#101116]/90 backdrop-blur-md ring-1 ring-white/15 text-white hover:bg-[#1C1E25] hover:ring-white/30 opacity-0 group-hover/shelf:opacity-100 transition-all duration-200 absolute left-2 top-[38%] -translate-y-1/2 z-20 shadow-xl cursor-pointer"
+        className="hidden md:flex items-center justify-center w-10 h-10 rounded-none bg-[#101116] border-2 border-[#77736A] text-white hover:bg-[#252525] opacity-0 group-hover/shelf:opacity-100 transition-colors duration-150 absolute left-2 top-[38%] -translate-y-1/2 z-20 cursor-pointer"
       >
         <ChevronLeft className="w-5 h-5" />
       </button>
@@ -97,7 +97,7 @@ export function ContentRail({
         type="button"
         onClick={() => scrollByAmount(1)}
         aria-label="Scroll right"
-        className="hidden md:flex items-center justify-center w-10 h-10 rounded-full bg-[#101116]/90 backdrop-blur-md ring-1 ring-white/15 text-white hover:bg-[#1C1E25] hover:ring-white/30 opacity-0 group-hover/shelf:opacity-100 transition-all duration-200 absolute right-2 top-[38%] -translate-y-1/2 z-20 shadow-xl cursor-pointer"
+        className="hidden md:flex items-center justify-center w-10 h-10 rounded-none bg-[#101116] border-2 border-[#77736A] text-white hover:bg-[#252525] opacity-0 group-hover/shelf:opacity-100 transition-colors duration-150 absolute right-2 top-[38%] -translate-y-1/2 z-20 cursor-pointer"
       >
         <ChevronRight className="w-5 h-5" />
       </button>
@@ -137,7 +137,7 @@ export function MovieCard({ movie }: { movie: any }) {
 
   return (
     <Link to={`/movies/${movie.slug}`} className="group block">
-      <div className="relative aspect-[2/3] rounded-2xl overflow-hidden bg-[#1C1E25] ring-1 ring-inset ring-white/10 transition-all duration-200 group-hover:scale-[1.03] group-hover:ring-white/25 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.65)]">
+      <div className="theme-dark-surface bm-brutal-frame relative aspect-[2/3] overflow-hidden bg-[#1C1E25] transition-colors duration-150 group-hover:border-[#E62429]">
         <Artwork
           src={artwork}
           alt={movie.title}
@@ -175,7 +175,7 @@ export function SeriesCard({ series }: { series: any }) {
 
   return (
     <Link to={`/series/${series.slug}`} className="group block">
-      <div className="relative aspect-[2/3] rounded-2xl overflow-hidden bg-[#1C1E25] ring-1 ring-inset ring-white/10 transition-all duration-200 group-hover:scale-[1.03] group-hover:ring-white/25 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.65)]">
+      <div className="theme-dark-surface bm-brutal-frame relative aspect-[2/3] overflow-hidden bg-[#1C1E25] transition-colors duration-150 group-hover:border-[#E62429]">
         <Artwork
           src={artwork}
           alt={series.title}
@@ -216,7 +216,7 @@ export function FeaturedCard({ item }: { item: any }) {
 
   return (
     <Link to={to} className="group block">
-      <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#1C1E25] ring-1 ring-inset ring-white/10 transition-all duration-200 group-hover:scale-[1.025] group-hover:ring-white/25 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.65)]">
+      <div className="bm-brutal-frame relative aspect-[16/9] overflow-hidden bg-[#1C1E25] transition-colors duration-150 group-hover:border-[#E62429]">
         <Artwork
           src={artwork}
           alt={item.title}
@@ -249,7 +249,7 @@ export function CharacterCard({ character }: { character: any }) {
 
   return (
     <Link to={`/characters/${character.slug}`} className="group block">
-      <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#1C1E25] ring-1 ring-inset ring-white/10 transition-all duration-200 group-hover:scale-[1.03] group-hover:ring-white/25 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.65)]">
+      <div className="theme-dark-surface bm-brutal-frame relative aspect-[4/5] overflow-hidden bg-[#1C1E25] transition-colors duration-150 group-hover:border-[#E62429]">
         <Artwork
           src={character.portrait_url}
           alt={character.name}
@@ -274,7 +274,7 @@ export function CastCard({ person }: { person: any }) {
   const img = person.custom_profile_url || person.profile_url;
   return (
     <Link to={`/cast/${person.slug}`} className="group block text-center">
-      <div className="relative aspect-square rounded-full overflow-hidden bg-[#1C1E25] ring-1 ring-inset ring-white/10 transition-all duration-200 group-hover:scale-[1.04] group-hover:ring-white/30 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.65)] mx-auto">
+      <div className="theme-dark-surface relative aspect-square rounded-full overflow-hidden bg-[#1C1E25] border-2 border-[#77736A] transition-colors duration-150 group-hover:border-[#E62429] mx-auto">
         <Artwork
           src={img}
           alt={person.name}
@@ -301,7 +301,7 @@ export function CollectionCard({ collection }: { collection: any }) {
   const img = collection.banner_url || collection.poster_url;
   return (
     <Link to={`/collections/${collection.slug}`} className="group block">
-      <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#1C1E25] ring-1 ring-inset ring-white/10 transition-all duration-200 group-hover:scale-[1.025] group-hover:ring-white/25 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.65)]">
+      <div className="theme-dark-surface bm-brutal-frame relative aspect-[16/9] overflow-hidden bg-[#1C1E25] transition-colors duration-150 group-hover:border-[#E62429]">
         <Artwork
           src={img}
           alt={collection.title}
@@ -328,7 +328,7 @@ export function CollectionCard({ collection }: { collection: any }) {
 export function PhaseCard({ phase }: { phase: any }) {
   return (
     <Link to={`/phases/${phase.slug}`} className="group block">
-      <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#1C1E25] ring-1 ring-inset ring-white/10 transition-all duration-200 group-hover:scale-[1.025] group-hover:ring-white/25 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.65)]">
+      <div className="theme-dark-surface bm-brutal-frame relative aspect-[16/9] overflow-hidden bg-[#1C1E25] transition-colors duration-150 group-hover:border-[#E62429]">
         <Artwork
           src={phase.banner_url}
           alt={phase.name}
@@ -384,7 +384,7 @@ export function VideoCard({
       rel="noreferrer"
       className="group block"
     >
-      <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#1C1E25] ring-1 ring-inset ring-white/10 transition-all duration-200 group-hover:scale-[1.03] group-hover:ring-white/25 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.65)]">
+      <div className="theme-dark-surface bm-brutal-frame relative aspect-[16/9] overflow-hidden bg-[#1C1E25] transition-colors duration-150 group-hover:border-[#E62429]">
         {thumbSrc && !thumbFailed ? (
           <img
             src={thumbSrc}
@@ -392,7 +392,7 @@ export function VideoCard({
             referrerPolicy="no-referrer"
             loading="lazy"
             onError={handleThumbError}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            className="w-full h-full object-cover"
           />
         ) : (
           <Artwork
@@ -406,11 +406,11 @@ export function VideoCard({
         )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-black/60 backdrop-blur-md ring-1 ring-white/25 text-white transition-transform duration-200 group-hover:scale-110 group-hover:bg-[#E62429]/90 group-hover:ring-white/40 shadow-lg">
+          <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-black/75 border-2 border-[#F2EEE2] text-white transition-colors duration-150 group-hover:bg-[#E62429]">
             <Play className="w-5 h-5 fill-current ml-0.5" />
           </span>
         </div>
-        <span className="pointer-events-none absolute top-3 right-3 inline-flex items-center justify-center w-7 h-7 rounded-full bg-black/55 backdrop-blur-sm text-white/80 opacity-0 group-hover:opacity-100 transition-opacity">
+        <span className="pointer-events-none absolute top-3 right-3 inline-flex items-center justify-center w-7 h-7 rounded-full bg-black/75 text-white/80 opacity-0 group-hover:opacity-100 transition-opacity">
           <ExternalLink className="w-3.5 h-3.5" />
         </span>
       </div>
@@ -450,7 +450,7 @@ export function HeroBanner({
   trailerUrl?: string | null;
 }) {
   return (
-    <section className="relative min-h-[76vh] lg:min-h-[84vh] flex items-end overflow-hidden">
+    <section className="theme-dark-surface relative min-h-[76vh] lg:min-h-[84vh] flex items-end overflow-hidden border-b-4 border-[#F2EEE2]">
       <div className="absolute inset-0">
         <Artwork
           src={image}
@@ -472,7 +472,7 @@ export function HeroBanner({
       >
         <div className="max-w-2xl">
           {kicker && (
-            <p className="text-xs font-medium tracking-wide text-[#A1A1AA] mb-2.5">{kicker}</p>
+            <p className="text-xs font-medium text-[#F2EEE2] border-l-4 border-[#E62429] pl-3 mb-4">{kicker}</p>
           )}
           <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.02] [text-wrap:balance]">
             {title}
@@ -486,7 +486,7 @@ export function HeroBanner({
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link
               to={primaryTo}
-              className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-white text-[#08090D] hover:bg-white/90 font-semibold text-sm transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-none bg-[#F2EEE2] border-2 border-[#F2EEE2] text-[#111111] hover:bg-white font-semibold text-sm transition-colors whitespace-nowrap"
             >
               {primaryLabel} <ArrowRight className="w-4 h-4" />
             </Link>
@@ -495,7 +495,7 @@ export function HeroBanner({
                 href={trailerUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-white/12 hover:bg-white/20 backdrop-blur-md ring-1 ring-inset ring-white/15 text-white font-medium text-sm transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 h-11 px-5 rounded-none bg-[#171717] border-2 border-[#77736A] text-white font-medium text-sm hover:border-[#F2EEE2] transition-colors whitespace-nowrap"
               >
                 <Play className="w-4 h-4 fill-current" /> Watch Trailer
               </a>
@@ -503,7 +503,7 @@ export function HeroBanner({
             {secondaryTo && secondaryLabel && (
               <Link
                 to={secondaryTo}
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-white/10 hover:bg-white/18 backdrop-blur-md ring-1 ring-inset ring-white/12 text-white font-medium text-sm transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 h-11 px-5 rounded-none bg-[#171717] border-2 border-[#77736A] text-white font-medium text-sm hover:border-[#F2EEE2] transition-colors whitespace-nowrap"
               >
                 {secondaryLabel}
               </Link>
@@ -517,6 +517,7 @@ export function HeroBanner({
 
 export function DetailHero({
   backdrop,
+  backdropCard = false,
   trailerUrl,
   logo,
   kicker,
@@ -529,6 +530,7 @@ export function DetailHero({
   compactBottom = false,
 }: {
   backdrop?: string | null;
+  backdropCard?: boolean;
   trailerUrl?: string | null;
   logo?: string | null;
   kicker?: string;
@@ -543,64 +545,72 @@ export function DetailHero({
   const trailerVideoId = getYouTubeVideoId(trailerUrl);
   const [overviewExpanded, setOverviewExpanded] = useState(false);
   const canExpandOverview = Boolean(overview && overview.length > 180);
+  const hasBackdropCard = backdropCard && Boolean(backdrop);
 
   return (
     <section
       className={cn(
-        'relative pt-40 sm:pt-44 overflow-hidden',
-        compactBottom ? 'pb-0' : 'pb-12 border-b border-white/10'
+        'theme-dark-surface relative overflow-hidden',
+        hasBackdropCard
+          ? 'pt-24 sm:pt-28 pb-8 border-b-2 border-[#77736A]'
+          : cn('pt-40 sm:pt-44', compactBottom ? 'pb-0' : 'pb-12 border-b border-white/10')
       )}
     >
-      <div className="absolute inset-0">
-        <div className="absolute inset-x-0 top-0 aspect-video overflow-hidden sm:inset-0 sm:aspect-auto">
-          {trailerVideoId ? (
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${trailerVideoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${trailerVideoId}&playsinline=1&rel=0&modestbranding=1&showinfo=0&autohide=1&iv_load_policy=3&disablekb=1&fs=0`}
-              title={`${title} trailer background`}
-              allow="autoplay; encrypted-media; picture-in-picture"
-              referrerPolicy="strict-origin-when-cross-origin"
-              aria-hidden="true"
-              tabIndex={-1}
-              className="pointer-events-none absolute inset-0 h-full w-full scale-[1.4] sm:left-1/2 sm:top-1/2 sm:h-[56.25vw] sm:w-[177.78vh] sm:min-h-full sm:min-w-full sm:-translate-x-1/2 sm:-translate-y-1/2"
-            />
-          ) : (
-            <Artwork
-              src={backdrop}
-              alt={title}
-              title={title}
-              variant="backdrop"
-              priority
-              className="object-contain object-top sm:object-cover"
-            />
-          )}
-          <div className="absolute inset-x-0 bottom-0 h-24 sm:h-48 bg-gradient-to-t from-[#08090D] via-[#08090D]/55 to-transparent" />
+      {!hasBackdropCard && (
+        <div className="absolute inset-0">
+          <div className="absolute inset-x-0 top-0 aspect-video overflow-hidden sm:inset-0 sm:aspect-auto">
+            {trailerVideoId ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${trailerVideoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${trailerVideoId}&playsinline=1&rel=0&modestbranding=1&showinfo=0&autohide=1&iv_load_policy=3&disablekb=1&fs=0`}
+                title={`${title} trailer background`}
+                allow="autoplay; encrypted-media; picture-in-picture"
+                referrerPolicy="strict-origin-when-cross-origin"
+                aria-hidden="true"
+                tabIndex={-1}
+                className="pointer-events-none absolute inset-0 h-full w-full scale-[1.4] sm:left-1/2 sm:top-1/2 sm:h-[56.25vw] sm:w-[177.78vh] sm:min-h-full sm:min-w-full sm:-translate-x-1/2 sm:-translate-y-1/2"
+              />
+            ) : (
+              <Artwork
+                src={backdrop}
+                alt={title}
+                title={title}
+                variant="backdrop"
+                priority
+                className="object-contain object-top sm:object-cover"
+              />
+            )}
+            <div className="absolute inset-x-0 bottom-0 h-24 sm:h-48 bg-gradient-to-t from-[#08090D] via-[#08090D]/55 to-transparent" />
+          </div>
         </div>
-      </div>
+      )}
 
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8"
+        className={cn(
+          'relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8',
+          hasBackdropCard && 'grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-10'
+        )}
       >
-        <div className="flex flex-col md:flex-row gap-8 items-center md:items-start justify-between text-center md:text-left">
-          <div className="flex w-full flex-col md:flex-row gap-7 items-center md:items-start flex-1 min-w-0 md:w-auto">
-            <div className="w-full md:w-auto flex-1 min-w-0 pt-1 text-center md:text-left">
-              {kicker && <p className="text-xs font-medium text-[#A1A1AA] font-mono-tabular">{kicker}</p>}
+        <div className="flex flex-col md:flex-row gap-8 items-start justify-between text-left">
+          <div className="flex w-full flex-col md:flex-row gap-7 items-start flex-1 min-w-0 md:w-auto">
+            <div className="w-full md:w-auto flex-1 min-w-0 pt-1 text-left">
+              {kicker && <p className="text-xs font-medium text-[#F2EEE2] font-mono-tabular border-l-4 border-[#E62429] pl-3">{kicker}</p>}
               {logo ? (
-                <img src={safeImageUrl(logo) || undefined} alt={title} referrerPolicy="no-referrer" className="max-h-12 sm:max-h-14 max-w-[18rem] sm:max-w-[22rem] w-auto object-contain mt-2 mx-auto md:mx-0" />
+                <img src={safeImageUrl(logo) || undefined} alt={title} referrerPolicy="no-referrer" className="max-h-12 sm:max-h-14 max-w-[18rem] sm:max-w-[22rem] w-auto object-contain mt-2" />
               ) : (
-                <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mt-2 [text-wrap:balance]">
+                <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold text-white tracking-tight mt-2 [text-wrap:balance]">
                   {title}
                 </h1>
               )}
-              {tagline && <p className="text-sm italic text-[#A1A1AA] mt-2">{tagline}</p>}
-              {meta && meta.length > 0 && <MetadataRow items={meta} className="mt-4 justify-center md:justify-start" />}
+              {tagline && <p className="text-sm text-[#C5C1B7] mt-2">{tagline}</p>}
+              {meta && meta.length > 0 && <MetadataRow items={meta} className="mt-4 justify-start" />}
               {overview && (
                 <>
                   <p
                     className={cn(
-                      'text-xs sm:text-sm text-center text-[#D4D4D8] leading-relaxed mt-5 max-w-3xl mx-auto',
+                      'text-sm sm:text-base text-left text-[#F2EEE2] leading-relaxed mt-5 max-w-3xl',
                       canExpandOverview && !overviewExpanded && 'line-clamp-3'
                     )}
                   >
@@ -617,12 +627,31 @@ export function DetailHero({
                   )}
                 </>
               )}
-              {actions && <div className="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-3">{actions}</div>}
+              {actions && <div className="mt-6 flex flex-wrap items-center justify-start gap-3">{actions}</div>}
             </div>
           </div>
 
-          {rightSlot && <div className="shrink-0">{rightSlot}</div>}
+          {rightSlot && <div className="shrink-0 mt-6 md:mt-0 md:self-end">{rightSlot}</div>}
         </div>
+
+        {hasBackdropCard && (
+          <figure className="bm-brutal-panel min-w-0 overflow-hidden">
+            <div className="aspect-video bg-[#08090D]">
+              <Artwork
+                src={backdrop}
+                alt={`${title} backdrop`}
+                title={title}
+                subtitle="Backdrop"
+                variant="backdrop"
+                priority
+              />
+            </div>
+            <figcaption className="flex items-center justify-between gap-3 border-t-2 border-[#77736A] px-4 py-3">
+              <span className="text-sm font-medium text-[#F2EEE2]">Backdrop</span>
+              <span className="truncate text-xs text-[#A1A1AA]">{title}</span>
+            </figcaption>
+          </figure>
+        )}
       </motion.div>
     </section>
   );
@@ -645,22 +674,22 @@ export function TimelineEntry({ item }: { item: any }) {
 
   return (
     <div className="relative flex items-start gap-4 md:gap-6">
-      <div className="hidden md:flex w-12 h-12 rounded-full bg-[#181A20] ring-1 ring-inset ring-white/15 items-center justify-center shrink-0 z-10 font-mono-tabular text-xs font-semibold text-white">
+      <div className="hidden md:flex w-12 h-12 rounded-none bg-[#E62429] border-2 border-[#F2EEE2] items-center justify-center shrink-0 z-10 font-mono-tabular text-xs font-semibold text-white">
         {String(item.sequence_number).padStart(2, '0')}
       </div>
 
       <Link
         to={link}
-        className="group flex-1 rounded-2xl bg-[#101116] ring-1 ring-inset ring-white/10 hover:bg-[#181A20] hover:ring-white/25 p-4 sm:p-5 transition-all duration-200 flex flex-col sm:flex-row gap-5 items-start"
+        className="group bm-brutal-panel flex-1 rounded-none bg-[#101116] p-4 sm:p-5 transition-colors duration-150 hover:bg-[#181A20] flex flex-col sm:flex-row gap-5 items-start"
       >
-        <div className="w-full sm:w-52 aspect-[16/9] rounded-xl overflow-hidden bg-[#1C1E25] ring-1 ring-inset ring-white/10 shrink-0">
+        <div className="bm-brutal-frame w-full sm:w-52 aspect-[16/9] overflow-hidden bg-[#1C1E25] shrink-0">
           <Artwork
             src={item.poster_url}
             alt={item.title}
             title={item.title}
             subtitle={typeLabel}
             variant="backdrop"
-            className="group-hover:scale-[1.03] transition-transform duration-300"
+            className="transition-opacity duration-150"
           />
         </div>
         <div className="flex-1 min-w-0">

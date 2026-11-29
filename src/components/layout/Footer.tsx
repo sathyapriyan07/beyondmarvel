@@ -4,10 +4,10 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 bg-[#08090D] mt-20">
+    <footer className="border-t-4 border-[#F2EEE2] bg-[#101010] mt-20">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
-          <div className="md:col-span-5 max-w-md">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b-2 border-[#77736A]">
+          <div className="md:col-span-5 max-w-md border-l-4 border-[#E62429] pl-5">
             <Link to="/" className="inline-flex items-center">
               <img src="/assets/beyondmarvel-logo.png" alt="BeyondMarvel" className="w-16 h-16 object-contain" />
             </Link>
