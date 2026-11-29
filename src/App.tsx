@@ -98,8 +98,8 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <QueryClientProvider client={queryClient}>
-        <AuthProvider>
-          <BrowserRouter>
+        <BrowserRouter>
+          <AuthProvider>
             <ScrollToTop />
             <Routes>
               {/* Public Discovery Encyclopedia */}
@@ -173,8 +173,8 @@ export default function App() {
                 <Route path="settings" element={<AdminSettingsPage />} />
               </Route>
             </Routes>
-          </BrowserRouter>
-        </AuthProvider>
+          </AuthProvider>
+        </BrowserRouter>
       </QueryClientProvider>
     </MotionConfig>
   );

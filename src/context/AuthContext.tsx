@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { adminApi, ApiError } from '../lib/api';
-
-const SESSION_MARKER_KEY = 'beyondmarvel-admin-session';
 
 export interface AdminUser {
   id: string;
@@ -29,17 +28,26 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [isRestoring, setIsRestoring] = useState(
-    () => window.localStorage.getItem(SESSION_MARKER_KEY) === '1'
-  );
+  const location = useLocation();
+  const isAdminRoute = location.pathname === '/admin' || location.pathname.startsWith('/admin/');
+  const [restoreAttempted, setRestoreAttempted] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [user, setUser] = useState<AdminUser | null>(null);
 
   useEffect(() => {
-    if (window.localStorage.getItem(SESSION_MARKER_KEY) !== '1') return;
+    if (!isAdminRoute) {
+      setRestoreAttempted(false);
+      return;
+    }
+    if (token) {
+      setRestoreAttempted(true);
+      return;
+    }
 
     let active = true;
+    setRestoreAttempted(false);
+    setAuthError(null);
     adminApi
       .restoreSession()
       .then((res) => {
@@ -50,27 +58,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       })
       .catch((err: unknown) => {
         if (!active) return;
-        if (err instanceof ApiError && err.status === 401) {
-          window.localStorage.removeItem(SESSION_MARKER_KEY);
-          return;
+        if (!(err instanceof ApiError && err.status === 401)) {
+          setAuthError(err instanceof Error ? err.message : 'Unable to restore the administrator session.');
         }
-        setAuthError(err instanceof Error ? err.message : 'Unable to restore the administrator session.');
       })
       .finally(() => {
-        if (active) setIsRestoring(false);
+        if (active) setRestoreAttempted(true);
       });
 
     return () => {
       active = false;
     };
-  }, []);
+  }, [isAdminRoute, token]);
+
+  const isRestoring = isAdminRoute && !restoreAttempted;
 
   const login = async (email: string, password: string) => {
     const res = await adminApi.login({ email, password });
     setToken(res.token);
     setUser(res.user);
     setAuthError(null);
-    window.localStorage.setItem(SESSION_MARKER_KEY, '1');
   };
 
   const bootstrap = async (email: string, password: string, displayName?: string) => {
@@ -78,7 +85,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setToken(res.token);
     setUser(res.user);
     setAuthError(null);
-    window.localStorage.setItem(SESSION_MARKER_KEY, '1');
   };
 
   const updateUser = (nextUser: AdminUser) => {
@@ -90,7 +96,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setToken(null);
     setUser(null);
     setAuthError(null);
-    window.localStorage.removeItem(SESSION_MARKER_KEY);
   };
 
   return (
