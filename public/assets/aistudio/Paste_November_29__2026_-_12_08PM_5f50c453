@@ -1,0 +1,1579 @@
+# BEYONDMARVEL — COMPLETE FULL-STACK DEVELOPMENT PROMPT
+
+## 1. PROJECT OVERVIEW
+
+Build a complete, premium Marvel Cinematic Universe discovery platform named **BeyondMarvel**.
+
+Tagline: **Explore the Marvel Cinematic Universe.**
+
+BeyondMarvel is an MCU discovery website where visitors can explore:
+
+- Marvel Cinematic Universe movies.
+- Marvel Cinematic Universe television series.
+- Movie and series details.
+- Actors and cast members.
+- MCU characters.
+- Character categories.
+- Collections.
+- MCU chronological timelines.
+- Theatrical release timelines.
+- MCU phases and sagas.
+
+The website must function as an interconnected MCU encyclopedia rather than a simple movie listing website.
+
+The entire platform must be manageable through a private administrator CMS.
+
+Use TMDB API for importing and refreshing movie, series, cast, crew, season, episode, collection, video, and image metadata.
+
+The MCU-specific information, including character relationships, MCU chronology, phases, sagas, collections, and editorial content, must be managed within the BeyondMarvel database.
+
+### Core decisions
+
+- Project name: BeyondMarvel.
+- Universe scope: MCU only.
+- Frontend: React 19 + Vite.
+- Language: TypeScript.
+- Styling: Tailwind CSS v4.
+- UI components: shadcn/ui.
+- Backend: Supabase.
+- Database: PostgreSQL.
+- Authentication: Supabase Auth.
+- External metadata: TMDB API.
+- Media storage: Supabase Storage.
+- Routing: React Router DOM.
+- Animations: Framer Motion.
+- Data fetching: TanStack Query.
+- User accounts: Admin only.
+- Public registration: Disabled.
+- Admin control: Complete CMS + TMDB synchronization.
+
+---
+
+# 2. TECHNICAL REQUIREMENTS
+
+Use the following architecture:
+
+### Frontend
+- React 19.
+- Vite.
+- TypeScript.
+- Tailwind CSS v4.
+- shadcn/ui.
+- Lucide icons.
+- Framer Motion.
+- React Router DOM.
+- TanStack Query.
+- React Hook Form.
+- Zod.
+
+### Backend
+- Supabase PostgreSQL.
+- Supabase Auth.
+- Supabase Storage.
+- Supabase Row Level Security.
+- Supabase Edge Functions or a trusted server-side API for privileged TMDB integration.
+
+### Development requirements
+
+- Use reusable components.
+- Use strongly typed database models.
+- Use centralized API services.
+- Use reusable hooks.
+- Use proper loading, error, and empty states.
+- Use optimistic updates only where appropriate.
+- Implement pagination for large catalogs.
+- Implement server-side authorization.
+- Never expose service-role keys or TMDB credentials in browser code.
+- Create database migrations.
+- Include seed data for development.
+- Include proper foreign keys and database indexes.
+- Use slugs for public content URLs.
+
+Do not build everything in one large component.
+
+---
+
+# 3. BRANDING AND DESIGN SYSTEM
+
+Create a premium cinematic Marvel-inspired discovery experience.
+
+### Brand identity
+
+Name: BeyondMarvel
+
+Tagline: Explore the Marvel Cinematic Universe.
+
+### Color palette
+
+- Main background: #08090D
+- Secondary background: #111319
+- Card background: #181B23
+- Primary accent: #E62429
+- Secondary accent: #D6B36A
+- Primary text: #FFFFFF
+- Secondary text: #9298A5
+- Borders: #292D37
+
+### Typography
+
+Use:
+- Inter or Manrope for general typography.
+- Bold display typography for hero titles.
+- Consistent heading hierarchy.
+
+### Visual direction
+
+Take inspiration from:
+- Disney+.
+- Apple TV.
+- Netflix.
+- IMDb.
+- Premium cinematic streaming interfaces.
+
+Do not directly copy their interfaces.
+
+### UI characteristics
+
+- Dark cinematic theme.
+- Large immersive hero banners.
+- Full-width backdrop imagery.
+- Premium poster cards.
+- Horizontal content rails.
+- Subtle glassmorphism.
+- Smooth hover transitions.
+- Rounded cards.
+- Minimal borders.
+- Cinematic gradients.
+- Responsive layouts.
+- Elegant page transitions.
+- Skeleton loading states.
+- Consistent spacing.
+
+Avoid excessive gradients, unnecessary glow effects, cluttered layouts, and generic dashboard designs.
+
+The result should look like a professionally designed entertainment discovery product.
+
+---
+
+# 4. PUBLIC WEBSITE ROUTES
+
+Implement the following routes.
+
+| Route | Page |
+|---|---|
+| / | Homepage |
+| /movies | Movies |
+| /movies/:slug | Movie Detail |
+| /series | Series |
+| /series/:slug | Series Detail |
+| /series/:slug/season/:number | Season Detail |
+| /collections | Collections |
+| /collections/:slug | Collection Detail |
+| /cast | Cast Directory |
+| /cast/:slug | Cast Detail |
+| /characters | Characters |
+| /characters/:slug | Character Detail |
+| /timeline | MCU Timeline |
+| /phases | MCU Phases |
+| /phases/:slug | Phase Detail |
+| /search | Global Search |
+| /about | About BeyondMarvel |
+
+All routes must be fully functional and connected to Supabase data.
+
+Do not use static placeholder cards as the final implementation.
+
+---
+
+# 5. HOMEPAGE
+
+Create a premium cinematic homepage.
+
+### Header
+
+Include:
+- BeyondMarvel logo.
+- Home.
+- Movies.
+- Series.
+- Characters.
+- Collections.
+- Cast.
+- Timeline.
+- Search icon.
+
+Header behavior:
+- Transparent over the hero.
+- Becomes dark when scrolling.
+- Sticky navigation.
+- Mobile responsive navigation drawer.
+
+### Homepage sections
+
+1. Hero Spotlight.
+2. Explore the MCU.
+3. Latest Additions.
+4. MCU Timeline Preview.
+5. Featured Movies.
+6. Featured Series.
+7. MCU Phases.
+8. Featured Collections.
+9. Character Spotlight.
+10. Cast Spotlight.
+11. Popular MCU Titles.
+12. Footer.
+
+### Hero spotlight
+
+Admin can select:
+- Movie.
+- Series.
+- Custom promotional banner.
+
+Display:
+- Backdrop.
+- Title.
+- Overview.
+- Release year.
+- Rating.
+- Content type.
+- View Details button.
+
+### Homepage CMS integration
+
+Every homepage section must be controlled by the admin.
+
+Allow:
+- Adding sections.
+- Removing sections.
+- Reordering sections.
+- Editing section titles.
+- Editing subtitles.
+- Selecting content.
+- Changing layout.
+- Changing item limits.
+- Enabling and disabling sections.
+- Previewing changes.
+
+---
+
+# 6. MOVIES PAGE
+
+Create a complete MCU movie catalog.
+
+### Features
+
+- Responsive movie poster grid.
+- Search by title.
+- Filter by MCU phase.
+- Filter by saga.
+- Filter by release year.
+- Filter by genre.
+- Sort by release date.
+- Sort by chronological order.
+- Sort by TMDB popularity.
+- Sort by TMDB rating.
+- Grid and list view.
+- Pagination.
+
+### Movie card
+
+Display:
+- Poster.
+- Title.
+- Release year.
+- TMDB rating.
+- Phase label.
+- Optional featured label.
+
+### Movie detail page
+
+Create a cinematic detail layout.
+
+Sections:
+
+1. Backdrop hero.
+2. Poster and movie information.
+3. Overview.
+4. Movie metadata.
+5. Cast and crew.
+6. Characters.
+7. Trailers.
+8. Images.
+9. MCU timeline position.
+10. Phase and saga.
+11. Related movies.
+12. Related series.
+13. Related collections.
+
+### Movie detail tabs
+
+- Overview.
+- Cast & Crew.
+- Characters.
+- Timeline.
+- Media.
+- More Like This.
+
+All content must come from Supabase.
+
+---
+
+# 7. SERIES PAGE
+
+Create a dedicated MCU television and streaming series catalog.
+
+### Features
+
+- Series poster grid.
+- Search.
+- Filter by release year.
+- Filter by phase.
+- Filter by saga.
+- Filter by status.
+- Filter by genre.
+- Sort by release date.
+- Sort by popularity.
+- Number of seasons.
+- Number of episodes.
+
+### Series detail page
+
+Display:
+- Hero backdrop.
+- Poster.
+- Title.
+- Overview.
+- First air date.
+- Last air date.
+- Series status.
+- Seasons.
+- Episodes.
+- Cast and crew.
+- Characters.
+- Trailers.
+- Images.
+- Timeline placement.
+- Related content.
+
+### Season detail page
+
+Display:
+- Season poster.
+- Season title.
+- Season number.
+- Air date.
+- Overview.
+- Episode list.
+
+### Episode cards
+
+Display:
+- Episode still.
+- Episode number.
+- Episode title.
+- Air date.
+- Runtime.
+- Overview.
+
+Allow episodes to have individual timeline positions.
+
+---
+
+# 8. COLLECTIONS
+
+Create an admin-controlled MCU collections system.
+
+Initial collection suggestions:
+
+- Infinity Saga.
+- Multiverse Saga.
+- Avengers.
+- Iron Man.
+- Captain America.
+- Thor.
+- Guardians of the Galaxy.
+- Spider-Man MCU appearances.
+- Doctor Strange.
+- Ant-Man.
+- Black Panther.
+- Defenders Saga, subject to the selected MCU continuity policy.
+
+### Collection detail page
+
+Display:
+- Collection banner.
+- Collection poster.
+- Title.
+- Description.
+- Number of titles.
+- Movies.
+- Series.
+- Custom viewing order.
+- Related collections.
+
+### Admin collection functionality
+
+- Create collections.
+- Edit collections.
+- Delete collections.
+- Upload custom artwork.
+- Add movies.
+- Add series.
+- Remove titles.
+- Drag-and-drop ordering.
+- Featured collection.
+- Publish/unpublish.
+
+A movie or series must be allowed in multiple collections.
+
+---
+
+# 9. CAST DIRECTORY
+
+Create a searchable MCU cast directory.
+
+### Cast listing
+
+Display:
+- Profile image.
+- Name.
+- Department.
+- Known MCU character.
+- Number of MCU appearances.
+
+### Cast detail page
+
+Display:
+- Profile image.
+- Name.
+- Biography.
+- Birthday.
+- Place of birth.
+- MCU movies.
+- MCU series.
+- Characters portrayed.
+- MCU filmography.
+
+Only show MCU-linked content in the MCU filmography.
+
+Allow admins to import people through TMDB and manually edit their profiles.
+
+Support actors, directors, writers, producers, and other crew members.
+
+---
+
+# 10. CHARACTERS ENCYCLOPEDIA
+
+Build a complete MCU character discovery system.
+
+### Character categories
+
+Create admin-manageable categories such as:
+
+- Avengers.
+- Gods.
+- Guardians.
+- Villains.
+- Super Soldiers.
+- Sorcerers.
+- Mutants.
+- Creatures.
+- Fantastic Four, where included in the chosen MCU continuity.
+- Other MCU Groups.
+
+Categories must be editable rather than hardcoded.
+
+### Characters listing page
+
+Features:
+- Character grid.
+- Search.
+- Category filters.
+- Featured characters.
+- Alphabetical sorting.
+- Featured character banner.
+
+### Character detail page
+
+Display:
+- Character portrait.
+- Name.
+- Aliases.
+- Biography.
+- Species.
+- Powers and abilities.
+- Affiliations.
+- First MCU appearance.
+- Portrayed by.
+- Movies.
+- Series.
+- Episodes.
+- Related characters.
+
+### Character relationships
+
+Support:
+- Multiple actors for one character.
+- Multiple characters for one actor.
+- Recasting.
+- Voice acting.
+- Multiple character appearances in one movie or episode.
+
+Character profiles must be managed through the BeyondMarvel CMS.
+
+TMDB cast credits can help populate character names but must not be treated as a complete character database.
+
+---
+
+# 11. MCU TIMELINE ENGINE
+
+This is one of the most important features.
+
+Create an interactive MCU timeline.
+
+### Timeline modes
+
+1. Chronological Timeline.
+2. Theatrical Release Order.
+3. Disney+ Release Order.
+4. Admin-Curated Custom Timeline.
+
+### Timeline entries
+
+Support:
+- Movies.
+- Series.
+- Individual episodes.
+- Timeline year.
+- Timeline period.
+- Phase.
+- Saga.
+- Sequence number.
+- Admin notes.
+
+### Timeline interface
+
+Desktop:
+- Vertical or horizontal timeline.
+- Content cards.
+- Poster thumbnails.
+- Timeline labels.
+- Filters.
+
+Mobile:
+- Vertical timeline.
+- Compact cards.
+- Easy navigation.
+
+### Timeline admin controls
+
+- Create timelines.
+- Add titles.
+- Add individual episodes.
+- Reorder entries.
+- Add year and period.
+- Assign phase and saga.
+- Preview.
+- Publish.
+
+Do not calculate chronological order from release dates.
+
+The administrator must control canonical timeline placement.
+
+---
+
+# 12. MCU PHASES AND SAGAS
+
+Create dedicated pages for MCU phases and sagas.
+
+### Sagas
+
+Examples:
+- Infinity Saga.
+- Multiverse Saga.
+
+### Phase pages
+
+Each phase should have:
+- Name.
+- Description.
+- Banner.
+- Saga.
+- Movies.
+- Series.
+- Release order.
+- Chronological order.
+
+Admin must be able to create future phases and sagas without code changes.
+
+---
+
+# 13. ADMIN CMS
+
+Create a completely separate admin interface under /admin.
+
+### Admin navigation
+
+- Dashboard.
+- Movies.
+- Series.
+- Seasons.
+- Episodes.
+- Cast & Crew.
+- Characters.
+- Character Categories.
+- Collections.
+- Timelines.
+- Phases.
+- Sagas.
+- Homepage Builder.
+- TMDB Importer.
+- Synchronization.
+- Media Library.
+- Activity Logs.
+- Settings.
+
+### Admin dashboard
+
+Display:
+- Total movies.
+- Total series.
+- Total seasons.
+- Total episodes.
+- Total people.
+- Total characters.
+- Total collections.
+- Published content.
+- Draft content.
+- Failed imports.
+- Pending sync jobs.
+- Recently modified records.
+
+### Content manager requirements
+
+Every manager should support:
+
+- Search.
+- Filters.
+- Sorting.
+- Pagination.
+- Create.
+- Edit.
+- Delete.
+- Publish.
+- Unpublish.
+- Bulk actions.
+- TMDB import.
+- Duplicate detection.
+- Import status.
+- Confirmation dialogs.
+
+### Content statuses
+
+- Draft.
+- Published.
+- Archived.
+
+Public pages must only display published records.
+
+---
+
+# 14. TMDB INTEGRATION
+
+Integrate the official TMDB API.
+
+Documentation:
+https://developer.themoviedb.org/
+
+### Supported resources
+
+- Movies.
+- TV series.
+- Seasons.
+- Episodes.
+- People.
+- Movie credits.
+- TV credits.
+- Images.
+- Videos.
+- Collections.
+- Genres.
+- External IDs.
+
+### API endpoints
+
+Movies:
+- /search/movie
+- /movie/{movie_id}
+- /movie/{movie_id}/credits
+- /movie/{movie_id}/images
+- /movie/{movie_id}/videos
+
+Series:
+- /search/tv
+- /tv/{series_id}
+- /tv/{series_id}/aggregate_credits
+- /tv/{series_id}/images
+- /tv/{series_id}/videos
+- /tv/{series_id}/season/{season_number}
+- /tv/{series_id}/season/{season_number}/episode/{episode_number}
+
+People:
+- /search/person
+- /person/{person_id}
+- /person/{person_id}/movie_credits
+- /person/{person_id}/tv_credits
+
+Collections:
+- /collection/{collection_id}
+
+Genres:
+- /genre/movie/list
+- /genre/tv/list
+
+### TMDB importer
+
+Create a dedicated importer interface.
+
+Workflow:
+
+1. Select resource type.
+2. Enter search term.
+3. Search TMDB.
+4. Display results.
+5. Select a result.
+6. Fetch complete metadata.
+7. Display import preview.
+8. Check duplicate TMDB IDs.
+9. Select fields to import.
+10. Import.
+11. Create local relationships.
+12. Log import result.
+
+### Import preview
+
+Show:
+- Poster.
+- Backdrop.
+- Title.
+- Original title.
+- Overview.
+- Release date.
+- Runtime.
+- Genres.
+- Cast.
+- Crew.
+- Images.
+- Videos.
+- External IDs.
+
+Allow selective import of related information.
+
+### Import modes
+
+1. New import.
+2. Update existing.
+3. Selective field import.
+4. Bulk import.
+
+Never create duplicate records for the same TMDB ID.
+
+---
+
+# 15. TMDB SYNCHRONIZATION ENGINE
+
+Build a dedicated synchronization manager.
+
+### Synchronization features
+
+- Sync individual movie.
+- Sync individual series.
+- Sync individual person.
+- Sync seasons.
+- Sync episodes.
+- Bulk sync.
+- Manual sync.
+- Scheduled sync.
+- Retry failed sync.
+- Sync history.
+
+### Field ownership
+
+TMDB-controlled fields:
+- Original title.
+- Release date.
+- Runtime.
+- Rating.
+- Popularity.
+- Genres.
+- TMDB overview.
+- TMDB artwork.
+- External IDs.
+- Cast and crew metadata.
+
+BeyondMarvel-controlled fields:
+- MCU phase.
+- Saga.
+- Chronology.
+- Character relationships.
+- Character powers.
+- Collections.
+- Featured status.
+- Homepage placement.
+- Custom descriptions.
+- Editorial notes.
+
+### Field overrides
+
+Preserve manually edited values.
+
+Implement:
+- Original TMDB value.
+- Admin override.
+- Effective displayed value.
+- Last synchronized value.
+
+A sync operation must never silently overwrite an admin override.
+
+Show a comparison screen whenever conflicting fields are detected.
+
+### Sync dashboard
+
+Display:
+- Last sync.
+- Next scheduled sync.
+- Pending jobs.
+- Successful jobs.
+- Failed jobs.
+- Updated records.
+- Changed fields.
+- Error messages.
+
+Include retry functionality and detailed logs.
+
+---
+
+# 16. SUPABASE DATABASE
+
+Create proper migrations for all database tables.
+
+Use UUID primary keys, foreign keys, timestamps, unique constraints, and indexes.
+
+### Core content tables
+
+1. movies
+2. series
+3. seasons
+4. episodes
+5. people
+6. characters
+7. character_powers
+8. character_affiliations
+
+### Relationship tables
+
+9. movie_cast
+10. series_cast
+11. episode_cast
+12. character_appearances
+13. character_categories
+14. character_category_items
+
+### MCU organization
+
+15. sagas
+16. phases
+17. collections
+18. collection_items
+19. timelines
+20. timeline_items
+
+### Metadata
+
+21. genres
+22. movie_genres
+23. series_genres
+24. movie_videos
+25. series_videos
+
+### CMS
+
+26. homepage_sections
+27. homepage_items
+28. media_assets
+29. site_settings
+30. content_overrides
+
+### Admin and synchronization
+
+31. admin_profiles
+32. admin_activity_logs
+33. tmdb_import_logs
+34. tmdb_sync_jobs
+35. tmdb_sync_logs
+
+### Required database behavior
+
+- Unique TMDB IDs.
+- Unique public slugs.
+- Correct foreign keys.
+- Cascading deletion where appropriate.
+- Soft deletion for important content.
+- Created and updated timestamps.
+- Search indexes.
+- Timeline ordering indexes.
+- Collection ordering indexes.
+- JSONB for retained raw TMDB metadata.
+- Validation constraints for mutually exclusive content relationships.
+
+### Important relationship rules
+
+- One actor can portray multiple characters.
+- One character can be portrayed by multiple actors.
+- A character can appear in many movies.
+- A character can appear in many episodes.
+- A movie can be part of multiple collections.
+- A series can be part of multiple collections.
+- A movie or series can appear in multiple timelines.
+- Timeline ordering must be independent of release date.
+
+---
+
+# 17. AUTHENTICATION AND SECURITY
+
+The platform has admin-only authentication.
+
+### Public visitors
+
+- No account required.
+- Read published content.
+- Search.
+- Browse.
+- View timelines.
+- View characters.
+- No write permissions.
+
+### Administrators
+
+- Secure login.
+- Full CMS access.
+- Import access.
+- Synchronization access.
+- Media management.
+- Publishing access.
+- Settings access.
+
+### Security requirements
+
+- Disable public signup.
+- Use Supabase Auth.
+- Create admin users manually.
+- Verify authorization server-side.
+- Enable RLS on all exposed tables.
+- Public SELECT access only for published content.
+- Admin-only write permissions.
+- Protect storage upload operations.
+- Never expose service-role credentials.
+- Never expose TMDB secrets.
+- Validate all inputs.
+- Add admin activity logs.
+
+Protect all admin routes, APIs, and database operations. Frontend route guards alone are insufficient.
+
+---
+
+# 18. MEDIA LIBRARY
+
+Create an admin media manager.
+
+Support:
+- Upload images.
+- Upload posters.
+- Upload backdrops.
+- Upload character portraits.
+- Upload banners.
+- Upload logos.
+- Image previews.
+- Image replacement.
+- Image deletion.
+- Alt text.
+- Media categories.
+
+Store custom media in Supabase Storage.
+
+Keep TMDB paths separately from custom image overrides.
+
+Use image optimization and appropriate responsive image sizes.
+
+---
+
+# 19. GLOBAL SEARCH
+
+Create a universal search system.
+
+Search across:
+- Movies.
+- Series.
+- Cast.
+- Characters.
+- Collections.
+- Phases.
+
+### Search interface
+
+- Search overlay.
+- Live suggestions.
+- Debounced search.
+- Grouped search results.
+- Poster/profile thumbnails.
+- Keyboard navigation.
+- Dedicated search results page.
+- Empty state.
+- Recent popular searches can be admin-curated.
+
+Each search result must navigate to its correct detail route.
+
+---
+
+# 20. ROUTE STRUCTURE
+
+### Public routes
+
+/
+ /movies
+ /movies/:slug
+ /series
+ /series/:slug
+ /series/:slug/season/:number
+ /collections
+ /collections/:slug
+ /cast
+ /cast/:slug
+ /characters
+ /characters/:slug
+ /timeline
+ /phases
+ /phases/:slug
+ /search
+ /about
+
+### Admin routes
+
+/admin/login
+/admin
+/admin/movies
+/admin/movies/new
+/admin/movies/:id
+/admin/series
+/admin/series/new
+/admin/series/:id
+/admin/seasons
+/admin/episodes
+/admin/cast
+/admin/cast/:id
+/admin/characters
+/admin/characters/new
+/admin/characters/:id
+/admin/categories
+/admin/collections
+/admin/collections/:id
+/admin/timelines
+/admin/timelines/:id
+/admin/phases
+/admin/sagas
+/admin/homepage
+/admin/tmdb
+/admin/sync
+/admin/media
+/admin/activity
+/admin/settings
+
+Use nested layouts for public and admin sections.
+
+---
+
+# 21. COMPONENT ARCHITECTURE
+
+Create reusable components.
+
+### Global
+
+- Navbar
+- Footer
+- SearchOverlay
+- PageContainer
+- SectionHeader
+- LoadingSkeleton
+- EmptyState
+- ErrorState
+- Pagination
+- FilterBar
+- SortDropdown
+
+### Movie components
+
+- MovieCard
+- MovieGrid
+- MovieCarousel
+- MovieHero
+- MovieMetadata
+- MovieCast
+- MovieTabs
+
+### Series components
+
+- SeriesCard
+- SeriesGrid
+- SeriesHero
+- SeasonCard
+- EpisodeCard
+
+### Character components
+
+- CharacterCard
+- CharacterGrid
+- CharacterHero
+- CharacterAppearanceList
+- CharacterCategoryCard
+- CharacterRelationshipList
+
+### Collection components
+
+- CollectionCard
+- CollectionHero
+- CollectionContentGrid
+
+### Timeline components
+
+- TimelineRail
+- TimelineEntry
+- TimelineFilters
+- TimelineModeSelector
+
+### Admin components
+
+- AdminSidebar
+- AdminHeader
+- AdminDataTable
+- AdminForm
+- AdminImageUploader
+- TMDBSearch
+- TMDBImportPreview
+- SyncStatusCard
+- ConfirmationDialog
+- RichTextEditor
+- DragDropList
+
+All components must have consistent styling and proper TypeScript props.
+
+---
+
+# 22. RESPONSIVE DESIGN
+
+Support:
+
+### Desktop
+- Full navigation.
+- Multi-column poster grids.
+- Cinematic wide hero.
+- Detailed information layouts.
+- Advanced admin tables.
+
+### Tablet
+- Compact navigation.
+- Responsive grids.
+- Collapsible filters.
+- Adaptive content rails.
+
+### Mobile
+- Mobile navigation.
+- Touch-friendly controls.
+- Two-column poster grids where appropriate.
+- Vertical timeline.
+- Compact movie details.
+- Responsive admin forms.
+- Scrollable tab navigation.
+
+No horizontal page overflow.
+
+---
+
+# 23. PERFORMANCE AND SEO
+
+### Performance
+
+- Lazy-load images.
+- Use responsive image sizes.
+- Paginate large datasets.
+- Cache public queries.
+- Avoid unnecessary API calls.
+- Debounce search.
+- Optimize database queries.
+- Use proper query invalidation.
+- Handle TMDB rate limits.
+- Retry transient failures carefully.
+- Use background jobs for bulk imports.
+
+### SEO
+
+Implement:
+- Unique page titles.
+- Meta descriptions.
+- Open Graph images.
+- Canonical URLs.
+- Sitemap.
+- Robots.txt.
+- Structured data where appropriate.
+- Human-readable slugs.
+
+Public detail pages should have indexable content.
+
+---
+
+# 24. ERROR HANDLING AND DATA QUALITY
+
+Implement:
+
+- API failure handling.
+- TMDB rate-limit handling.
+- Duplicate detection.
+- Broken image fallbacks.
+- Missing metadata handling.
+- Invalid relationship handling.
+- Sync conflict resolution.
+- Import rollback where possible.
+- Retry failed operations.
+- Admin-friendly error messages.
+
+Do not assume TMDB always returns every field.
+
+Do not create fake cast, characters, ratings, release dates, or timeline information to fill missing data.
+
+Use explicit missing-data states.
+
+---
+
+# 25. ADMIN WORKFLOWS
+
+### Workflow 1: Import movie
+
+1. Open TMDB importer.
+2. Select Movie.
+3. Search by name.
+4. Select TMDB result.
+5. Fetch movie details.
+6. Preview information.
+7. Select import fields.
+8. Import movie.
+9. Import credits.
+10. Connect cast members.
+11. Add or connect characters.
+12. Assign phase and saga.
+13. Assign timeline position.
+14. Add to collections.
+15. Preview public page.
+16. Publish.
+
+### Workflow 2: Import series
+
+1. Search TMDB.
+2. Select series.
+3. Fetch series metadata.
+4. Import series.
+5. Import seasons.
+6. Import episodes.
+7. Import credits.
+8. Connect characters.
+9. Assign phase and saga.
+10. Set timeline placement.
+11. Publish.
+
+### Workflow 3: Create character
+
+1. Open Characters.
+2. Create new character.
+3. Add name and biography.
+4. Upload portrait.
+5. Add aliases.
+6. Add species.
+7. Add powers.
+8. Add affiliations.
+9. Connect actors.
+10. Connect movies and series.
+11. Connect categories.
+12. Preview.
+13. Publish.
+
+### Workflow 4: Create collection
+
+1. Create collection.
+2. Add title and description.
+3. Upload banner and poster.
+4. Select movies and series.
+5. Arrange ordering.
+6. Preview.
+7. Publish.
+
+### Workflow 5: Create timeline
+
+1. Create timeline.
+2. Select timeline type.
+3. Add movies and series.
+4. Add episodes when necessary.
+5. Arrange sequence.
+6. Set timeline periods.
+7. Add explanatory notes.
+8. Preview.
+9. Publish.
+
+### Workflow 6: Synchronize metadata
+
+1. Open Sync Manager.
+2. Select records.
+3. Fetch latest TMDB information.
+4. Compare local and external values.
+5. Identify overrides.
+6. Review conflicts.
+7. Select updates.
+8. Confirm.
+9. Save changes.
+10. Record sync logs.
+
+---
+
+# 26. INITIAL CONTENT AND SEED DATA
+
+Create initial seed records for:
+
+### Sagas
+- Infinity Saga.
+- Multiverse Saga.
+
+### Phases
+- Phase One.
+- Phase Two.
+- Phase Three.
+- Phase Four.
+- Phase Five.
+- Phase Six.
+
+These are organizational starting points. Do not assume every future phase or title has been confirmed.
+
+### Character categories
+- Avengers.
+- Gods.
+- Guardians.
+- Villains.
+- Sorcerers.
+- Super Soldiers.
+- Creatures.
+- Mutants.
+- Other Characters.
+
+### Collections
+Create initial empty collections with artwork placeholders that admins can replace.
+
+Do not fabricate movie metadata or claim incomplete information is verified.
+
+Use TMDB imports and admin curation to populate the production database.
+
+---
+
+# 27. TESTING REQUIREMENTS
+
+Test:
+
+### Public website
+- Homepage content rendering.
+- Movie filtering.
+- Series filtering.
+- Movie detail relationships.
+- Series and episode navigation.
+- Cast filmography.
+- Character appearances.
+- Collection ordering.
+- Timeline ordering.
+- Search.
+- Responsive layouts.
+
+### Admin CMS
+- Authentication.
+- Authorization.
+- CRUD operations.
+- Media uploads.
+- Publishing.
+- Homepage section ordering.
+- Timeline editing.
+- Collection editing.
+- Character relationship editing.
+
+### TMDB
+- Search.
+- Import.
+- Duplicate prevention.
+- Update existing records.
+- Field overrides.
+- Rate-limit handling.
+- Failed sync retry.
+- Bulk import.
+- Sync logs.
+
+### Database
+- Foreign-key constraints.
+- Unique constraints.
+- RLS.
+- Cascading behavior.
+- Published-content visibility.
+- Draft-content protection.
+
+Write automated tests for important business logic and integration flows.
+
+---
+
+# 28. DEVELOPMENT EXECUTION PLAN
+
+Build the application in the following sequence.
+
+## Phase 1 — Foundation
+- Initialize React + Vite + TypeScript.
+- Configure Tailwind CSS v4.
+- Install shadcn/ui.
+- Configure React Router.
+- Configure Supabase.
+- Build global design system.
+- Create public and admin layouts.
+
+## Phase 2 — Database
+- Create migrations.
+- Build all core tables.
+- Build relationship tables.
+- Configure constraints.
+- Configure RLS.
+- Create seed data.
+
+## Phase 3 — TMDB
+- Build secure TMDB client.
+- Build search functionality.
+- Build import preview.
+- Build movie importer.
+- Build series importer.
+- Build people importer.
+- Build season and episode importer.
+- Build import logging.
+
+## Phase 4 — Public content
+- Homepage.
+- Movies.
+- Movie details.
+- Series.
+- Series details.
+- Seasons.
+- Episodes.
+- Cast.
+- Characters.
+- Collections.
+
+## Phase 5 — MCU discovery
+- Timeline engine.
+- Chronological ordering.
+- Release ordering.
+- Custom timelines.
+- Phases.
+- Sagas.
+- Character categories.
+- Character appearances.
+
+## Phase 6 — Admin CMS
+- Admin dashboard.
+- CRUD managers.
+- Homepage builder.
+- Media library.
+- Timeline builder.
+- Collection manager.
+- Character manager.
+
+## Phase 7 — Synchronization
+- Metadata comparison.
+- Field-level overrides.
+- Individual sync.
+- Bulk sync.
+- Background jobs.
+- Sync logs.
+- Retry functionality.
+
+## Phase 8 — Finishing
+- Global search.
+- SEO.
+- Responsive optimization.
+- Accessibility.
+- Performance.
+- Testing.
+- Production deployment.
+
+---
+
+# 29. FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when all of the following are functional:
+
+1. Public homepage is fully connected to Supabase.
+2. Movies catalog works with real imported records.
+3. Movie detail pages display actual metadata.
+4. Series catalog works.
+5. Series pages display seasons and episodes.
+6. Cast profiles display MCU filmography.
+7. Character encyclopedia works.
+8. Character appearances are connected correctly.
+9. Collections are editable and ordered by admins.
+10. MCU timelines support multiple ordering systems.
+11. Phases and sagas are manageable.
+12. Admin can manage every public-facing content section.
+13. TMDB search and import work.
+14. TMDB updates preserve admin overrides.
+15. Duplicate records are prevented.
+16. Admin authentication is secure.
+17. RLS protects private information.
+18. Media uploads work.
+19. Homepage builder works.
+20. Global search works.
+21. Mobile and desktop layouts are responsive.
+22. All important user flows have been tested.
+
+---
+
+# 30. IMPORTANT IMPLEMENTATION INSTRUCTIONS
+
+Build a real, fully functional application.
+
+Do not deliver:
+- A static UI prototype.
+- A collection of disconnected pages.
+- Fake API responses.
+- Hardcoded movie catalogs.
+- Nonfunctional buttons.
+- Placeholder admin forms.
+- Mock synchronization.
+- Fake timeline calculations.
+- Frontend-only authorization.
+- Duplicate database records.
+
+Every public page must be connected to actual database records.
+
+Every admin action must perform a real database operation.
+
+Every TMDB import must use the actual API.
+
+Every relationship must be persisted in Supabase.
+
+Use appropriate loading, empty, success, and error states.
+
+Implement the application incrementally, test each phase, and maintain a consistent architecture.
+
+Prioritize correctness of database relationships, data ownership, synchronization safety, and admin control.
+
+**Final product vision:**
+
+BeyondMarvel should become a premium, comprehensive, interconnected discovery platform for the Marvel Cinematic Universe — where every movie, series, actor, character, collection, phase, and timeline is connected and discoverable.
+
+**BEYONDMARVEL — EXPLORE THE MCU, BEYOND THE SCREEN.**

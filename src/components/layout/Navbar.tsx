@@ -1,0 +1,142 @@
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
+import { Menu, Search, X } from 'lucide-react';
+import { cn } from '../../lib/utils';
+
+const NAV_LINKS = [
+  { to: '/', label: 'Home' },
+  { to: '/movies', label: 'Movies' },
+  { to: '/series', label: 'Series' },
+  { to: '/collections', label: 'Collections' },
+  { to: '/characters', label: 'Characters' },
+  { to: '/cast', label: 'Cast' },
+  { to: '/timeline', label: 'Timeline' },
+];
+
+export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  const isHome = location.pathname === '/';
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const solidHeader = scrolled || !isHome || mobileOpen;
+
+  return (
+    <>
+      <header
+        className={cn(
+          'fixed top-0 left-0 right-0 z-40 transition-all duration-300',
+          solidHeader
+            ? 'bg-[#08090D]/90 backdrop-blur-xl border-b border-white/10'
+            : 'bg-gradient-to-b from-[#08090D]/80 via-[#08090D]/35 to-transparent border-b border-transparent'
+        )}
+      >
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-6">
+          <Link
+            to="/"
+            className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white whitespace-nowrap shrink-0"
+          >
+            Beyond<span className="text-[#E62429]">Marvel</span>
+          </Link>
+
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium" aria-label="Primary">
+            {NAV_LINKS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) =>
+                  cn(
+                    'relative whitespace-nowrap shrink-0 py-1.5 transition-colors duration-150',
+                    isActive ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
+                  )
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <motion.span
+                        layoutId="bm-nav-indicator"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[#E62429]"
+                      />
+                    )}
+                  </>
+                )}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              aria-label="Search MCU"
+              className="inline-flex items-center gap-2 h-9 px-3.5 rounded-xl bg-white/8 hover:bg-white/14 ring-1 ring-inset ring-white/10 text-sm text-[#A1A1AA] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Search className="w-4 h-4" />
+              <span className="hidden sm:inline">Search</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileOpen}
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/8 hover:bg-white/14 ring-1 ring-inset ring-white/10 text-white cursor-pointer"
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-30 lg:hidden bg-[#08090D]/98 backdrop-blur-xl pt-20 px-6 pb-8 overflow-y-auto"
+          >
+            <nav className="flex flex-col divide-y divide-white/8" aria-label="Mobile Navigation">
+              {[...NAV_LINKS, { to: '/phases', label: 'Phases' }, { to: '/about', label: 'About' }].map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  className={({ isActive }) =>
+                    cn(
+                      'py-3.5 px-2 text-base font-medium flex items-center justify-between transition-colors',
+                      isActive ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
+                    )
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <span>{item.label}</span>
+                      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#E62429]" />}
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}

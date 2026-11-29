@@ -1,0 +1,6 @@
+{
+  "name": "BeyondMarvel",
+  "description": "Explore the Marvel Cinematic Universe — movies, series, cast, characters, collections, phases, and curated canonical timelines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
