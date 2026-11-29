@@ -19,6 +19,7 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === '/';
+  const isDetailPage = /^\/(movies|series|collections|characters|cast|phases)\//.test(location.pathname);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -31,7 +32,7 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const solidHeader = scrolled || !isHome || mobileOpen;
+  const solidHeader = scrolled || (!isHome && !isDetailPage) || mobileOpen;
 
   return (
     <>
@@ -39,16 +40,16 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
         className={cn(
           'fixed top-0 left-0 right-0 z-40 transition-all duration-300',
           solidHeader
-            ? 'bg-[#08090D]/90 backdrop-blur-xl border-b border-white/10'
-            : 'bg-gradient-to-b from-[#08090D]/80 via-[#08090D]/35 to-transparent border-b border-transparent'
+            ? 'bg-[#08090D]/90 backdrop-blur-xl'
+            : 'bg-gradient-to-b from-[#08090D]/80 via-[#08090D]/35 to-transparent'
         )}
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-6">
           <Link
             to="/"
-            className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white whitespace-nowrap shrink-0"
+            className="inline-flex items-center shrink-0"
           >
-            Beyond<span className="text-[#E62429]">Marvel</span>
+            <img src="/assets/beyondmarvel-logo.png" alt="BeyondMarvel" className="w-12 h-12 object-contain" />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-7 text-sm font-medium" aria-label="Primary">

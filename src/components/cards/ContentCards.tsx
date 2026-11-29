@@ -48,7 +48,7 @@ export function SectionHeader({
   );
 }
 
-type RailVariant = 'poster' | 'landscape' | 'character' | 'cast' | 'featured';
+type RailVariant = 'poster' | 'landscape' | 'character' | 'cast' | 'castCompact' | 'featured';
 
 const RAIL_ITEM_WIDTHS: Record<RailVariant, string> = {
   poster: 'w-[44vw] sm:w-[29vw] md:w-[21vw] lg:w-[15.4%] shrink-0 snap-start',
@@ -56,6 +56,7 @@ const RAIL_ITEM_WIDTHS: Record<RailVariant, string> = {
   featured: 'w-[84vw] sm:w-[58vw] md:w-[44vw] lg:w-[31.8%] shrink-0 snap-start',
   character: 'w-[43vw] sm:w-[29vw] md:w-[21vw] lg:w-[15.4%] shrink-0 snap-start',
   cast: 'w-[38vw] sm:w-[23vw] md:w-[17vw] lg:w-[12.8%] shrink-0 snap-start',
+  castCompact: 'w-[28vw] sm:w-[17vw] md:w-[12vw] lg:w-[9.5%] shrink-0 snap-start',
 };
 
 export function ContentRail({
@@ -541,9 +542,17 @@ export function DetailHero({
   return (
     <section className="relative pt-24 pb-12 border-b border-white/10 overflow-hidden">
       <div className="absolute inset-0">
-        <Artwork src={backdrop} alt={title} title={title} variant="backdrop" priority />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#08090D] via-[#08090D]/80 to-[#08090D]/45" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#08090D]/90 via-[#08090D]/55 to-transparent" />
+        <div className="absolute inset-x-0 top-0 aspect-video sm:inset-0 sm:aspect-auto">
+          <Artwork
+            src={backdrop}
+            alt={title}
+            title={title}
+            variant="backdrop"
+            priority
+            className="object-contain object-top sm:object-cover"
+          />
+          <div className="absolute inset-x-0 bottom-0 h-24 sm:h-48 bg-gradient-to-t from-[#08090D] via-[#08090D]/55 to-transparent" />
+        </div>
       </div>
 
       <motion.div
@@ -552,29 +561,29 @@ export function DetailHero({
         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8"
       >
-        <div className="flex flex-col md:flex-row gap-8 items-start justify-between">
-          <div className="flex flex-col sm:flex-row gap-7 items-start flex-1 min-w-0">
+        <div className="flex flex-col md:flex-row gap-8 items-center md:items-start justify-between text-center md:text-left">
+          <div className="flex w-full flex-col md:flex-row gap-7 items-center md:items-start flex-1 min-w-0 md:w-auto">
             {poster !== undefined && (
-              <div className="w-40 sm:w-52 aspect-[2/3] rounded-2xl overflow-hidden bg-[#181A20] ring-1 ring-inset ring-white/15 shrink-0 shadow-2xl">
+              <div className="w-32 sm:w-40 aspect-[2/3] rounded-2xl overflow-hidden bg-[#181A20] ring-1 ring-inset ring-white/15 shrink-0 shadow-2xl translate-y-4 md:translate-y-0">
                 <Artwork src={poster} alt={title} title={title} variant={posterVariant} priority />
               </div>
             )}
 
-            <div className="flex-1 min-w-0 pt-1">
+            <div className="w-full md:w-auto flex-1 min-w-0 pt-1 text-center md:text-left">
               {kicker && <p className="text-xs font-medium text-[#A1A1AA] font-mono-tabular">{kicker}</p>}
               {logo ? (
-                <img src={safeImageUrl(logo) || undefined} alt={title} referrerPolicy="no-referrer" className="max-h-24 max-w-[28rem] w-auto object-contain mt-3" />
+                <img src={safeImageUrl(logo) || undefined} alt={title} referrerPolicy="no-referrer" className="max-h-14 sm:max-h-16 max-w-[20rem] sm:max-w-[24rem] w-auto object-contain mt-2 mx-auto md:mx-0" />
               ) : (
                 <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mt-2 [text-wrap:balance]">
                   {title}
                 </h1>
               )}
               {tagline && <p className="text-base italic text-[#A1A1AA] mt-2">{tagline}</p>}
-              {meta && meta.length > 0 && <MetadataRow items={meta} className="mt-4" />}
+              {meta && meta.length > 0 && <MetadataRow items={meta} className="mt-4 justify-center md:justify-start" />}
               {overview && (
-                <p className="text-sm sm:text-base text-[#D4D4D8] leading-relaxed mt-5 max-w-3xl">{overview}</p>
+                <p className="text-sm sm:text-base text-[#D4D4D8] leading-relaxed mt-5 max-w-3xl mx-auto md:mx-0">{overview}</p>
               )}
-              {actions && <div className="mt-6 flex flex-wrap items-center gap-3">{actions}</div>}
+              {actions && <div className="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-3">{actions}</div>}
             </div>
           </div>
 

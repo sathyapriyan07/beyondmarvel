@@ -97,8 +97,8 @@ export function AdminLayout() {
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col border-r border-white/10 bg-[#101116] shrink-0">
         <div className="h-16 px-5 flex items-center justify-between border-b border-white/10">
-          <Link to="/admin" className="font-display text-xl font-extrabold tracking-tight text-white">
-            Beyond<span className="text-[#E62429]">Marvel</span>
+          <Link to="/admin" className="inline-flex items-center">
+            <img src="/assets/beyondmarvel-logo.png" alt="BeyondMarvel" className="w-12 h-12 object-contain" />
           </Link>
           <span className="text-[11px] font-mono-tabular text-[#A1A1AA] px-2 py-0.5 rounded-md bg-[#181A20] ring-1 ring-inset ring-white/10">
             CMS
@@ -146,8 +146,8 @@ export function AdminLayout() {
               className="w-72 bg-[#101116] border-r border-white/10 flex flex-col relative z-10"
             >
               <div className="h-16 px-5 flex items-center justify-between border-b border-white/10">
-                <span className="font-display text-xl font-extrabold text-white">
-                  Beyond<span className="text-[#E62429]">Marvel</span>
+                <span className="inline-flex items-center">
+                  <img src="/assets/beyondmarvel-logo.png" alt="BeyondMarvel" className="w-12 h-12 object-contain" />
                 </span>
                 <button
                   type="button"

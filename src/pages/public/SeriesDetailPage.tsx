@@ -86,7 +86,7 @@ export function SeriesDetailPage() {
         poster={poster}
         logo={series.custom_logo_url || series.logo_url}
         kicker={[
-          series.saga_name || 'Marvel Cinematic Universe',
+          series.saga_name,
           series.phase_name,
           series.series_status,
         ]
@@ -209,9 +209,9 @@ export function SeriesDetailPage() {
         {data.cast?.length > 0 && (
           <section>
             <SectionHeader title="Cast & Crew" />
-            <ContentRail variant="cast">
+            <ContentRail variant="castCompact">
               {data.cast.map((c: any) => (
-                <div key={c.id} className={getRailItemClass('cast')}>
+                <div key={c.id} className={getRailItemClass('castCompact')}>
                   <CastCard
                     person={{
                       id: c.person_id,

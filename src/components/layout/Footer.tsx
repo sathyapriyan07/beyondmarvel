@@ -8,8 +8,8 @@ export function Footer() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
           <div className="md:col-span-5 max-w-md">
-            <Link to="/" className="font-display text-2xl font-extrabold tracking-tight text-white">
-              Beyond<span className="text-[#E62429]">Marvel</span>
+            <Link to="/" className="inline-flex items-center">
+              <img src="/assets/beyondmarvel-logo.png" alt="BeyondMarvel" className="w-16 h-16 object-contain" />
             </Link>
             <p className="text-sm text-[#A1A1AA] mt-3 leading-relaxed">
               An editorial discovery encyclopedia for Marvel Cinematic Universe films, series, episodes, characters, cast filmographies, and canonical timelines.

@@ -86,7 +86,7 @@ export function MovieDetailPage() {
         poster={poster}
         logo={movie.custom_logo_url || movie.logo_url}
         kicker={[
-          movie.saga_name || 'Marvel Cinematic Universe',
+          movie.saga_name,
           movie.phase_name,
           movie.timeline_year ? `Timeline ${movie.timeline_year}` : null,
         ]
@@ -166,9 +166,9 @@ export function MovieDetailPage() {
                       Full Cast & Crew
                     </button>
                   </div>
-                  <ContentRail variant="cast">
+                  <ContentRail variant="castCompact">
                     {castList.slice(0, 12).map((c: any) => (
-                      <div key={c.id} className={getRailItemClass('cast')}>
+                      <div key={c.id} className={getRailItemClass('castCompact')}>
                         <CastCard
                           person={{
                             id: c.person_id,
